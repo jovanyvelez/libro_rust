@@ -84,6 +84,14 @@ jobs:
       - name: Probar interacción en navegador
         run: npm run test:interactive
 
+      - name: Guardar diagnóstico de Playwright si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure
+          path: test-results
+          retention-days: 3
+
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 
