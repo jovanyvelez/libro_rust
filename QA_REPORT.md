@@ -179,7 +179,7 @@ gzip mide tamaño, no latencia ni experiencia en una red real.
 
 | Página | Bytes HTML | Bytes gzip |
 |---|---:|---:|
-| Portada | 23 091 → 23 906 | 6680 → 7017 |
+| Portada | 23 091 → 23 943 | 6680 → 7034 |
 | Propiedad | 73 735 → 78 818 | 20 692 → 21 988 |
 | Tiempos de vida | 72 449 → 75 909 | 18 435 → 19 470 |
 | Mutabilidad (cap. 3) | — → 38 063 | — → 11 362 |

@@ -2,6 +2,12 @@ const { test, expect } = require('@playwright/test');
 
 test('la portada lleva a la actividad situada entre las explicaciones clásicas', async ({ page }) => {
   await page.goto('/');
+  const localBeforeExternal = await page.evaluate(() => {
+    const local = document.querySelector('aside[aria-label="Recursos de aprendizaje de la edición en español"]');
+    const external = Array.from(document.querySelectorAll('a')).find(link => link.href.includes('rust-book.cs.brown.edu'));
+    return Boolean(local && external && (local.compareDocumentPosition(external) & Node.DOCUMENT_POSITION_FOLLOWING));
+  });
+  expect(localBeforeExternal).toBe(true);
   await page.getByRole('link', { name: 'Prueba la propiedad con actividades' }).click();
   await expect(page).toHaveURL(/ch04-01-what-is-ownership\.html#practica-propiedad$/);
   await expect(page.locator('#trpl-interactive-toggle')).toHaveAttribute('aria-pressed', 'true');

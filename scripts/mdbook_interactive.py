@@ -99,7 +99,13 @@ def main() -> int:
                     return 1
             if name == "title-page.md":
                 notice = (INTERACTIVE / "portada.html").read_text(encoding="utf-8")
-                chapter["content"] += marked(notice.strip())
+                content = chapter.get("content") or ""
+                external = re.search(r"^> \*\*🚨.*$", content, re.M)
+                if external:
+                    content = content[:external.start()] + marked(notice.strip()) + content[external.start():]
+                else:
+                    content += marked(notice.strip())
+                chapter["content"] = content
             nested = chapter.get("sub_items", [])
             if nested:
                 result = process(nested)
