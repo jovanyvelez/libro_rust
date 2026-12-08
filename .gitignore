@@ -1,0 +1,17 @@
+book/
+*~
+.idea
+.DS_Store
+target
+tmp
+
+.nova
+.vscode
+.zed
+
+# Python
+__pycache__/
+*.pyc
+
+# HTML inglés de referencia (local)
+reference/book-en/

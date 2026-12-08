@@ -1,0 +1,69 @@
+name: Edición en español
+
+on:
+  push:
+    branches: [es]
+  pull_request:
+    branches: [es]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MDBOOK_VERSION: 0.5.1
+
+jobs:
+  build:
+    name: Construir y verificar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Rust 1.99
+        run: |
+          rustup set profile minimal
+          rustup toolchain install 1.99 -c rust-docs
+          rustup default 1.99
+
+      - name: Instalar mdBook
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -sSL "https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz --directory="$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Comprobar versiones
+        run: |
+          rustc -Vv
+          mdbook --version
+
+      - name: Generar glosario y anclas
+        run: |
+          python3 scripts/build_glossary.py
+          python3 scripts/heading_ids.py
+
+      - name: Construir el sitio
+        run: |
+          mdbook build
+          python3 scripts/check_links.py book
+          python3 scripts/check_anchors.py book
+
+      - name: Auditar terminología
+        run: python3 scripts/audit_terminology.py
+
+      - name: Auditar estructura global
+        run: python3 scripts/audit_book.py
+
+      - name: Probar preprocesadores
+        run: cargo test --manifest-path packages/mdbook-trpl/Cargo.toml --quiet
+
+      - name: Probar ejemplos de código
+        run: ./scripts/test_examples.sh
+
+      - name: Publicar artefacto del sitio
+        uses: actions/upload-artifact@v4
+        with:
+          name: libro-es
+          path: book/
+          if-no-files-found: error

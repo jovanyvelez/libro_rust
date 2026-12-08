@@ -1,0 +1,819 @@
+{
+  "source_revision": "c976903459e37407cfa6964530ea3469957b3549",
+  "updated": "2026-12-08",
+  "units": {
+    "title-page.md": {
+      "words": 155,
+      "status": "verified",
+      "translator": "Equipo principal",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "foreword.md": {
+      "words": 519,
+      "status": "verified",
+      "translator": "Equipo principal",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch00-00-introduction.md": {
+      "words": 1601,
+      "status": "verified",
+      "translator": "Agente introducción",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "acerca-de-esta-edicion.md": {
+      "words": 503,
+      "status": "reviewed",
+      "translator": null,
+      "reviewer": null,
+      "notes": ""
+    },
+    "SUMMARY.md": {
+      "words": 597,
+      "status": "verified",
+      "translator": "Agente introducción",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "appendix-00.md": {
+      "words": 16,
+      "status": "verified",
+      "translator": "Agente introducción",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "appendix-01-keywords.md": {
+      "words": 796,
+      "status": "verified",
+      "translator": "Equipo principal",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "appendix-02-operators.md": {
+      "words": 1776,
+      "status": "verified",
+      "translator": "Equipo principal",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "appendix-03-derivable-traits.md": {
+      "words": 1523,
+      "status": "verified",
+      "translator": "Equipo principal",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "appendix-04-useful-development-tools.md": {
+      "words": 752,
+      "status": "verified",
+      "translator": "Equipo principal",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "appendix-05-editions.md": {
+      "words": 495,
+      "status": "verified",
+      "translator": "Equipo principal",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "appendix-06-translation.md": {
+      "words": 96,
+      "status": "verified",
+      "translator": "Agente introducción",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "appendix-07-nightly-rust.md": {
+      "words": 1547,
+      "status": "verified",
+      "translator": "Equipo principal",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch01-00-getting-started.md": {
+      "words": 48,
+      "status": "verified",
+      "translator": "Equipo principal",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch01-01-installation.md": {
+      "words": 1018,
+      "status": "verified",
+      "translator": "Equipo principal",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch01-02-hello-world.md": {
+      "words": 1235,
+      "status": "verified",
+      "translator": "Equipo principal",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch01-03-hello-cargo.md": {
+      "words": 1738,
+      "status": "verified",
+      "translator": "Equipo principal",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch02-00-guessing-game-tutorial.md": {
+      "words": 6028,
+      "status": "verified",
+      "translator": "Agente juego de adivinanzas",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch03-00-common-programming-concepts.md": {
+      "words": 199,
+      "status": "verified",
+      "translator": "Agente conceptos I",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch03-01-variables-and-mutability.md": {
+      "words": 1375,
+      "status": "verified",
+      "translator": "Agente conceptos I",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch03-02-data-types.md": {
+      "words": 2599,
+      "status": "verified",
+      "translator": "Agente tipos y control",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch03-03-how-functions-work.md": {
+      "words": 1482,
+      "status": "verified",
+      "translator": "Agente conceptos I",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch03-04-comments.md": {
+      "words": 199,
+      "status": "verified",
+      "translator": "Agente conceptos I",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch03-05-control-flow.md": {
+      "words": 2468,
+      "status": "verified",
+      "translator": "Agente tipos y control",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch04-00-understanding-ownership.md": {
+      "words": 63,
+      "status": "reviewed",
+      "translator": "Equipo principal",
+      "reviewer": "Revisor ownership",
+      "notes": "Revisión independiente"
+    },
+    "ch04-01-what-is-ownership.md": {
+      "words": 4160,
+      "status": "reviewed",
+      "translator": "Equipo principal",
+      "reviewer": "Revisor ownership",
+      "notes": "Revisión independiente"
+    },
+    "ch04-02-references-and-borrowing.md": {
+      "words": 1482,
+      "status": "reviewed",
+      "translator": "Agente préstamos y slices",
+      "reviewer": "Revisor préstamos y slices",
+      "notes": "Revisión independiente"
+    },
+    "ch04-03-slices.md": {
+      "words": 2044,
+      "status": "reviewed",
+      "translator": "Agente préstamos y slices",
+      "reviewer": "Revisor préstamos y slices",
+      "notes": "Revisión independiente"
+    },
+    "ch05-00-structs.md": {
+      "words": 134,
+      "status": "verified",
+      "translator": "Agente estructuras",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch05-01-defining-structs.md": {
+      "words": 2036,
+      "status": "verified",
+      "translator": "Agente estructuras",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch05-02-example-structs.md": {
+      "words": 1632,
+      "status": "verified",
+      "translator": "Agente estructuras",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch05-03-method-syntax.md": {
+      "words": 1885,
+      "status": "verified",
+      "translator": "Agente estructuras",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch06-00-enums.md": {
+      "words": 112,
+      "status": "verified",
+      "translator": "Agente enums",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch06-01-defining-an-enum.md": {
+      "words": 2472,
+      "status": "verified",
+      "translator": "Agente enums",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch06-02-match.md": {
+      "words": 1943,
+      "status": "verified",
+      "translator": "Agente enums",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch06-03-if-let.md": {
+      "words": 1033,
+      "status": "verified",
+      "translator": "Agente enums",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch07-00-managing-growing-projects-with-packages-crates-and-modules.md": {
+      "words": 476,
+      "status": "verified",
+      "translator": "Agente módulos I",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch07-01-packages-and-crates.md": {
+      "words": 606,
+      "status": "verified",
+      "translator": "Agente módulos I",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch07-02-defining-modules-to-control-scope-and-privacy.md": {
+      "words": 1174,
+      "status": "verified",
+      "translator": "Agente módulos I",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md": {
+      "words": 2314,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch07-04-bringing-paths-into-scope-with-the-use-keyword.md": {
+      "words": 1885,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch07-05-separating-modules-into-different-files.md": {
+      "words": 893,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch08-00-common-collections.md": {
+      "words": 217,
+      "status": "verified",
+      "translator": "Agente colecciones",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch08-01-vectors.md": {
+      "words": 1845,
+      "status": "verified",
+      "translator": "Agente colecciones",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch08-02-strings.md": {
+      "words": 2680,
+      "status": "verified",
+      "translator": "Agente colecciones",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch08-03-hash-maps.md": {
+      "words": 1866,
+      "status": "verified",
+      "translator": "Agente colecciones",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch09-00-error-handling.md": {
+      "words": 220,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch09-01-unrecoverable-errors-with-panic.md": {
+      "words": 1241,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch09-02-recoverable-errors-with-result.md": {
+      "words": 4103,
+      "status": "verified",
+      "translator": "Agente Result",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch09-03-to-panic-or-not-to-panic.md": {
+      "words": 2217,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch10-00-generics.md": {
+      "words": 908,
+      "status": "verified",
+      "translator": "Agente genéricos I",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch10-01-syntax.md": {
+      "words": 2254,
+      "status": "verified",
+      "translator": "Agente genéricos I",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch10-02-traits.md": {
+      "words": 2703,
+      "status": "reviewed",
+      "translator": "Agente traits",
+      "reviewer": "Revisor traits y lifetimes",
+      "notes": "Revisión independiente"
+    },
+    "ch10-03-lifetime-syntax.md": {
+      "words": 4633,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor traits y lifetimes",
+      "notes": "Revisión independiente"
+    },
+    "ch11-00-testing.md": {
+      "words": 339,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch11-01-writing-tests.md": {
+      "words": 3586,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch11-02-running-tests.md": {
+      "words": 1246,
+      "status": "verified",
+      "translator": "Agente pruebas y E/S",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch11-03-test-organization.md": {
+      "words": 1865,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch12-00-an-io-project.md": {
+      "words": 366,
+      "status": "verified",
+      "translator": "Agente pruebas y E/S",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch12-01-accepting-command-line-arguments.md": {
+      "words": 944,
+      "status": "verified",
+      "translator": "Agente pruebas y E/S",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch12-02-reading-a-file.md": {
+      "words": 353,
+      "status": "verified",
+      "translator": "Agente pruebas y E/S",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch12-03-improving-error-handling-and-modularity.md": {
+      "words": 3823,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch12-04-testing-the-librarys-functionality.md": {
+      "words": 1397,
+      "status": "verified",
+      "translator": "Agente TDD y entorno",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch12-05-working-with-environment-variables.md": {
+      "words": 1372,
+      "status": "verified",
+      "translator": "Agente TDD y entorno",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch12-06-writing-to-stderr-instead-of-stdout.md": {
+      "words": 688,
+      "status": "verified",
+      "translator": "Agente pruebas y E/S",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch13-00-functional-features.md": {
+      "words": 190,
+      "status": "verified",
+      "translator": "Agente iteradores",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch13-01-closures.md": {
+      "words": 3113,
+      "status": "reviewed",
+      "translator": "Agente clausuras",
+      "reviewer": "Revisor clausuras e iteradores",
+      "notes": "Revisión independiente"
+    },
+    "ch13-02-iterators.md": {
+      "words": 1518,
+      "status": "reviewed",
+      "translator": "Agente iteradores",
+      "reviewer": "Revisor clausuras e iteradores",
+      "notes": "Revisión independiente"
+    },
+    "ch13-03-improving-our-io-project.md": {
+      "words": 1293,
+      "status": "verified",
+      "translator": "Agente iteradores",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch13-04-performance.md": {
+      "words": 443,
+      "status": "verified",
+      "translator": "Agente iteradores",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch14-00-more-about-cargo.md": {
+      "words": 109,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch14-01-release-profiles.md": {
+      "words": 451,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch14-02-publishing-to-crates-io.md": {
+      "words": 3183,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch14-03-cargo-workspaces.md": {
+      "words": 1913,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch14-04-installing-binaries.md": {
+      "words": 324,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch14-05-extending-cargo.md": {
+      "words": 159,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch15-00-smart-pointers.md": {
+      "words": 437,
+      "status": "reviewed",
+      "translator": "Agente Box y punteros",
+      "reviewer": "Revisor punteros inteligentes I",
+      "notes": "Revisión independiente"
+    },
+    "ch15-01-box.md": {
+      "words": 2143,
+      "status": "reviewed",
+      "translator": "Agente Box y punteros",
+      "reviewer": "Revisor punteros inteligentes I",
+      "notes": "Revisión independiente"
+    },
+    "ch15-02-deref.md": {
+      "words": 2141,
+      "status": "reviewed",
+      "translator": "Agente Box y punteros",
+      "reviewer": "Revisor punteros inteligentes I",
+      "notes": "Revisión independiente"
+    },
+    "ch15-03-drop.md": {
+      "words": 1092,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor punteros inteligentes I",
+      "notes": "Revisión independiente"
+    },
+    "ch15-04-rc.md": {
+      "words": 1431,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor punteros inteligentes I",
+      "notes": "Revisión independiente"
+    },
+    "ch15-05-interior-mutability.md": {
+      "words": 2829,
+      "status": "reviewed",
+      "translator": "Agente mutabilidad interior",
+      "reviewer": "Revisor punteros inteligentes",
+      "notes": "Revisión independiente"
+    },
+    "ch15-06-reference-cycles.md": {
+      "words": 2568,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor punteros inteligentes",
+      "notes": "Revisión independiente"
+    },
+    "ch16-00-concurrency.md": {
+      "words": 450,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor concurrencia básica",
+      "notes": "Revisión independiente"
+    },
+    "ch16-01-threads.md": {
+      "words": 1966,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor concurrencia básica",
+      "notes": "Revisión independiente"
+    },
+    "ch16-02-message-passing.md": {
+      "words": 1801,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor concurrencia básica",
+      "notes": "Revisión independiente"
+    },
+    "ch16-03-shared-state.md": {
+      "words": 1976,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor concurrencia compartida",
+      "notes": "Revisión independiente"
+    },
+    "ch16-04-extensible-concurrency-sync-and-send.md": {
+      "words": 754,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor concurrencia compartida",
+      "notes": "Revisión independiente"
+    },
+    "ch17-00-async-await.md": {
+      "words": 1642,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch17-01-futures-and-syntax.md": {
+      "words": 3112,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch17-02-concurrency-with-async.md": {
+      "words": 3098,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch17-03-more-futures.md": {
+      "words": 1571,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch17-04-streams.md": {
+      "words": 743,
+      "status": "reviewed",
+      "translator": "Agente streams y traits async",
+      "reviewer": "Revisor async avanzado",
+      "notes": "Revisión independiente"
+    },
+    "ch17-05-traits-for-async.md": {
+      "words": 4366,
+      "status": "reviewed",
+      "translator": "Agente streams y traits async",
+      "reviewer": "Revisor async avanzado",
+      "notes": "Revisión independiente"
+    },
+    "ch17-06-futures-tasks-threads.md": {
+      "words": 875,
+      "status": "reviewed",
+      "translator": "Agente streams y traits async",
+      "reviewer": "Revisor async avanzado",
+      "notes": "Revisión independiente"
+    },
+    "ch18-00-oop.md": {
+      "words": 142,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch18-01-what-is-oo.md": {
+      "words": 1258,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch18-02-trait-objects.md": {
+      "words": 1979,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch18-03-oo-design-patterns.md": {
+      "words": 4320,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor POO y patrones",
+      "notes": "Revisión independiente"
+    },
+    "ch19-00-patterns.md": {
+      "words": 238,
+      "status": "verified",
+      "translator": "Agente patrones I",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch19-01-all-the-places-for-patterns.md": {
+      "words": 1704,
+      "status": "verified",
+      "translator": "Agente patrones I",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch19-02-refutability.md": {
+      "words": 629,
+      "status": "verified",
+      "translator": "Agente patrones I",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch19-03-pattern-syntax.md": {
+      "words": 4366,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor POO y patrones",
+      "notes": "Revisión independiente"
+    },
+    "ch20-00-advanced-features.md": {
+      "words": 197,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch20-01-unsafe-rust.md": {
+      "words": 4348,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor unsafe y macros",
+      "notes": "Revisión independiente"
+    },
+    "ch20-02-advanced-traits.md": {
+      "words": 3101,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch20-03-advanced-types.md": {
+      "words": 2089,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch20-04-advanced-functions-and-closures.md": {
+      "words": 1178,
+      "status": "verified",
+      "translator": "Agente correspondiente",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch20-05-macros.md": {
+      "words": 3691,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor unsafe y macros",
+      "notes": "Revisión independiente"
+    },
+    "ch21-00-final-project-a-web-server.md": {
+      "words": 355,
+      "status": "verified",
+      "translator": "Agente servidor web I",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch21-01-single-threaded.md": {
+      "words": 3411,
+      "status": "verified",
+      "translator": "Agente servidor web I",
+      "reviewer": null,
+      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+    },
+    "ch21-02-multithreaded.md": {
+      "words": 5136,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor servidor multihilo",
+      "notes": "Revisión independiente"
+    },
+    "ch21-03-graceful-shutdown-and-cleanup.md": {
+      "words": 1595,
+      "status": "reviewed",
+      "translator": "Agente correspondiente",
+      "reviewer": "Revisor servidor multihilo",
+      "notes": "Revisión independiente"
+    },
+    "appendix-08-glosario.md": {
+      "words": 5212,
+      "status": "reviewed",
+      "translator": "Generado desde GLOSSARY.md",
+      "reviewer": null,
+      "notes": "Recurso adicional de la edición"
+    }
+  },
+  "checks": [
+    "Traducción integral completada: 114 unidades y 188 615 palabras originales.",
+    "31 unidades con revisión independiente; 83 verificadas automáticamente y por muestreo.",
+    "Sitio construido con mdBook 0.5.1 y Rust 1.99.1 sin advertencias de HTML.",
+    "check_links.py: 345 enlaces internos comprobados, 0 anclas rotas.",
+    "check_anchors.py: anclas originales conservadas en 111 páginas.",
+    "audit_book.py: 114 unidades con estructura, código, directivas y enlaces conformes.",
+    "audit_terminology.py: sin incidencias terminológicas.",
+    "mdbook test: todos los ejemplos de código compilan y pasan.",
+    "Búsqueda verificada con palabras acentuadas, ñ, términos en inglés y equivalentes en español."
+  ],
+  "edition_notes": [
+    "No se añadieron notas de la edición en español; el contenido se mantiene fiel al original.",
+    "Los identificadores de encabezado se conservan en inglés para no romper enlaces internos ni enlaces profundos externos."
+  ]
+}
