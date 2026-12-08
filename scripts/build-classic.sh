@@ -10,5 +10,9 @@ python3 scripts/finalize_interactive.py book-classic
 python3 scripts/check_interactive.py --classic book-classic
 python3 scripts/check_links.py book-classic
 python3 scripts/check_anchors.py book-classic
+python3 scripts/stage_classic.py book-classic book/clasico
+python3 scripts/check_links.py book/clasico
+python3 scripts/check_anchors.py book/clasico
+python3 scripts/check_interactive.py --classic book/clasico
 
-echo "Edición clásica generada en $(pwd)/book-classic"
+echo "Edición clásica generada en $(pwd)/book-classic y publicada en $(pwd)/book/clasico"

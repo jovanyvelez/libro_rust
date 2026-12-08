@@ -20,6 +20,9 @@ La variante estrictamente clásica se obtiene con:
 ./scripts/build-classic.sh
 ```
 
+El script también copia esa variante a `book/clasico/`; el artefacto de Pages publica la
+raíz con la capa opcional y `/clasico/` como edición estrictamente clásica.
+
 ## 2. Componentes
 
 | Componente | Responsabilidad |
@@ -29,6 +32,7 @@ La variante estrictamente clásica se obtiene con:
 | `interactive/*.html` | Actividades, explicaciones y visualizaciones adicionales. |
 | `scripts/mdbook_interactive.py` | Preprocesador que añade la capa al capítulo correspondiente. |
 | `scripts/finalize_interactive.py` | Retira suplementos de `print.html`, referencias fuera del piloto y recursos de la variante estrictamente clásica. |
+| `scripts/stage_classic.py` | Copia la variante clásica a `book/clasico/` y corrige su URL absoluta de 404. |
 | `theme/interactive.css` | Estilos de la capa, quizzes, visualizaciones y panel de progreso. |
 | `theme/interactive.js` | Activación del modo, quizzes, visualizaciones y progreso local. |
 | `theme/a11y.js` | Correcciones de accesibilidad del tema base (barra lateral y código desplazable). |

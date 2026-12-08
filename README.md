@@ -28,7 +28,7 @@ Comprobaciones principales ya superadas:
 - Ejemplos de código compilados y ejecutados con `mdbook test`.
 - Búsqueda comprobada con palabras acentuadas, `ñ`, términos en inglés y equivalentes en español.
 - Auditoría terminológica sin incidencias y glosario del lector generado desde `GLOSSARY.md`.
-- Piloto interactivo comprobado con 7 cuestionarios, 3 visualizaciones y 22 pruebas de navegador.
+- Piloto interactivo comprobado con 7 cuestionarios, 3 visualizaciones y 23 pruebas de navegador.
 - La capa interactiva no realiza peticiones externas y pasa axe-core; la edición clásica funciona sin JavaScript.
 
 ## Fuente de verdad
@@ -116,6 +116,9 @@ El resultado queda en `book/`. La capa interactiva está oculta hasta que se act
 ```bash
 ./scripts/build-classic.sh
 ```
+
+La variante clásica se copia también a `book/clasico/`, que se publica en `/clasico/` dentro
+del mismo sitio.
 
 Para previsualizar el sitio:
 

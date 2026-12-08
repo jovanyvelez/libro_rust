@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: "Autorizar publicación en GitHub Pages (solo main)"
+        description: "Autorizar publicación en GitHub Pages (main o vista previa interactive)"
         type: boolean
         required: true
         default: false
@@ -97,7 +97,9 @@ jobs:
 
   deploy:
     name: Desplegar en GitHub Pages
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish == true
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.publish == true &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/interactive')
     needs: build
     runs-on: ubuntu-latest
     environment:

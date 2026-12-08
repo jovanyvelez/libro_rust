@@ -74,6 +74,8 @@ python3 scripts/check_interactive.py book  OK: 7 quizzes, 3 visualizaciones
 - Unidades clásicas: **114**.
 - La variante clásica no contiene `.trpl-layer`.
 - `python3 scripts/check_interactive.py --classic book-classic`: correcto.
+- `python3 scripts/stage_classic.py`: publica la copia clásica en `book/clasico/`; enlaces y
+  anclas se comprueban también en esa ruta.
 - 8 pruebas Python: siete regresiones del HTML generado y una con cinco casos contrastados
   contra rustc (E0382, E0502, E0106, copia de enteros y pánico por límite UTF-8).
 
@@ -81,7 +83,7 @@ python3 scripts/check_interactive.py book  OK: 7 quizzes, 3 visualizaciones
 
 ```text
 npm run test:interactive
-22 passed
+23 passed
 ```
 
 Cubre:
@@ -100,6 +102,7 @@ Cubre:
 - funcionamiento sin JavaScript;
 - estructura accesible;
 - recursos ausentes fuera del piloto y en la variante estrictamente clásica;
+- edición clásica servida en `/clasico/` sin la capa interactiva;
 - impresión sin suplementos;
 - conservación de la reanudación durante la lectura clásica y seguimiento de anclas activo;
 - bloques Rust sin playground ni ejecución externa;

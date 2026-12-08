@@ -10,6 +10,16 @@ test('las páginas ajenas al piloto no cargan recursos ni escriben progreso inte
   expect(await page.evaluate(() => localStorage.getItem('trpl-es-progress-v1'))).toBeNull();
 });
 
+test('la edición clásica se sirve en /clasico/ sin capa interactiva', async ({ page }) => {
+  const resources = [];
+  page.on('request', request => resources.push(request.url()));
+  await page.goto('/clasico/ch04-01-what-is-ownership.html');
+  await expect(page.locator('.interactive-only')).toHaveCount(0);
+  await expect(page.locator('#trpl-interactive-toggle')).toHaveCount(0);
+  await expect(page).toHaveTitle(/¿Qué es la propiedad\?/);
+  expect(resources.filter(url => /interactive(?:-[a-f0-9]+)?\.(js|css)/.test(url))).toEqual([]);
+});
+
 test('la variante estrictamente clásica no contiene suplementos ni recursos interactivos', async ({ page }) => {
   const resources = [];
   page.on('request', request => resources.push(request.url()));

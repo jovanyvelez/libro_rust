@@ -15,7 +15,8 @@ El flujo:
 2. Inyecta las anclas originales en los encabezados.
 3. Ejecuta `mdbook build` con mdBook 0.5.1 y Rust 1.99.
 4. Finaliza el HTML: retira suplementos de impresión y recursos interactivos fuera del piloto.
-5. Comprueba enlaces internos y anclas.
+5. Copia la variante clásica a `book/clasico/` con `scripts/stage_classic.py`.
+6. Comprueba enlaces internos y anclas en la raíz y en `/clasico/`.
 
 `mdbook build` solo produce una salida intermedia; no la publiques sin ejecutar
 `python3 scripts/finalize_interactive.py book`.
@@ -24,7 +25,13 @@ La integración continua de `.github/workflows/es.yml` reproduce este proceso, v
 interactiva, construye la variante clásica y publica el artefacto de Pages.
 
 La edición publicada en `book/` incluye la capa interactiva **oculta por defecto**. La
-variante estrictamente clásica se genera en `book-classic/` con `./scripts/build-classic.sh`.
+variante estrictamente clásica se genera en `book-classic/` y se copia a `book/clasico/`,
+que se publica en `/clasico/`. Ambas variantes se generan desde la misma fuente.
+
+```text
+https://jovanyvelez.github.io/libro_rust/          # libro con capa opcional
+https://jovanyvelez.github.io/libro_rust/clasico/  # edición estrictamente clásica
+```
 
 ## GitHub Pages
 
@@ -45,8 +52,24 @@ variante estrictamente clásica se genera en `book-classic/` con `./scripts/buil
 3. No publiques sin autorización explícita y sin revisar antes la licencia, la atribución
    y la revisión de origen. Los pushes y pull requests solo construyen y verifican.
    Para desplegar, una persona autorizada debe ejecutar manualmente el workflow
-   **Edición en español** sobre `main` y marcar la entrada `publish`. Una ejecución manual
-   sin esa opción tampoco despliega. Esto documenta el mecanismo, no autoriza a usarlo.
+   **Edición en español** y marcar la entrada `publish`. Se permite `main` y la rama de
+   vista previa `interactive`; una ejecución manual sin esa opción tampoco despliega.
+   La vista previa desde `interactive` publica el libro con la capa opcional en la raíz y
+   la edición clásica en `/clasico/`. Esto documenta el mecanismo, no autoriza a usarlo.
+
+### Vista previa antes de integrar en main
+
+Con el workflow actual se puede probar la rama `interactive` sin modificar `main`:
+
+1. Ejecuta manualmente **Edición en español** sobre `interactive`.
+2. Marca `publish`.
+3. Comprueba la raíz y, especialmente, `/clasico/`.
+4. Cuando la vista previa esté validada, integra `interactive` en `main` y vuelve a
+   desplegar desde `main`.
+
+La vista previa sustituye temporalmente el sitio publicado: la raíz pasa a ser la
+compilación de `interactive`, aunque la edición clásica queda disponible en `/clasico/`.
+No uses esta opción para una prueba que deba dejar intacto el sitio público.
 
 ## Servidor web convencional
 
@@ -72,6 +95,7 @@ estático. Mantén la estructura de archivos y las rutas relativas.
 - [ ] `npm run test:interactive` pasa.
 - [ ] `python3 scripts/check_interactive.py book` pasa.
 - [ ] La variante clásica compila sin la capa interactiva.
+- [ ] `/clasico/` carga y conserva enlaces y anclas.
 - [ ] La capa no introduce peticiones externas ni telemetría.
 
 ## Limitaciones conocidas de mdBook

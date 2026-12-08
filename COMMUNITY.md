@@ -25,7 +25,7 @@ para propiedad, préstamos y slices.
   muestreo.
 - 346 enlaces internos y 111 páginas con anclas originales.
 - `mdbook test` correcto.
-- 22 pruebas de navegador para el piloto interactivo.
+- 23 pruebas de navegador para el piloto interactivo.
 - axe-core sin violaciones en las cuatro páginas del piloto con el modo activo.
 - CI reproducible en GitHub Actions.
 - Glosario, guía de estilo, estrategia de sincronización y registro de decisiones.

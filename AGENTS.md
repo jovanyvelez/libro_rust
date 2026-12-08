@@ -56,7 +56,8 @@ git status --short
   mdBook: retiran los suplementos de impresión y las referencias a recursos interactivos
   fuera del piloto. `mdbook build` aislado genera una salida intermedia, no publicable.
 - La edición por defecto (`book/`) conserva el texto clásico y añade la capa
-  interactiva oculta; el lector decide activarla.
+  interactiva oculta; el lector decide activarla. `build-classic.sh` publica además una
+  copia estrictamente clásica en `book/clasico/` y en `/clasico/`.
 - Las URLs públicas no cambian: no se crean páginas nuevas para el piloto.
 
 Documentación detallada: `ARCHITECTURE.md`, `BROWN_ANALYSIS.md`,

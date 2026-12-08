@@ -63,7 +63,7 @@
 - Cuestionarios: **7**.
 - Visualizaciones: **3**.
 - Capítulos con capa: **4**.
-- Pruebas Playwright: **22** (incluyen accesibilidad).
+- Pruebas Playwright: **23** (incluyen accesibilidad y `/clasico/`).
 - Pruebas Python: **8**, con cinco casos Rust dentro de una prueba.
 - Incremento de HTML de `ch04-01` frente a la variante clásica actual: **14 945 B**.
 - Peticiones externas atribuibles a la capa: **0**.
