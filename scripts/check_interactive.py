@@ -151,6 +151,10 @@ def main() -> int:
                 errors.append(f"{relative}: no contiene una sección .trpl-layer")
             if parser.headings:
                 errors.append(f"{relative}: usa encabezados HTML {parser.headings}; no debe alterar las anclas originales")
+            for tag, attrs in parser.tags:
+                classes = attrs.get("class", "").split()
+                if tag == "code" and "language-rust" in classes and "noplayground" not in classes:
+                    errors.append(f"{relative}: bloque Rust sin noplayground; mdBook añadiría ejecución externa")
             for section in parser.sections:
                 chapter_id = section.get("data-chapter-id", "")
                 chapters_seen.add(chapter_id)
@@ -248,10 +252,17 @@ def check_output(book: Path, expected: dict[str, list[LayerParser]], errors: lis
         errors.append("Falta print.html")
     for name in expected.keys() - pages.keys():
         errors.append(f"Falta la página del piloto {name}")
+    layer_pattern = re.compile(
+        r"<!-- trpl-interactive:start -->(.*?)<!-- trpl-interactive:end -->", re.S
+    )
     for name, path in pages.items():
+        text = path.read_text(encoding="utf-8")
         parser = LayerParser()
-        parser.feed(path.read_text(encoding="utf-8"))
+        parser.feed(text)
         sources = expected.get(name, [])
+        for block in layer_pattern.findall(text):
+            if re.search(r"<pre[^>]*\bplayground\b", block):
+                errors.append(f"{name}: un bloque Rust de la capa se renderiza como playground")
         for attr, key in (("sections", "data-chapter-id"), ("quizzes", "id"), ("viz", "id")):
             actual = Counter(item[key] for item in getattr(parser, attr))
             wanted = Counter(item[key] for source in sources for item in getattr(source, attr))

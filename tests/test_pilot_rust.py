@@ -20,7 +20,8 @@ class Snippets(LayerParser):
 
     def handle_starttag(self, tag, attrs):
         super().handle_starttag(tag, attrs)
-        if tag == "code" and self.current_quiz and dict(attrs).get("class") == "language-rust":
+        classes = dict(attrs).get("class", "").split()
+        if tag == "code" and self.current_quiz and "language-rust" in classes:
             self.capturing = True
             self.code[self.current_quiz["id"]] = ""
 

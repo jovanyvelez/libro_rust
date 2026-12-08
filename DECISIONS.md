@@ -128,3 +128,19 @@ fusionar. Aplicar manualmente el delta sobre la traducción. Pages solo desplieg
 **Consecuencias:** la sincronización requiere revisión humana y SHA explícitos.
 Los pushes y pull requests verifican, pero no despliegan. No se han ejecutado operaciones
 remotas de sincronización o publicación durante esta corrección.
+
+## ADR-013 — Comprobación sin ejecución y sin predicción fingida
+
+**Contexto:** mdBook convierte por defecto los bloques `language-rust` en playground, lo que
+añade una integración externa no declarada y permite resolver un cuestionario ejecutando el
+código. Además, la capa se inyecta al final del capítulo, cuando la explicación clásica ya
+reveló el resultado.
+
+**Decisión:** todos los bloques Rust de la capa usan `noplayground`; el validador rechaza un
+`pre.playground` generado dentro de los marcadores. Los cuestionarios se etiquetan como
+comprobación, no como predicción genuina. Se bloquean los radios después de responder y el
+feedback específico del error se muestra antes de la explicación general.
+
+**Consecuencias:** la capa no ejecuta código ni requiere el servicio del playground. Una
+predicción real exigiría insertar actividades antes del texto clásico, cambio estructural no
+adoptado en este piloto.

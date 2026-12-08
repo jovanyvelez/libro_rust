@@ -78,6 +78,9 @@ Alternativas evaluadas:
   en `.trpl-viz-fallback`.
 - El preprocesador falla si un archivo del manifiesto no existe, para detectar drift tras
   una actualización upstream.
+- Los bloques `language-rust` de la capa llevan `noplayground`; no se ofrece ejecución
+  externa ni un botón que pueda resolver el cuestionario. El validador comprueba tanto el
+  origen como el `pre.playground` generado.
 
 ## 6. Estado y privacidad
 
@@ -93,9 +96,9 @@ Alternativas evaluadas:
 ## 7. Rendimiento
 
 - CSS adicional: ~8,4 KB.
-- JavaScript adicional: ~15,5 KB, sin dependencias.
+- JavaScript adicional: ~15,6 KB, sin dependencias.
 - El HTML adicional solo se inyecta en los cuatro capítulos del piloto.
-- Incremento medido en `ch04-01` frente a la variante clásica actual: ~15,1 KB sin comprimir (15 121 B).
+- Incremento medido en `ch04-01` frente a la variante clásica actual: ~14,9 KB sin comprimir (14 945 B).
 - Los componentes no cargan fuentes, frameworks ni servicios remotos.
 - Los recursos interactivos se cargan únicamente en las cuatro páginas del piloto.
 - `print.html` no contiene los suplementos ni carga sus recursos.

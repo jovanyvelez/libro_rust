@@ -306,10 +306,11 @@
         const result = make('p', 'trpl-quiz-result ' + (correct ? 'is-correct' : 'is-incorrect'), correct ? 'Correcto.' : 'Aún no.');
         feedback.appendChild(result);
 
-        if (!correct) {
-          const answer = make('p');
-          answer.textContent = 'La respuesta correcta es: ' + correctText;
-          feedback.appendChild(answer);
+        const optionFeedback = selected.getAttribute('data-feedback');
+        if (optionFeedback) {
+          const detail = make('p');
+          detail.textContent = optionFeedback;
+          feedback.appendChild(detail);
         }
 
         const explanation = quiz.getAttribute('data-explanation');
@@ -319,11 +320,10 @@
           feedback.appendChild(why);
         }
 
-        const optionFeedback = selected.getAttribute('data-feedback');
-        if (optionFeedback) {
-          const detail = make('p');
-          detail.textContent = optionFeedback;
-          feedback.appendChild(detail);
+        if (!correct) {
+          const answer = make('p');
+          answer.textContent = 'La respuesta correcta es: ' + correctText;
+          feedback.appendChild(answer);
         }
 
         const reference = quiz.querySelector('.trpl-quiz-reference');
@@ -336,6 +336,7 @@
 
         feedback.focus();
         check.disabled = true;
+        inputs.forEach(function (input) { input.disabled = true; });
         retry.hidden = false;
 
         const previous = state.quizzes[quizId] || { attempts: 0, correct: false };
@@ -351,7 +352,10 @@
       });
 
       retry.addEventListener('click', function () {
-        inputs.forEach(function (input) { input.checked = false; });
+        inputs.forEach(function (input) {
+          input.checked = false;
+          input.disabled = false;
+        });
         quiz.querySelectorAll('.trpl-option').forEach(function (label) {
           label.classList.remove('is-correct', 'is-incorrect');
         });

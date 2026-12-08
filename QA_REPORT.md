@@ -43,15 +43,15 @@ incorporaron durante esta evolución para poder comparar.
 | Métrica | Antes | Después |
 |---|---:|---:|
 | `index.html` | 22 946 B | 23 091 B |
-| `ch04-01` | 58 655 B | 73 911 B |
+| `ch04-01` | 58 655 B | 73 735 B |
 | `print.html` | 2 068 499 B | 2 072 626 B |
 | CSS interactivo | — | 8 408 B |
-| JS interactivo | — | 15 471 B |
+| JS interactivo | — | 15 592 B |
 | Cuestionarios | — | 7 |
 | Visualizaciones | — | 3 |
 
 Medición local del 2026-12-08 tras corregir la revisión. El incremento de `ch04-01`
-frente a la variante clásica actual (58 790 B) es de **15 121 bytes** sin comprimir.
+frente a la variante clásica actual (58 790 B) es de **14 945 bytes** sin comprimir.
 Frente a la línea base histórica también hay diferencias del tema y accesibilidad.
 El CSS y JS interactivos solo se referencian en las cuatro páginas del piloto.
 `print.html` no contiene los suplementos ni carga sus recursos. La variante clásica
@@ -74,8 +74,8 @@ python3 scripts/check_interactive.py book  OK: 7 quizzes, 3 visualizaciones
 - Unidades clásicas: **114**.
 - La variante clásica no contiene `.trpl-layer`.
 - `python3 scripts/check_interactive.py --classic book-classic`: correcto.
-- 7 pruebas Python: seis regresiones del HTML generado y una con cinco casos contrastados
-  contra rustc (E0382, E0502, E0106, copia de enteros y panic por límite UTF-8).
+- 8 pruebas Python: siete regresiones del HTML generado y una con cinco casos contrastados
+  contra rustc (E0382, E0502, E0106, copia de enteros y pánico por límite UTF-8).
 
 ### Navegador
 
@@ -101,7 +101,9 @@ Cubre:
 - estructura accesible;
 - recursos ausentes fuera del piloto y en la variante estrictamente clásica;
 - impresión sin suplementos;
-- conservación de la reanudación durante la lectura clásica y seguimiento de anclas activo.
+- conservación de la reanudación durante la lectura clásica y seguimiento de anclas activo;
+- bloques Rust sin playground ni ejecución externa;
+- radios bloqueados después de comprobar y reactivados al reintentar.
 
 Playwright reconstruye ambas variantes y arranca servidores propios en 18766 y 18767.
 No reutiliza servidores existentes; un puerto ocupado hace fallar la ejecución.
@@ -110,6 +112,8 @@ No reutiliza servidores existentes; un puerto ocupado hace fallar la ejecución.
 
 - axe-core sobre la capa interactiva: **0 violaciones** con etiquetas WCAG 2.0/2.1/2.2 A y AA.
 - axe-core sobre las cuatro páginas del piloto con el modo activo: **0 violaciones**.
+- Los diagramas de memoria tienen grupos nombrados y cabeceras con rol; la tabla de permisos
+  incluye `caption` y `scope`.
 - Se corrigieron los problemas heredados detectados en la línea base:
   - las notas usan `role="note"` en lugar de `aria-role`;
   - el control de la barra lateral tiene rol de botón y navegación por teclado;

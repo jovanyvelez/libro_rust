@@ -54,6 +54,8 @@ test.describe('capa interactiva', () => {
     await expect(quiz.locator('.trpl-quiz-feedback')).toContainText('Correcto');
     await expect(page.locator('#trpl-progress-quizzes')).toContainText('1 de 7');
     await expect(quiz.locator('.trpl-quiz-history')).toBeVisible();
+    expect(await quiz.locator('input[type="radio"]').evaluateAll(inputs => inputs.every(input => input.disabled))).toBe(true);
+    await expect(quiz.locator('.trpl-quiz-retry')).toBeVisible();
 
     await page.reload();
     await expect(page.locator('.interactive-only').first()).toBeVisible();
@@ -73,9 +75,11 @@ test.describe('capa interactiva', () => {
     await expect(quiz.locator('.trpl-quiz-feedback')).toContainText('La respuesta correcta es');
     await expect(quiz.locator('.trpl-quiz-feedback')).toContainText('movimiento');
     await expect(quiz.locator('.trpl-quiz-retry')).toBeVisible();
+    expect(await quiz.locator('input[type="radio"]').evaluateAll(inputs => inputs.every(input => input.disabled))).toBe(true);
     await quiz.locator('.trpl-quiz-retry').click();
     await expect(quiz.locator('.trpl-quiz-feedback')).toBeHidden();
     await expect(quiz.locator('.trpl-quiz-check')).toBeEnabled();
+    expect(await quiz.locator('input[type="radio"]').evaluateAll(inputs => inputs.every(input => !input.disabled))).toBe(true);
   });
 
   test('las visualizaciones avanzan y retroceden por pasos', async ({ page }) => {

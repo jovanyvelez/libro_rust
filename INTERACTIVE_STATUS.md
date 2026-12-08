@@ -27,8 +27,10 @@
 - [x] Validación automatizada de preguntas, respuestas correctas, feedback y enlaces.
 - [x] Recursos interactivos limitados a las páginas del piloto; variante estrictamente
       clásica e impresión sin suplementos ni referencias a esos recursos.
-- [x] Validación del HTML generado y 7 pruebas Python, incluidas predicciones contrastadas
-      con rustc para los cinco fragmentos de cuestionarios.
+- [x] Validación del HTML generado y 8 pruebas Python, incluidos cinco fragmentos de
+      cuestionarios contrastados con rustc.
+- [x] Bloques Rust sin playground ni ejecución externa; las respuestas se comprueban
+      después de responder y los radios se bloquean hasta reintentar.
 - [x] Visitas clásicas sin modificación del progreso; anclas recordadas en modo activo.
 - [x] Modelo de memoria presentado como abstracción, y respuestas distribuidas entre las
       cuatro posiciones.
@@ -49,9 +51,12 @@
 
 - No se usa `mdbook-quiz` en el piloto; ver `BROWN_ANALYSIS.md`.
 - No se usa Aquascope en el piloto; las visualizaciones son estáticas y propias.
-- No hay telemetría, cuentas ni servicios externos.
+- No hay telemetría, cuentas ni servicios externos. Los bloques de la capa llevan
+  `noplayground` y no se ejecutan desde el navegador.
 - El modo clásico es el estado predeterminado.
 - Las URLs existentes no cambian.
+- La capa se inserta después del texto clásico; por eso los cuestionarios se presentan como
+  comprobación, no como predicción previa a la explicación.
 
 ## Métricas
 
@@ -59,8 +64,8 @@
 - Visualizaciones: **3**.
 - Capítulos con capa: **4**.
 - Pruebas Playwright: **22** (incluyen accesibilidad).
-- Pruebas Python: **7**, con cinco casos Rust dentro de una prueba.
-- Incremento de HTML de `ch04-01` frente a la variante clásica actual: **15 121 B**.
+- Pruebas Python: **8**, con cinco casos Rust dentro de una prueba.
+- Incremento de HTML de `ch04-01` frente a la variante clásica actual: **14 945 B**.
 - Peticiones externas atribuibles a la capa: **0**.
 - Peticiones externas de la edición base que se conservan: el playground de Rust de los
   ejemplos clásicos, ya existente antes de esta evolución.

@@ -8,9 +8,12 @@ identificable y ofrecer una forma de comprobarla.
 
 ## 2. Estrategias utilizadas
 
-- **Predicción antes de explicación:** el estudiante intenta predecir el resultado de un
-  programa antes de leer la respuesta. Esto hace visible el modelo mental previo.
-- **Recuperación activa:** preguntas breves dentro del capítulo, no solo al final.
+- **Predicción antes de explicación, cuando la posición lo permite:** el estudiante intenta
+  predecir el resultado antes de leer la respuesta. En este piloto la capa se añade al final
+  del capítulo, después de la explicación clásica; por eso los cuestionarios se presentan
+  como comprobación y no se atribuyen una predicción genuina.
+- **Recuperación activa:** preguntas breves al final del capítulo piloto, después de la
+  explicación clásica.
 - **Feedback específico por error:** cada distractor explica la concepción equivocada que
   representa, en lugar de limitarse a decir «incorrecto».
 - **Transferencia entre representaciones:** código, diagrama de memoria y explicación
@@ -23,7 +26,8 @@ identificable y ofrecer una forma de comprobarla.
 ## 3. Qué se evita
 
 - Preguntas cuya respuesta se pueda adivinar por la gramática o por eliminación evidente.
-- Pistas visuales que revelen la respuesta antes de razonar.
+- Pistas visuales que revelen la respuesta cuando se pide una predicción; si la actividad
+  es de comprobación, la explicación puede precederla.
 - Gamificación con puntos, rachas, presión temporal o comparaciones públicas.
 - Muros de "correcto/incorrecto" sin explicación.
 - Sobrecarga de cajas y avisos que interrumpan la lectura.

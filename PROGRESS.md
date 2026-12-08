@@ -158,7 +158,8 @@ Este archivo se genera con `python3 scripts/progress.py` a partir de `data/statu
 - Playwright: 22 pruebas de interacción, accesibilidad, móvil, teclado, modo clásico y aislamiento de recursos.
 - axe-core: 0 violaciones detectadas en las cuatro páginas del piloto con el modo activo.
 - La variante clásica y print.html no contienen suplementos ni recursos interactivos; se conservan las URLs.
-- Python: 7 pruebas de regresión del HTML generado y de fragmentos Rust (5 casos contrastados con rustc).
+- Python: 8 pruebas de regresión del HTML generado y de fragmentos Rust (5 casos contrastados con rustc).
+- La capa no incluye bloques playground ni ejecución externa de Rust; los bloques se comprueban en el HTML generado.
 
 ## Notas de la edición en español
 

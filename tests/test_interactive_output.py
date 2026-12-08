@@ -84,6 +84,14 @@ class OutputTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             finalize(self.book)
 
+    def test_playground_inside_layer_is_rejected(self):
+        finalize(self.book)
+        text = self.pilot.read_text(encoding="utf-8").replace(
+            "<pre><code", '<pre class="playground"><code', 1,
+        )
+        self.pilot.write_text(text, encoding="utf-8")
+        self.assertTrue(any("playground" in error for error in self.errors()))
+
 
 if __name__ == "__main__":
     unittest.main()
