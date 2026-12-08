@@ -20,7 +20,7 @@ Este archivo se genera con `python3 scripts/progress.py` a partir de `data/statu
 - [x] Fase 4: traducción integral.
 - [x] Fase 5: auditoría global y revisión cruzada.
 - [x] Fase 6: publicación preparada y flujo de integración continua (sin despliegue externo).
-- [x] Piloto interactivo: propiedad, préstamos y slices.
+- [x] Capa interactiva: propiedad, préstamos, slices y tiempos de vida.
 - [ ] Validación del piloto con estudiantes reales y revisión editorial independiente.
 
 ## Unidades
@@ -155,7 +155,7 @@ Este archivo se genera con `python3 scripts/progress.py` a partir de `data/statu
 - Búsqueda verificada con palabras acentuadas, ñ, términos en inglés y equivalentes en español.
 - Capa opcional: 8 cuestionarios, 3 visualizaciones y 2 ejercicios en los capítulos 4 y 10; 8 fichas de diagnósticos en la página de la edición.
 - check_interactive.py: manifiesto, preguntas, respuestas, feedback y enlaces válidos.
-- Playwright y axe-core: consulta los resultados de consolidación en QA_REPORT.md.
+- Playwright: 29 pruebas superadas; axe-core sin infracciones en las cinco páginas con capa. Consulta QA_REPORT.md.
 - La variante clásica y print.html no contienen suplementos ni recursos interactivos; se conservan las URLs.
 - Python: 8 pruebas de regresión del HTML generado y de fragmentos Rust (17 casos contrastados con rustc).
 - La capa no incluye bloques playground ni ejecución externa de Rust; los bloques se comprueban en el HTML generado.

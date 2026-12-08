@@ -63,7 +63,7 @@ registrarse en el glosario cuando afecten a una decisión terminológica.
 
 Una parte de esta edición incorpora una capa educativa opcional con cuestionarios, visualizaciones y seguimiento local del progreso. La capa se activa desde el botón **Interactivo** y no modifica el texto clásico ni las URLs existentes. Los datos de progreso se guardan únicamente en el navegador; no hay cuentas, telemetría ni servicios externos.
 
-El piloto se centra en propiedad, préstamos y slices. Su diseño se inspira en ideas pedagógicas de la edición experimental de Rust de la Universidad de Brown, pero la implementación, los textos y las visualizaciones son propios de esta edición. No existe afiliación con Brown University.
+La capa interactiva se centra en propiedad, préstamos, slices y un caso de tiempos de vida. Su diseño se inspira en ideas pedagógicas de la edición experimental de Rust de la Universidad de Brown, pero la implementación, los textos y las visualizaciones son propios de esta edición. No existe afiliación con Brown University.
 
 ## Créditos y atribuciones
 

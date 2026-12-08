@@ -49,7 +49,7 @@ ello en la propia actividad. La regla que se enseña es:
 El modelo ayuda a razonar, pero el estudiante debe seguir consultando el texto oficial y los
 mensajes del compilador.
 
-## 5. Progresión del piloto
+## 5. Progresión de la capa interactiva
 
 1. **Pila y montículo:** separar la estructura fija del `String` de sus bytes.
 2. **Movimiento:** observar que mover no copia el montículo y que invalida el origen.
@@ -60,7 +60,7 @@ mensajes del compilador.
 
 ## 6. Evaluación
 
-Para el piloto se distingue:
+Para la capa interactiva se distingue:
 
 - **Revisión heurística:** claridad, secuencia, carga cognitiva y correspondencia con el
   texto oficial.

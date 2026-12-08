@@ -1,26 +1,29 @@
-# Informe del piloto interactivo
+# Informe de la capa interactiva
 
 ## 1. Alcance
 
-Piloto sobre el capítulo 4 del libro:
+Piloto original del capítulo 4, ampliado en la consolidación al capítulo 10:
 
-- `ch04-00-understanding-ownership.md`: presentación del modo y del piloto.
-- `ch04-01-what-is-ownership.md`: pila/montículo, movimiento y copia.
+- `ch04-00-understanding-ownership.md`: presentación del modo y del recorrido.
+- `ch04-01-what-is-ownership.md`: pila/montículo, movimiento, clonación y copia.
 - `ch04-02-references-and-borrowing.md`: permisos, conflictos y referencias colgantes.
 - `ch04-03-slices.md`: vistas, préstamos y límites UTF-8.
+- `ch10-03-lifetime-syntax.md`: tiempo de vida del retorno y préstamo de entrada.
 
-La edición clásica no se modificó. La capa se inyecta con el preprocesador local y queda
-oculta hasta que el lector la activa.
+La edición clásica no se modificó. La capa se inserta con el preprocesador local junto a
+los conceptos correspondientes y queda oculta hasta que el lector la activa.
 
 ## 2. Contenido implementado
 
-- 7 cuestionarios de elección múltiple con feedback específico por opción.
+- 8 cuestionarios de elección múltiple con feedback específico por opción.
 - 3 visualizaciones por pasos:
-  - movimiento de un `String` y sus tres palabras en la pila;
+  - movimiento de un `String` y sus metadatos;
   - lecturas compartidas frente a escritura exclusiva;
   - dos slices sobre el mismo `String`.
-- Profundizaciones breves: pila/montículo, permisos y slices.
-- Avisos de errores conceptuales frecuentes.
+- Profundizaciones breves: pila/montículo, permisos, slices y tiempos de vida.
+- Comparación de movimiento, clonación y copia.
+- Dos ejercicios con pistas y solución explicada.
+- Ocho fichas de diagnóstico con mensajes originales de `rustc`.
 - Panel de progreso local con exportación y restablecimiento.
 - Enlace para continuar en la última sección visitada.
 
@@ -33,20 +36,20 @@ La validación se ejecutó en el entorno de desarrollo con Rust 1.99.1, mdBook 0
 |---|---|
 | `./scripts/build.sh` con capa interactiva y finalización | Correcto, sin advertencias de HTML |
 | `./scripts/build-classic.sh` | Correcto; variante sin capa |
-| Enlaces internos | 346 comprobados, 0 rotos |
+| Enlaces internos | 357 comprobados, 0 rotos |
 | Anclas originales | 111 páginas correctas |
 | Estructura clásica | 114 unidades correctas |
 | `mdbook test` | Todos los ejemplos pasan |
-| `check_interactive.py` | 7 quizzes y 3 visualizaciones válidos |
-| Playwright: interacción y reanudación | 11 pruebas correctas |
-| Playwright: accesibilidad y estructura | 3 pruebas correctas |
-| Playwright: capítulos del piloto | 4 pruebas correctas |
+| `check_interactive.py` | 8 quizzes y 3 visualizaciones válidos |
+| Playwright: interacción, progreso y reanudación | 13 pruebas correctas |
+| Playwright: accesibilidad y estructura | 4 pruebas correctas |
+| Playwright: páginas con capa | 5 pruebas correctas |
 | Playwright: sin JavaScript | 1 prueba correcta |
-| Playwright: aislamiento, /clasico/ e impresión | 4 pruebas correctas |
-| Python: salida generada y fragmentos Rust | 8 pruebas correctas (5 casos Rust) |
-| axe-core sobre las cuatro páginas del piloto | 0 violaciones detectadas |
+| Playwright: portada, búsqueda, aislamiento e impresión | 6 pruebas correctas |
+| Python: salida generada y fragmentos Rust | 8 pruebas correctas (17 casos Rust) |
+| axe-core sobre las cinco páginas con capa | 0 violaciones detectadas |
 
-Total: **23 pruebas de navegador** correctas, más **8 pruebas Python**.
+Total: **29 pruebas de navegador** correctas, más **8 pruebas Python**.
 
 La revisión técnica corrigió las afirmaciones sobre ubicación y copia física de `String`.
 Los diagramas se identifican como modelos pedagógicos. Las respuestas correctas ocupan
@@ -67,7 +70,7 @@ La línea base detectó cuatro problemas del tema y del preprocesador de notas. 
 - bloques de código desplazables con foco y etiqueta accesible;
 - tamaño táctil mínimo del enlace activo de la barra lateral.
 
-Las cuatro páginas del piloto pasan axe-core con el modo activo. No se declara conformidad
+Las cinco páginas con capa pasan axe-core con el modo activo. No se declara conformidad
 WCAG completa: faltan pruebas con lectores de pantalla reales y revisión manual.
 
 ## 4. Evaluación heurística
@@ -115,9 +118,9 @@ WCAG completa: faltan pruebas con lectores de pantalla reales y revisión manual
 
 ## 6. Decisión
 
-El piloto sirve de patrón para una primera extensión técnica acotada sobre tiempos de
-vida (capítulo 10). La revisión heurística no permite afirmar que se haya validado con
-estudiantes. Antes de extender el patrón de forma general siguen pendientes:
+La candidata 1.0 consolida el patrón en los capítulos 4 y 10. La revisión heurística no
+permite afirmar que se haya validado con estudiantes. Antes de extenderlo de forma
+general siguen pendientes:
 
 1. revisión editorial independiente;
 2. pruebas con estudiantes principiantes;

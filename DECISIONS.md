@@ -98,7 +98,7 @@ secuencia oficial.
 
 **Decisión:** corregir de forma mínima y local: `role="note"`, rol de botón y teclado para la barra lateral, foco en bloques de código desplazables y altura mínima del enlace activo.
 
-**Consecuencias:** las cuatro páginas del piloto pasan axe; se reduce la deuda de accesibilidad sin tocar el contenido. No se declara conformidad WCAG completa.
+**Consecuencias:** las páginas con capa de esa fase pasan axe; se reduce la deuda de accesibilidad sin tocar el contenido. No se declara conformidad WCAG completa.
 
 ## ADR-011 — Finalización verificable de la salida HTML
 
@@ -133,17 +133,18 @@ remotas de sincronización o publicación durante esta corrección.
 
 **Contexto:** mdBook convierte por defecto los bloques `language-rust` en playground, lo que
 añade una integración externa no declarada y permite resolver un cuestionario ejecutando el
-código. Además, la capa se inyecta al final del capítulo, cuando la explicación clásica ya
-reveló el resultado.
+código. En el piloto original la capa se inyectaba al final del capítulo, cuando la
+explicación clásica ya revelaba el resultado; ADR-014 sitúa después las actividades junto
+al concepto.
 
 **Decisión:** todos los bloques Rust de la capa usan `noplayground`; el validador rechaza un
 `pre.playground` generado dentro de los marcadores. Los cuestionarios se etiquetan como
 comprobación, no como predicción genuina. Se bloquean los radios después de responder y el
 feedback específico del error se muestra antes de la explicación general.
 
-**Consecuencias:** la capa no ejecuta código ni requiere el servicio del playground. Una
-predicción real exigiría insertar actividades antes del texto clásico, cambio estructural no
-adoptado en este piloto.
+**Consecuencias:** la capa no ejecuta código ni requiere el servicio del playground. La
+anticipación se reserva para casos nuevos; las actividades intercaladas de ADR-014 no
+convierten todas las preguntas en predicciones previas a la explicación.
 
 ## ADR-014 — Actividades junto al contenido clásico
 

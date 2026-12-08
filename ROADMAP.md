@@ -7,8 +7,8 @@
 - [x] Línea base técnica y etiqueta de referencia.
 - [x] Análisis de la edición de Brown University.
 - [x] Arquitectura de una sola fuente con capa interactiva opcional.
-- [x] Piloto de propiedad, préstamos y slices:
-  - [x] 7 cuestionarios con feedback por opción.
+- [x] Capa de propiedad, préstamos y slices, con extensión a tiempos de vida:
+  - [x] 8 cuestionarios con feedback por opción.
   - [x] 3 visualizaciones estáticas.
   - [x] Panel de progreso local.
   - [x] Modo interactivo persistente y desactivable.
@@ -18,7 +18,7 @@
 
 ## Fases siguientes
 
-### Fase A — Consolidar el piloto
+### Fase A — Consolidar la capa interactiva
 
 - Revisión editorial independiente de los textos interactivos.
 - Revisión técnica de las respuestas contra Rust 1.99.
@@ -66,7 +66,7 @@ Cada nueva unidad debe pasar el mismo contrato de contenido y las mismas pruebas
 
 No se ampliará una funcionalidad si:
 
-- el piloto muestra problemas de estabilidad o accesibilidad;
+- la capa muestra problemas de estabilidad o accesibilidad;
 - el mantenimiento supera el beneficio pedagógico;
 - requiere telemetría, cuentas o un servidor;
 - duplica contenido oficial sin una ventaja clara;

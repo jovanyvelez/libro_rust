@@ -122,6 +122,9 @@ No reutiliza servidores existentes; un puerto ocupado hace fallar la ejecución.
   - el control de la barra lateral tiene rol de botón y navegación por teclado;
   - los bloques de código desplazables reciben foco y una etiqueta;
   - el enlace activo de la barra lateral alcanza el tamaño táctil mínimo.
+- La auditoría final corrigió el contraste de enlaces en los temas oscuros; axe no
+  detectó infracciones en la portada, `/clasico/` y la página de tiempos de vida en
+  viewport móvil y tema oscuro.
 
 No se declara conformidad WCAG completa: la auditoría automatizada no sustituye la revisión
 manual con lectores de pantalla ni las pruebas con personas.
@@ -161,7 +164,7 @@ que había quedado tras la interrupción; al cerrarlo, la misma batería complet
 | Fidelidad y navegación | 114 unidades en el seguimiento; 357 enlaces internos y 111 páginas con anclas verificadas. No se editaron los capítulos clásicos ni los listados. Los añadidos editoriales están en la página «Acerca de esta edición» y en el glosario generado. |
 | Cobertura | Revisión heurística por capítulo en `PEDAGOGY.md`. Propiedad y tiempos de vida: 8 cuestionarios, 3 diagramas, una tabla comparativa y 2 ejercicios con pistas. Los demás capítulos aprovechan los ejemplos y proyectos clásicos. |
 | Diagnósticos y práctica | 17 comprobaciones con `rustc` 1.99.1 dentro de la batería Python: 9 fragmentos de actividades y 8 diagnósticos, con código y mensaje original verificados. `mdbook test` también pasó. |
-| Pruebas de navegador | 28 pruebas Playwright superadas en Chromium. Sin infracciones detectadas por axe en las cinco páginas con actividades y en el paso auditado del diagrama oscuro. Incluye exportación y restablecimiento del progreso. |
+| Pruebas de navegador | 29 pruebas Playwright superadas en Chromium. Sin infracciones detectadas por axe en las cinco páginas con actividades y en el paso auditado del diagrama oscuro. Incluye sesión nueva sin progreso heredado, exportación y restablecimiento. |
 | Glosario y portada | Búsqueda en Chromium con `ownership` y `propiedad`; enlace directo al diagrama desde la portada, sin scripts interactivos en la portada. `GLOSSARY.md` sigue siendo la fuente única. |
 | Recursos y privacidad | 6218 referencias locales a recursos HTML (imágenes, scripts, hojas de estilo e iframes) comprobadas en el artefacto, sin archivos faltantes. Las actividades no ejecutan código en el navegador. La edición base conserva su integración previa con el Playground. |
 | Publicación y mantenimiento | `./scripts/build.sh` construye `book/` con `/clasico/`. El artefacto se probó localmente. Publicación manual documentada en `PUBLISHING.md`; sin ejecución remota para esta consolidación. |
@@ -175,10 +178,10 @@ gzip mide tamaño, no latencia ni experiencia en una red real.
 
 | Página | Bytes HTML | Bytes gzip |
 |---|---:|---:|
-| Portada | 23 091 → 23 723 | 6680 → 6935 |
+| Portada | 23 091 → 23 906 | 6680 → 7018 |
 | Propiedad | 73 735 → 76 401 | 20 692 → 21 460 |
-| Tiempos de vida | 72 449 → 75 909 | 18 435 → 19 473 |
-| Impresión | 2 072 626 → 2 079 151 | 489 260 → 491 204 |
+| Tiempos de vida | 72 449 → 75 909 | 18 435 → 19 472 |
+| Impresión | 2 072 626 → 2 079 189 | 489 260 → 491 213 |
 
 El aumento en impresión incluye las fichas estáticas de diagnóstico; no incluye las
 actividades interactivas. El CSS y el JS de la capa suman 6575 bytes en gzip y no se
@@ -193,3 +196,27 @@ La consulta al libro oficial y a la introducción de Brown respondió HTTP 200;
 `book.rustlang-es.org` devolvió HTTP 403 desde este entorno. Eso no permite determinar
 si el sitio es accesible desde otros clientes. No se ha verificado una sincronización
 con una revisión oficial posterior.
+
+### Registro de la auditoría final
+
+- **Alcance:** auditoría de lanzamiento de la candidata 1.0, sin nuevas funcionalidades,
+  dependencias ni cambios arquitectónicos. Punto de comparación:
+  `baseline-consolidacion-1.0` (`35209b2`).
+- **Contenido clásico:** `git diff` no muestra cambios en `src/ch*` ni en `listings/`.
+  Las únicas fuentes editoriales modificadas son `src/acerca-de-esta-edicion.md` y el
+  glosario generado desde `GLOSSARY.md`.
+- **Comentarios pedagógicos:** los listados oficiales conservan sus comentarios en inglés,
+  como exige la política de fidelidad; las aclaraciones se ofrecen en prosa fuera del
+  código. No había comentarios pedagógicos propios que requirieran traducción.
+- **Portada:** el aviso enlaza directamente al modo interactivo, sin cargar CSS/JS de la
+  capa desde la portada. La prueba de sesión nueva verifica que no hay progreso heredado.
+- **Comprobaciones ejecutadas:** `./scripts/verify.sh`, `./scripts/test_examples.sh`,
+  `npm run test:interactive` y las comprobaciones de recursos del artefacto. Los
+  resultados concretos son los de la tabla anterior.
+- **Defectos corregidos:** contraste del diagrama en tema oscuro, solapamiento del panel
+  de progreso con el índice, documentación de sincronización desactualizada y conteos
+  editoriales/estadísticos obsoletos.
+- **Mejoras opcionales, no bloqueantes:** estudio con estudiantes, pruebas con lector de
+  pantalla real, revisión editorial independiente de las 81 unidades no revisadas,
+  ampliación de actividades y evaluación de notas personales. No se presentan como
+  completadas.

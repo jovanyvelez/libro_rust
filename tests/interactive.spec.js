@@ -10,6 +10,19 @@ async function clearAndOpen(page) {
 }
 
 test.describe('capa interactiva', () => {
+  test('una sesión nueva empieza sin progreso ni preferencias guardadas', async ({ browser }) => {
+    const context = await browser.newContext({ baseURL: 'http://127.0.0.1:18766' });
+    const page = await context.newPage();
+    await page.goto(PILOT_PAGE);
+    await expect(page.locator('#trpl-interactive-toggle')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#trpl-progress-panel')).toBeHidden();
+    await page.locator('#trpl-interactive-toggle').click();
+    await expect(page.locator('#trpl-progress-chapters')).toContainText('0 de 5');
+    await expect(page.locator('#trpl-progress-quizzes')).toContainText('0 de 8');
+    await expect(page.locator('.interactive-only').first()).toBeVisible();
+    await context.close();
+  });
+
   test('la edición clásica permanece oculta por defecto', async ({ page }) => {
     await clearAndOpen(page);
     await expect(page.locator('.interactive-only').first()).toBeHidden();

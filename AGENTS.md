@@ -28,8 +28,8 @@ No se debe sustituir la traducción propia por otra traducción comunitaria.
 - Rama de trabajo: `interactive`.
 - Etiqueta de referencia clásica: `baseline-edicion-clasica-2026-12-08`.
 - La traducción clásica está completa y verificada estructuralmente.
-- La capa interactiva se está incorporando primero como piloto en el capítulo 4
-  (propiedad, préstamos y slices).
+- La capa interactiva cubre la propiedad (capítulo 4) y un caso de tiempos de vida
+  (capítulo 10). Se amplía solo con evidencia de uso y sin duplicar el texto clásico.
 
 Antes de cambiar algo, ejecuta:
 
@@ -54,11 +54,12 @@ git status --short
 - `TRPL_INTERACTIVE=0` construye una variante estrictamente clásica.
 - Los scripts de construcción ejecutan `scripts/finalize_interactive.py` después de
   mdBook: retiran los suplementos de impresión y las referencias a recursos interactivos
-  fuera del piloto. `mdbook build` aislado genera una salida intermedia, no publicable.
+  fuera de las páginas con actividades. `mdbook build` aislado genera una salida intermedia,
+  no publicable.
 - La edición por defecto (`book/`) conserva el texto clásico y añade la capa
   interactiva oculta; el lector decide activarla. `build-classic.sh` publica además una
   copia estrictamente clásica en `book/clasico/` y en `/clasico/`.
-- Las URLs públicas no cambian: no se crean páginas nuevas para el piloto.
+- Las URLs públicas no cambian: no se crean páginas nuevas para las actividades.
 
 Documentación detallada: `ARCHITECTURE.md`, `BROWN_ANALYSIS.md`,
 `PEDAGOGY.md`, `INTERACTIVE_STATUS.md`, `COMPATIBILITY.md`.
@@ -129,5 +130,5 @@ python3 -m http.server 8766 --bind 127.0.0.1 -d book
 2. Comprueba `git status` y la rama.
 3. Ejecuta la línea base de verificación.
 4. Trabaja en iteraciones pequeñas.
-5. Añade o actualiza pruebas antes de ampliar el piloto.
+5. Añade o actualiza pruebas antes de ampliar la capa.
 6. Actualiza la documentación al terminar.

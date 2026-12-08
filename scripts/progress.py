@@ -4,7 +4,7 @@
 Uso:
     python3 scripts/progress.py
     python3 scripts/set_status.py ch04-01-what-is-ownership.md translated \
-        --translator "Equipo de traducción" --note "Piloto"
+        --translator "Equipo de traducción" --note "Revisión"
 """
 
 from __future__ import annotations
@@ -80,7 +80,7 @@ def render(data: dict) -> str:
     lines.append("- [x] Fase 4: traducción integral.")
     lines.append("- [x] Fase 5: auditoría global y revisión cruzada.")
     lines.append("- [x] Fase 6: publicación preparada y flujo de integración continua (sin despliegue externo).")
-    lines.append("- [x] Piloto interactivo: propiedad, préstamos y slices.")
+    lines.append("- [x] Capa interactiva: propiedad, préstamos, slices y tiempos de vida.")
     lines.append("- [ ] Validación del piloto con estudiantes reales y revisión editorial independiente.")
     lines.append("")
     lines.append("## Unidades")

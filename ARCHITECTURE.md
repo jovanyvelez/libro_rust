@@ -28,10 +28,10 @@ raíz con la capa opcional y `/clasico/` como edición estrictamente clásica.
 | Componente | Responsabilidad |
 |---|---|
 | `src/` | Texto clásico y ejemplos oficiales. No se contamina con contenido interactivo. |
-| `interactive/manifest.json` | Mapa capítulo → archivos de la capa; metadatos del piloto. |
+| `interactive/manifest.json` | Mapa capítulo → archivos de la capa; metadatos del recorrido. |
 | `interactive/*.html` | Actividades, explicaciones y visualizaciones adicionales. |
 | `scripts/mdbook_interactive.py` | Preprocesador que añade la capa al capítulo correspondiente. |
-| `scripts/finalize_interactive.py` | Retira suplementos de `print.html`, referencias fuera del piloto y recursos de la variante estrictamente clásica. |
+| `scripts/finalize_interactive.py` | Retira suplementos de `print.html`, referencias fuera de las páginas con actividades y recursos de la variante estrictamente clásica. |
 | `scripts/stage_classic.py` | Copia la variante clásica a `book/clasico/` y corrige su URL absoluta de 404. |
 | `theme/interactive.css` | Estilos de la capa, quizzes, visualizaciones y panel de progreso. |
 | `theme/interactive.js` | Activación del modo, quizzes, visualizaciones y progreso local. |
@@ -50,7 +50,7 @@ raíz con la capa opcional y `/clasico/` como edición estrictamente clásica.
 4. Los scripts de construcción ejecutan `finalize_interactive.py`: eliminan los bloques
    delimitados por comentarios de `print.html` y las referencias a los recursos interactivos
    en páginas sin capa. La variante clásica elimina también esos archivos generados.
-   El HTML del piloto entra con `.interactive-only`, que CSS oculta por defecto.
+   El HTML de las actividades entra con `.interactive-only`, que CSS oculta por defecto.
 5. En el navegador, `theme/interactive.js` detecta si hay capa interactiva. Si existe:
    - añade el botón **Interactivo**;
    - añade el panel **Tu progreso** en la barra lateral;
@@ -69,7 +69,7 @@ Alternativas evaluadas:
 | Rama o repositorio separado | Aislamiento. | Duplica publicación y enlaces. | Descartada. |
 | Preprocesador que inyecta una capa oculta | Una fuente, URLs estables, modo opcional, sin duplicar texto. | El HTML adicional viaja en las páginas con actividades. | **Elegida.** |
 | Sustituir el sitio por una SPA | Interactividad total. | Rompe la naturaleza de libro, la accesibilidad y la sincronización. | Descartada. |
-| Integrar mdbook-quiz/Aquascope | Funcionalidades ya hechas. | UI inglesa, dependencias pesadas, toolchain nightly y menor control del feedback. | Descartadas para el piloto; ver `BROWN_ANALYSIS.md`. |
+| Integrar mdbook-quiz/Aquascope | Funcionalidades ya hechas. | UI inglesa, dependencias pesadas, toolchain nightly y menor control del feedback. | Descartadas para esta capa; ver `BROWN_ANALYSIS.md`. |
 
 ## 5. Contrato del contenido interactivo
 
@@ -120,11 +120,11 @@ indicado en `AGENTS.md`.
 
 - **Precálculo de Aquascope:** generar HTML/SVG estático durante la construcción con una
   toolchain fijada y publicar solo el resultado. Requiere validar la licencia, la
-  reproducibilidad y el tamaño. No se adopta en el piloto.
+  reproducibilidad y el tamaño. No se adopta en esta entrega.
 - **mdbook-quiz localizado:** se podría forkear el frontend y sustituir sus cadenas, pero
   el coste de mantenimiento y el feedback por distractor siguen siendo superiores a la
   solución actual.
-- **Notas personales:** se evaluarán después del piloto; requieren un diseño de privacidad
+- **Notas personales:** se evaluarán después de esta entrega; requieren un diseño de privacidad
   y accesibilidad específico. No se implementan todavía.
 - **Exportación/importación completa:** la exportación ya existe; la importación se
   pospone para no introducir validaciones de archivos y riesgos de datos innecesarios.

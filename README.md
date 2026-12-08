@@ -11,24 +11,27 @@ proyecto Rust.**
 ## Estado
 
 La traducción integral clásica está completa: 114 unidades y 188 615 palabras, con 33
-unidades revisadas de forma independiente. La consolidación local ofrece actividades
-opcionales de propiedad (capítulo 4) y tiempos de vida (capítulo 10), además de una guía
-de diagnósticos. La edición clásica sigue siendo el modo predeterminado. Consulta
-[`PROGRESS.md`](PROGRESS.md) e
+unidades revisadas de forma independiente. La candidata 1.0 incluye actividades
+opcionales de propiedad (capítulo 4) y tiempos de vida (capítulo 10), ocho fichas de
+diagnóstico y una portada con acceso directo a la experiencia interactiva. La edición
+clásica sigue siendo el modo predeterminado. Consulta [`PROGRESS.md`](PROGRESS.md) e
 [`INTERACTIVE_STATUS.md`](INTERACTIVE_STATUS.md).
 
-> La consolidación se prepara en `interactive`. El sitio público conserva el despliegue previo.
+El sitio público se despliega manualmente desde `interactive`; `main` conserva la línea
+clásica. La edición estrictamente clásica se mantiene en `/clasico/`.
 
 Comprobaciones principales ya superadas:
 
-- `mdbook build` sin advertencias de HTML.
+- `./scripts/build.sh` sin advertencias de HTML.
 - 357 enlaces internos y 111 páginas con las anclas originales conservadas.
+- 29 pruebas de navegador y 8 pruebas Python; 17 casos contrastados con `rustc`.
 - Estructura, bloques de código y directivas verificados en las 114 unidades.
 - Ejemplos de código compilados y ejecutados con `mdbook test`.
 - Búsqueda comprobada con palabras acentuadas, `ñ`, términos en inglés y equivalentes en español.
 - Auditoría terminológica sin incidencias y glosario del lector generado desde `GLOSSARY.md`.
 - Ocho cuestionarios, tres visualizaciones, una tabla comparativa y dos ejercicios con pistas.
 - La capa interactiva no realiza peticiones externas y pasa axe-core; la edición clásica funciona sin JavaScript.
+- Los comentarios de los listados oficiales se conservan en inglés por fidelidad; las explicaciones pedagógicas se ofrecen fuera del código, sin alterar los ejemplos.
 
 ## Fuente de verdad
 
@@ -59,8 +62,8 @@ en el momento de iniciar el proyecto. `origin` apunta a la edición española; c
 │   ├── trpl/                 # Crate de apoyo usado por los ejemplos
 │   └── mdbook-trpl/          # Preprocesadores del libro (notas y listados)
 ├── theme/                    # Tema, localización e interfaz interactiva
-├── interactive/              # Capa educativa opcional (piloto del capítulo 4)
-├── tests/                    # Pruebas Playwright de la capa interactiva
+├── interactive/              # Capa educativa opcional (capítulos 4 y 10)
+├── tests/                    # Pruebas Playwright y regresiones Python
 ├── scripts/                  # Construcción, verificación y sincronización
 ├── reference/src/            # Fuente inglesa fijada para comparación y verificación
 ├── data/heading-ids.json     # Anclas originales por página
@@ -74,8 +77,8 @@ en el momento de iniciar el proyecto. `origin` apunta a la edición española; c
 ├── BROWN_ANALYSIS.md         # Evaluación de la edición de Brown
 ├── PEDAGOGY.md               # Criterios pedagógicos
 ├── ROADMAP.md                # Plan de evolución
-├── INTERACTIVE_STATUS.md     # Estado del piloto
-├── PILOT_REPORT.md           # Informe del piloto
+├── INTERACTIVE_STATUS.md     # Estado de la capa interactiva
+├── PILOT_REPORT.md           # Informe del piloto y su consolidación
 ├── QA_REPORT.md              # Línea base y resultados de calidad
 ├── COMPATIBILITY.md          # Versiones y compatibilidad
 ├── DECISIONS.md              # Registro de decisiones
@@ -132,8 +135,8 @@ que requieren compilar `packages/mdbook-trpl` con la toolchain fijada. La primer
 compilación tarda unos segundos; las siguientes reutilizan la caché.
 
 Usa los scripts para construir la salida final: además de mdBook, retiran los suplementos
-de impresión y los recursos interactivos fuera del piloto. `mdbook build` y `mdbook serve`
-por sí solos generan una salida intermedia sin esa finalización.
+de impresión y los recursos interactivos fuera de las páginas con actividades. `mdbook build`
+y `mdbook serve` por sí solos generan una salida intermedia sin esa finalización.
 
 ## Verificación
 
@@ -160,6 +163,8 @@ Para validar la capa interactiva y sus pruebas de navegador:
 
 ```bash
 python3 scripts/check_interactive.py book
+python3 scripts/check_interactive.py --classic book-classic
+python3 -m unittest discover -s tests -p 'test_*.py'
 npm ci
 npx playwright install chromium
 npm run test:interactive
@@ -176,16 +181,17 @@ Este último comando usa explícitamente la toolchain 1.99 para que `trpl` y
 
 ## Sincronización con el original
 
-El repositorio parte del historial oficial. Para preparar una actualización:
+El historial local no acredita una ascendencia común con `rust-lang/book`, así que no se
+recomienda fusionar automáticamente. Para comparar dos revisiones oficiales fijadas:
 
 ```bash
-./scripts/sync-upstream.sh
+./scripts/sync-upstream.sh SHA_NUEVA SHA_BASE
 ```
 
-El script crea una rama `sync/upstream-AAAA-MM-DD` y fusiona `upstream/main`. Resuelve los
-conflictos conservando la traducción, actualiza `reference/src/`, regenera las anclas y
-ejecuta las verificaciones. La rama de trabajo actual es `main`; no se publica nada desde el
-script.
+El script obtiene las revisiones desde la URL oficial, muestra el delta y no crea ramas,
+fusiona ni publica. La base predeterminada es la revisión fijada del proyecto. Aplica
+manualmente los cambios sobre la traducción y conserva las anclas; consulta
+[`UPSTREAM.md`](UPSTREAM.md).
 
 ## Decisiones de localización
 

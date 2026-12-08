@@ -1,4 +1,15 @@
 /* Correcciones del tema base, también necesarias sin la capa interactiva. */
+html.coal,
+html.navy,
+html.ayu {
+  --links: #79c0ff;
+}
+
+main a:not(.header) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .sidebar a.active {
   min-height: 24px;
   display: flex;
