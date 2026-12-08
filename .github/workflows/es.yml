@@ -2,13 +2,19 @@ name: Edición en español
 
 on:
   push:
-    branches: [es]
+    branches: [main, es]
   pull_request:
-    branches: [es]
+    branches: [main, es]
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 env:
   MDBOOK_VERSION: 0.5.1
@@ -61,9 +67,23 @@ jobs:
       - name: Probar ejemplos de código
         run: ./scripts/test_examples.sh
 
-      - name: Publicar artefacto del sitio
-        uses: actions/upload-artifact@v4
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empaquetar el sitio para Pages
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: libro-es
           path: book/
-          if-no-files-found: error
+
+  deploy:
+    name: Desplegar en GitHub Pages
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar
+        id: deployment
+        uses: actions/deploy-pages@v4

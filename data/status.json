@@ -746,17 +746,17 @@
     },
     "ch20-03-advanced-types.md": {
       "words": 2089,
-      "status": "verified",
+      "status": "reviewed",
       "translator": "Agente correspondiente",
-      "reviewer": null,
-      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+      "reviewer": "Revisor tipos y funciones avanzadas",
+      "notes": "Revisión independiente"
     },
     "ch20-04-advanced-functions-and-closures.md": {
       "words": 1178,
-      "status": "verified",
+      "status": "reviewed",
       "translator": "Agente correspondiente",
-      "reviewer": null,
-      "notes": "Verificación automática global: estructura, código, anclas, enlaces y ejemplos."
+      "reviewer": "Revisor tipos y funciones avanzadas",
+      "notes": "Revisión independiente"
     },
     "ch20-05-macros.md": {
       "words": 3691,
@@ -803,7 +803,7 @@
   },
   "checks": [
     "Traducción integral completada: 114 unidades y 188 615 palabras originales.",
-    "31 unidades con revisión independiente; 83 verificadas automáticamente y por muestreo.",
+    "33 unidades con revisión independiente; 81 verificadas automáticamente y por muestreo.",
     "Sitio construido con mdBook 0.5.1 y Rust 1.99.1 sin advertencias de HTML.",
     "check_links.py: 345 enlaces internos comprobados, 0 anclas rotas.",
     "check_anchors.py: anclas originales conservadas en 111 páginas.",

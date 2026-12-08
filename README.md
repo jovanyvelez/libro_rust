@@ -11,7 +11,7 @@ proyecto Rust.**
 ## Estado
 
 La traducción integral está completa: las 114 unidades del inventario y las 188 615
-palabras del original están traducidas y auditadas; 31 unidades cuentan además con
+palabras del original están traducidas y auditadas; 33 unidades cuentan además con
 revisión independiente. Consulta
 [`PROGRESS.md`](PROGRESS.md) para ver el estado detallado y las verificaciones realizadas.
 

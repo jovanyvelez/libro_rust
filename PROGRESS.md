@@ -9,8 +9,8 @@ Este archivo se genera con `python3 scripts/progress.py` a partir de `data/statu
 - Unidades inventariadas: **114**
 - Palabras originales: **188 615**
 - Palabras traducidas (traducido, revisado o verificado): **188 615** (100.0 %)
-- Revisado: **31**
-- Verificado: **83**
+- Revisado: **33**
+- Verificado: **81**
 
 ## Hitos
 
@@ -131,8 +131,8 @@ Este archivo se genera con `python3 scripts/progress.py` a partir de `data/statu
 | `ch20-00-advanced-features.md` | 197 | Verificado | Agente correspondiente | — | Verificación automática global: estructura, código, anclas, enlaces y ejemplos. |
 | `ch20-01-unsafe-rust.md` | 4348 | Revisado | Agente correspondiente | Revisor unsafe y macros | Revisión independiente |
 | `ch20-02-advanced-traits.md` | 3101 | Verificado | Agente correspondiente | — | Verificación automática global: estructura, código, anclas, enlaces y ejemplos. |
-| `ch20-03-advanced-types.md` | 2089 | Verificado | Agente correspondiente | — | Verificación automática global: estructura, código, anclas, enlaces y ejemplos. |
-| `ch20-04-advanced-functions-and-closures.md` | 1178 | Verificado | Agente correspondiente | — | Verificación automática global: estructura, código, anclas, enlaces y ejemplos. |
+| `ch20-03-advanced-types.md` | 2089 | Revisado | Agente correspondiente | Revisor tipos y funciones avanzadas | Revisión independiente |
+| `ch20-04-advanced-functions-and-closures.md` | 1178 | Revisado | Agente correspondiente | Revisor tipos y funciones avanzadas | Revisión independiente |
 | `ch20-05-macros.md` | 3691 | Revisado | Agente correspondiente | Revisor unsafe y macros | Revisión independiente |
 | `ch21-00-final-project-a-web-server.md` | 355 | Verificado | Agente servidor web I | — | Verificación automática global: estructura, código, anclas, enlaces y ejemplos. |
 | `ch21-01-single-threaded.md` | 3411 | Verificado | Agente servidor web I | — | Verificación automática global: estructura, código, anclas, enlaces y ejemplos. |
@@ -143,7 +143,7 @@ Este archivo se genera con `python3 scripts/progress.py` a partir de `data/statu
 ## Verificaciones
 
 - Traducción integral completada: 114 unidades y 188 615 palabras originales.
-- 31 unidades con revisión independiente; 83 verificadas automáticamente y por muestreo.
+- 33 unidades con revisión independiente; 81 verificadas automáticamente y por muestreo.
 - Sitio construido con mdBook 0.5.1 y Rust 1.99.1 sin advertencias de HTML.
 - check_links.py: 345 enlaces internos comprobados, 0 anclas rotas.
 - check_anchors.py: anclas originales conservadas en 111 páginas.

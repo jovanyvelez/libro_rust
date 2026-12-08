@@ -2,7 +2,7 @@
 
 El sistema de tipos de Rust tiene algunas características que hemos mencionado
 hasta ahora pero que aún no hemos analizado. Empezaremos hablando de los
-newtypes en general, mientras examinamos por qué son útiles como tipos. Después
+newtypes en general y examinaremos por qué son útiles como tipos. Después
 pasaremos a los alias de tipo, una característica similar a los newtypes pero
 con una semántica ligeramente distinta. También hablaremos del tipo `!` y de los
 tipos de tamaño dinámico.
@@ -44,7 +44,7 @@ del capítulo 18.
 
 <a id="creating-type-synonyms-with-type-aliases"></a>
 
-### Sinónimos de tipos y alias de tipo {#type-synonyms-and-type-aliases}
+### Sinónimos de tipo y alias de tipo {#type-synonyms-and-type-aliases}
 
 Rust ofrece la posibilidad de declarar un _alias de tipo_ para dar otro nombre
 a un tipo existente. Para ello usamos la palabra clave `type`. Por ejemplo,
@@ -112,7 +112,7 @@ reducir la repetición. Considera el módulo `std::io` de la biblioteca estánda
 Las operaciones de E/S a menudo devuelven un `Result<T, E>` para manejar las
 situaciones en las que fallan. Esta biblioteca tiene una
 estructura `std::io::Error` que representa todos los posibles errores de E/S.
-Muchas de las funciones de `std::io` devolverán `Result<T, E>` donde la `E` es
+Muchas de las funciones de `std::io` devuelven `Result<T, E>` donde la `E` es
 `std::io::Error`, como estas funciones del trait `Write`:
 
 ```rust,noplayground
@@ -128,7 +128,7 @@ declaración de alias de tipo:
 
 Como esta declaración está en el módulo `std::io`, podemos usar el alias
 totalmente cualificado `std::io::Result<T>`; es decir, un `Result<T, E>` con la
-`E` rellenada como `std::io::Error`. Las firmas de las funciones del trait
+`E` rellenada con `std::io::Error`. Las firmas de las funciones del trait
 `Write` acaban pareciéndose a esto:
 
 ```rust,noplayground
@@ -152,9 +152,9 @@ retorna. Aquí tienes un ejemplo:
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-07-never-type/src/lib.rs:here}}
 ```
 
-Este código se lee como «la función `bar` retorna never». Las funciones que
-retornan never se llaman _funciones divergentes_. No podemos crear valores de
-tipo `!`, así que `bar` nunca podrá retornar.
+Este código se lee como «la función `bar` retorna el tipo never». Las
+funciones que retornan el tipo never se llaman _funciones divergentes_. No
+podemos crear valores de tipo `!`, así que `bar` nunca podrá retornar.
 
 Pero ¿de qué sirve un tipo para el que nunca puedes crear valores? Recuerda el
 código del listado 2-5, que forma parte del juego de adivinanzas; hemos
@@ -182,7 +182,7 @@ Rust requiere que `guess` tenga un solo tipo. Entonces, ¿qué devuelve
 `continue`? ¿Cómo se nos permitió devolver un `u32` desde una rama y tener otra
 rama que termina en `continue` en el listado 20-27?
 
-Como quizá hayas adivinado, `continue` tiene un valor `!`. Es decir, cuando Rust
+Como habrás adivinado, `continue` tiene un valor `!`. Es decir, cuando Rust
 calcula el tipo de `guess`, mira ambas ramas, la primera con un valor
 de tipo `u32` y la segunda con un valor `!`. Como `!` nunca puede tener un
 valor, Rust decide que el tipo de `guess` es `u32`.
@@ -220,8 +220,8 @@ terminaría cuando llegara al `break`.
 ### Tipos de tamaño dinámico y el trait `Sized` {#dynamically-sized-types-and-the-sized-trait}
 
 Rust necesita conocer ciertos detalles sobre sus tipos, como cuánto espacio
-asignar para un valor de un tipo concreto. Esto deja un rincón de su sistema de
-tipos un poco confuso al principio: el concepto de _tipos de tamaño dinámico_.
+asignar para un valor de un tipo concreto. Esto deja una parte de su sistema de
+tipos un poco confusa al principio: el concepto de _tipos de tamaño dinámico_.
 A veces se les llama _DST_ o tipos sin tamaño conocido; estos tipos nos permiten
 escribir código con valores cuyo tamaño solo podemos conocer en tiempo de
 ejecución.
@@ -249,7 +249,7 @@ tipo de `s1` y `s2` sea un slice de cadena (`&str`) en lugar de `str`. Recuerda
 que, en la sección [«Slices de cadena»][string-slices]<!-- ignore --> del capítulo 4,
 la estructura de datos slice solo almacena la posición inicial y la longitud
 del slice. Así, aunque `&T` es un único valor que almacena la dirección de
-memoria de donde se encuentra el `T`, un slice de cadena consta de _dos_ valores: la
+memoria donde se encuentra el `T`, un slice de cadena consta de _dos_ valores: la
 dirección del `str` y su longitud. Por lo tanto, podemos conocer el tamaño de un
 valor de slice de cadena en tiempo de compilación: es el doble del tamaño de
 un `usize`. Es decir, siempre conocemos el tamaño de un slice de cadena, sin
@@ -261,9 +261,9 @@ valores de tipos de tamaño dinámico detrás de algún tipo de puntero.
 
 Podemos combinar `str` con todo tipo de punteros: por ejemplo, `Box<str>` o
 `Rc<str>`. De hecho, ya has visto esto antes, pero con un tipo de tamaño
-dinámico diferente: los traits. Cada trait es un tipo de tamaño dinámico al que
-podemos referirnos usando el nombre del trait. En la sección [«Usar objetos
-trait para abstraer comportamiento
+dinámico diferente: los objetos trait. Cada trait da lugar a un tipo de tamaño
+dinámico al que podemos referirnos usando el nombre del trait. En la sección
+[«Usar objetos trait para abstraer comportamiento
 compartido»][using-trait-objects-to-abstract-over-shared-behavior]<!--
 ignore --> del capítulo 18, mencionamos que para usar traits como objetos trait,
 debemos ponerlos detrás de un puntero, como `&dyn Trait` o `Box<dyn Trait>`
@@ -272,8 +272,9 @@ debemos ponerlos detrás de un puntero, como `&dyn Trait` o `Box<dyn Trait>`
 Para trabajar con DST, Rust proporciona el trait `Sized` para determinar si el
 tamaño de un tipo se conoce o no en tiempo de compilación. Este trait se
 implementa automáticamente para todo aquello cuyo tamaño se conoce en tiempo de
-compilación. Además, Rust añade implícitamente una restricción sobre `Sized` a
-todas las funciones genéricas. Es decir, una definición de función genérica como esta:
+compilación. Además, Rust añade implícitamente una restricción de trait sobre
+`Sized` a todas las funciones genéricas. Es decir, una definición de función
+genérica como esta:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-12-generic-fn-definition/src/lib.rs}}

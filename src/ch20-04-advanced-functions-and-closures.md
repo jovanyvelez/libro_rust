@@ -99,10 +99,10 @@ como argumentos de métodos que toman clausuras, como se ve en el listado 20-31.
 
 </Listing>
 
-Aquí creamos instancias de `Status::Value` usando cada valor `u32` del rango
-sobre el que se llama a `map`, mediante la función inicializadora de
+Aquí creamos instancias de `Status::Value` con cada valor `u32` del rango
+sobre el que se llama a `map`, usando la función inicializadora de
 `Status::Value`. Algunas personas prefieren este estilo y otras prefieren usar
-clausuras. Ambos estilos compilan al mismo código, así que usa el que te
+clausuras. Ambos estilos generan el mismo código, así que usa el que te
 resulte más claro.
 
 ### Devolver clausuras {#returning-closures}
@@ -144,8 +144,8 @@ listado 20-33.
 
 Aquí tenemos dos funciones, `returns_closure` y `returns_initialized_closure`,
 que devuelven ambas `impl Fn(i32) -> i32`. Observa que las clausuras que
-devuelven son distintas, aunque implementan el mismo tipo. Si intentamos
-compilar esto, Rust nos hace saber que no funcionará:
+devuelven son distintas, aunque implementan el mismo trait. Si intentamos
+compilar esto, Rust nos indica que no funcionará:
 
 ```text
 {{#include ../listings/ch20-advanced-features/listing-20-33/output.txt}}
