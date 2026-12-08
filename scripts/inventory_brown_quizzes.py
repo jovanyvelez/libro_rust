@@ -54,7 +54,7 @@ def main() -> int:
     for md in sorted(src.glob("*.md")):
         heading = None
         for number, line in enumerate(md.read_text(encoding="utf-8").splitlines(), start=1):
-            if line.startswith("#"):
+            if re.match(r"^#{1,6}\s", line):
                 heading = line.lstrip("#").strip()
             for raw in MARKER.findall(line):
                 name = Path(raw).name
@@ -169,12 +169,31 @@ def main() -> int:
         "placements": placements,
         "files": files,
         "integration": {
-            "status": "no_integrado",
+            "status": "parcial",
+            "integrated": {
+                "brown-ch03-01-mut": {
+                    "source": "ch03-01-variables-and-mutability-sec1-variables.toml",
+                    "source_id": "dcf53c67-b3c9-4c54-8da0-90749cc669e8",
+                    "page": "ch03-01-variables-and-mutability.html",
+                    "type": "ShortAnswer",
+                },
+                "brown-ch04-01-move-tracing": {
+                    "source": "ch04-01-ownership-sec2-moves.toml",
+                    "source_id": "94425a4e-043e-47f8-9fba-c5b09fb60aa3",
+                    "page": "ch04-01-what-is-ownership.html",
+                    "type": "Tracing",
+                },
+                "brown-ch04-02-round-all": {
+                    "source": "ch04-05-ownership-recap.toml",
+                    "source_id": "1ec0098c-c5dc-46de-a889-b6659c0af757",
+                    "page": "ch04-02-references-and-borrowing.html",
+                    "type": "MultipleChoice",
+                },
+            },
+            "pending": totals["questions"] - 3,
             "reason": (
-                f"La adaptación completa requiere traducir {totals['words']} palabras, "
-                "extender el motor para tres tipos, resolver las posiciones de los "
-                "93 archivos y validar los programas contra Rust; no se ha presentado "
-                "como integración parcial."
+                f"Quedan {totals['questions'] - 3} preguntas por traducir y validar; "
+                "el primer lote usa los tres tipos y conserva la trazabilidad."
             ),
         },
     }

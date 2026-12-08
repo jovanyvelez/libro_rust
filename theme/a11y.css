@@ -20,3 +20,8 @@ pre code[tabindex="0"]:focus-visible {
   outline: 2px solid var(--links, currentColor);
   outline-offset: 2px;
 }
+
+pre .buttons button {
+  min-width: 24px;
+  min-height: 24px;
+}

@@ -47,7 +47,18 @@ class LayerParser(HTMLParser):
         if tag == "section" and "trpl-layer" in classes:
             self.sections.append(attrs)
         if tag == "div" and "trpl-quiz" in classes:
-            self.current_quiz = {"id": attrs.get("data-quiz-id", ""), "inputs": [], "legends": 0, "prompt": False, "explanation": attrs.get("data-explanation", "")}
+            self.current_quiz = {
+                "id": attrs.get("data-quiz-id", ""),
+                "type": attrs.get("data-quiz-type", "multiple"),
+                "inputs": [],
+                "legends": 0,
+                "prompt": False,
+                "explanation": attrs.get("data-explanation", ""),
+                "answer": attrs.get("data-answer", ""),
+                "expected_compile": attrs.get("data-expected-compile", ""),
+                "expected_stdout": attrs.get("data-expected-stdout", ""),
+                "expected_line": attrs.get("data-expected-line", ""),
+            }
             self.quizzes.append(self.current_quiz)
             self.quiz_depth = 1
         elif tag == "div" and self.current_quiz is not None:
@@ -176,16 +187,30 @@ def main() -> int:
                     errors.append(f"{quiz_id}: explicación ausente o demasiado breve")
                 if quiz["legends"] != 1:
                     errors.append(f"{quiz_id}: debe tener exactamente un legend")
-                correct = [i for i in quiz["inputs"] if i.get("data-correct") == "true"]
-                if len(correct) != 1:
-                    errors.append(f"{quiz_id}: debe haber exactamente una respuesta correcta; hay {len(correct)}")
+                if quiz["type"] == "short":
+                    text_inputs = [i for i in quiz["inputs"] if i.get("type") == "text"]
+                    if len(text_inputs) != 1:
+                        errors.append(f"{quiz_id}: ShortAnswer debe tener exactamente un campo de texto")
+                    if not quiz["answer"]:
+                        errors.append(f"{quiz_id}: ShortAnswer no tiene data-answer")
+                elif quiz["type"] == "tracing":
+                    if quiz["expected_compile"] not in {"true", "false"}:
+                        errors.append(f"{quiz_id}: Tracing no declara data-expected-compile")
+                    if quiz["expected_compile"] == "true" and not quiz["expected_stdout"]:
+                        errors.append(f"{quiz_id}: Tracing compilable no declara data-expected-stdout")
+                    if quiz["expected_compile"] == "false" and not quiz["expected_line"]:
+                        errors.append(f"{quiz_id}: Tracing no compilable no declara data-expected-line")
                 else:
-                    correct_positions.append(quiz["inputs"].index(correct[0]))
-                if len(quiz["inputs"]) < 2:
-                    errors.append(f"{quiz_id}: debe tener al menos dos opciones")
-                for index, option in enumerate(quiz["inputs"], start=1):
-                    if not option.get("data-feedback", "").strip():
-                        errors.append(f"{quiz_id}: la opción {index} no tiene data-feedback")
+                    correct = [i for i in quiz["inputs"] if i.get("data-correct") == "true"]
+                    if len(correct) != 1:
+                        errors.append(f"{quiz_id}: debe haber exactamente una respuesta correcta; hay {len(correct)}")
+                    else:
+                        correct_positions.append(quiz["inputs"].index(correct[0]))
+                    if len(quiz["inputs"]) < 2:
+                        errors.append(f"{quiz_id}: debe tener al menos dos opciones")
+                    for index, option in enumerate(quiz["inputs"], start=1):
+                        if not option.get("data-feedback", "").strip():
+                            errors.append(f"{quiz_id}: la opción {index} no tiene data-feedback")
             for viz in parser.viz:
                 all_viz.append(viz["id"])
                 if not viz["id"]:

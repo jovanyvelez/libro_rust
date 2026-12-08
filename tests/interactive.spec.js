@@ -10,6 +10,27 @@ async function clearAndOpen(page) {
 }
 
 test.describe('capa interactiva', () => {
+  test('las preguntas de respuesta corta y de análisis de ejecución se evalúan', async ({ page }) => {
+    await page.goto('/ch03-01-variables-and-mutability.html');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await page.locator('#trpl-interactive-toggle').click();
+    const shortQuiz = page.locator('.trpl-quiz[data-quiz-id="brown-ch03-01-mut"]');
+    await shortQuiz.locator('.trpl-short-input').fill('mut');
+    await shortQuiz.locator('.trpl-quiz-check').click();
+    await expect(shortQuiz.locator('.trpl-quiz-feedback')).toContainText('Correcto');
+    await expect(page.locator('#trpl-progress-quizzes')).toContainText('1 de 11');
+
+    await page.goto('/ch04-01-what-is-ownership.html');
+    await expect(page.locator('#trpl-interactive-toggle')).toHaveAttribute('aria-pressed', 'true');
+    const tracingQuiz = page.locator('.trpl-quiz[data-quiz-id="brown-ch04-01-move-tracing"]');
+    await tracingQuiz.getByRole('radio', { name: 'Sí, compila.' }).check();
+    await tracingQuiz.locator('.trpl-tracing-stdout').fill('hello world');
+    await tracingQuiz.locator('.trpl-quiz-check').click();
+    await expect(tracingQuiz.locator('.trpl-quiz-feedback')).toContainText('Correcto');
+    await expect(page.locator('#trpl-progress-quizzes')).toContainText('2 de 11');
+  });
+
   test('una sesión nueva empieza sin progreso ni preferencias guardadas', async ({ browser }) => {
     const context = await browser.newContext({ baseURL: 'http://127.0.0.1:18766' });
     const page = await context.newPage();
@@ -17,8 +38,8 @@ test.describe('capa interactiva', () => {
     await expect(page.locator('#trpl-interactive-toggle')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#trpl-progress-panel')).toBeHidden();
     await page.locator('#trpl-interactive-toggle').click();
-    await expect(page.locator('#trpl-progress-chapters')).toContainText('0 de 5');
-    await expect(page.locator('#trpl-progress-quizzes')).toContainText('0 de 8');
+    await expect(page.locator('#trpl-progress-chapters')).toContainText('0 de 6');
+    await expect(page.locator('#trpl-progress-quizzes')).toContainText('0 de 11');
     await expect(page.locator('.interactive-only').first()).toBeVisible();
     await context.close();
   });
@@ -66,7 +87,7 @@ test.describe('capa interactiva', () => {
     await quiz.locator('.trpl-quiz-check').click();
 
     await expect(quiz.locator('.trpl-quiz-feedback')).toContainText('Correcto');
-    await expect(page.locator('#trpl-progress-quizzes')).toContainText('1 de 8');
+    await expect(page.locator('#trpl-progress-quizzes')).toContainText('1 de 11');
     await expect(quiz.locator('.trpl-quiz-history')).toBeVisible();
     expect(await quiz.locator('input[type="radio"]').evaluateAll(inputs => inputs.every(input => input.disabled))).toBe(true);
     await expect(quiz.locator('.trpl-quiz-retry')).toBeVisible();
@@ -74,7 +95,7 @@ test.describe('capa interactiva', () => {
     await page.reload();
     await expect(page.locator('.interactive-only').first()).toBeVisible();
     await expect(page.locator('.trpl-quiz[data-quiz-id="ch04-01-stack-heap"] .trpl-quiz-history')).toBeVisible();
-    await expect(page.locator('#trpl-progress-quizzes')).toContainText('1 de 8');
+    await expect(page.locator('#trpl-progress-quizzes')).toContainText('1 de 11');
   });
 
   test('una respuesta incorrecta ofrece retroalimentación y permite reintentar', async ({ page }) => {
@@ -115,10 +136,10 @@ test.describe('capa interactiva', () => {
     const complete = page.locator('[data-complete-chapter="ch04-01"]');
     await complete.click();
     await expect(complete).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#trpl-progress-chapters')).toContainText('1 de 5');
+    await expect(page.locator('#trpl-progress-chapters')).toContainText('1 de 6');
 
     await page.reload();
-    await expect(page.locator('#trpl-progress-chapters')).toContainText('1 de 5');
+    await expect(page.locator('#trpl-progress-chapters')).toContainText('1 de 6');
     await expect(page.locator('[data-complete-chapter="ch04-01"]')).toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -135,7 +156,7 @@ test.describe('capa interactiva', () => {
 
     page.once('dialog', dialog => dialog.accept());
     await page.locator('#trpl-progress-reset').click();
-    await expect(page.locator('#trpl-progress-chapters')).toContainText('0 de 5');
+    await expect(page.locator('#trpl-progress-chapters')).toContainText('0 de 6');
     await expect(page.locator('[data-complete-chapter="ch04-01"]')).toHaveAttribute('aria-pressed', 'false');
   });
 

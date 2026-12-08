@@ -173,6 +173,25 @@ assert_eq!(saludo(), "hola");</code></pre>
 <p>El llamador recibe el <code>String</code>. Si en cambio quisieras devolver una vista de un texto recibido como argumento, podrías devolver una referencia ligada al préstamo de entrada.</p>
 </details>
 </details>
+
+<div class="trpl-quiz" data-quiz-id="brown-ch04-02-round-all" data-explanation="La especificación pide modificar el vector en el lugar, así que la firma adecuada recibe una referencia mutable. Una referencia compartida no permite la modificación y un vector propio no expresa la intención de modificar el valor del llamador." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch04-05-ownership-recap.toml:1ec0098c-c5dc-46de-a889-b6659c0af757">
+<p class="trpl-activity-kicker">Elige la firma</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-round-all">Una función <code>round_all</code> recibe una lista de números de punto flotante y redondea cada número in situ al entero más cercano. ¿Cuál es la firma más adecuada?</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-round-all">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch04-02-round-all" value="a" data-correct="false" data-feedback="Un vector propio transfiere la propiedad y no modifica el vector del llamador."><span class="trpl-option-text"><code>fn round_all(v: Vec&lt;f32&gt;);</code></span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch04-02-round-all" value="b" data-correct="false" data-feedback="Una referencia compartida permite leer, pero no modificar los elementos."><span class="trpl-option-text"><code>fn round_all(v: &amp;Vec&lt;f32&gt;);</code></span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch04-02-round-all" value="c" data-correct="true" data-feedback="La referencia mutable permite modificar el vector original sin transferir su propiedad."><span class="trpl-option-text"><code>fn round_all(v: &amp;mut Vec&lt;f32&gt;);</code></span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch04-02-round-all" value="d" data-correct="false" data-feedback="Devolver un vector nuevo no cumple la especificación de modificar el vector in situ y añade una asignación."><span class="trpl-option-text"><code>fn round_all(v: &amp;Vec&lt;f32&gt;) -&gt; Vec&lt;f32&gt;;</code></span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#mutable-references">referencias mutables</a>.</p>
+</div>
 <!-- /trpl-before -->
 
 <button type="button" class="trpl-complete" data-complete-chapter="ch04-02" aria-pressed="false">Marcar sección como completada</button>

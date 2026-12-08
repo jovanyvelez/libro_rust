@@ -32,8 +32,8 @@ test.describe('accesibilidad de la capa interactiva', () => {
     await page.reload();
     await page.locator('#trpl-interactive-toggle').click();
 
-    await expect(page.locator('.trpl-quiz fieldset legend')).toHaveCount(3);
-    await expect(page.locator('.trpl-quiz .trpl-quiz-feedback[role="status"]')).toHaveCount(3);
+    await expect(page.locator('.trpl-quiz fieldset legend')).toHaveCount(4);
+    await expect(page.locator('.trpl-quiz .trpl-quiz-feedback[role="status"]')).toHaveCount(4);
     await expect(page.locator('.trpl-viz .trpl-viz-fallback')).toHaveCount(1);
     await expect(page.locator('.trpl-viz [data-viz-prev]')).toHaveAttribute('disabled', '');
   });
@@ -56,6 +56,7 @@ test.describe('accesibilidad de la capa interactiva', () => {
 test('las páginas con actividades pasan axe con el modo activo', async ({ page }) => {
   test.setTimeout(90_000);
   const pages = [
+    '/ch03-01-variables-and-mutability.html',
     '/ch04-00-understanding-ownership.html',
     '/ch04-01-what-is-ownership.html',
     '/ch04-02-references-and-borrowing.html',

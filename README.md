@@ -12,8 +12,8 @@ proyecto Rust.**
 
 La traducción integral clásica está completa: 114 unidades y 188 615 palabras, con 33
 unidades revisadas de forma independiente. La candidata 1.0 incluye actividades
-opcionales de propiedad (capítulo 4) y tiempos de vida (capítulo 10), ocho fichas de
-diagnóstico y una portada con acceso directo a la experiencia interactiva. La edición
+opcionales de propiedad (capítulo 4), tiempos de vida (capítulo 10) y una prueba breve
+de mutabilidad (capítulo 3), ocho fichas de diagnóstico y una portada con acceso directo a la experiencia interactiva. La edición
 clásica sigue siendo el modo predeterminado. Consulta [`PROGRESS.md`](PROGRESS.md) e
 [`INTERACTIVE_STATUS.md`](INTERACTIVE_STATUS.md).
 
@@ -24,12 +24,12 @@ Comprobaciones principales ya superadas:
 
 - `./scripts/build.sh` sin advertencias de HTML.
 - 357 enlaces internos y 111 páginas con las anclas originales conservadas.
-- 29 pruebas de navegador y 8 pruebas Python; 17 casos contrastados con `rustc`.
+- 31 pruebas de navegador y 8 pruebas Python; 18 casos contrastados con `rustc`.
 - Estructura, bloques de código y directivas verificados en las 114 unidades.
 - Ejemplos de código compilados y ejecutados con `mdbook test`.
 - Búsqueda comprobada con palabras acentuadas, `ñ`, términos en inglés y equivalentes en español.
 - Auditoría terminológica sin incidencias y glosario del lector generado desde `GLOSSARY.md`.
-- Ocho cuestionarios, tres visualizaciones, una tabla comparativa y dos ejercicios con pistas.
+- Once cuestionarios de tres tipos, tres visualizaciones, una tabla comparativa y dos ejercicios con pistas.
 - La capa interactiva no realiza peticiones externas y pasa axe-core; la edición clásica funciona sin JavaScript.
 - Los comentarios de los listados oficiales se conservan en inglés por fidelidad; las explicaciones pedagógicas se ofrecen fuera del código, sin alterar los ejemplos.
 
@@ -62,7 +62,7 @@ en el momento de iniciar el proyecto. `origin` apunta a la edición española; c
 │   ├── trpl/                 # Crate de apoyo usado por los ejemplos
 │   └── mdbook-trpl/          # Preprocesadores del libro (notas y listados)
 ├── theme/                    # Tema, localización e interfaz interactiva
-├── interactive/              # Capa educativa opcional (capítulos 4 y 10)
+├── interactive/              # Capa educativa opcional (capítulos 3, 4 y 10)
 ├── tests/                    # Pruebas Playwright y regresiones Python
 ├── scripts/                  # Construcción, verificación y sincronización
 ├── reference/src/            # Fuente inglesa fijada para comparación y verificación

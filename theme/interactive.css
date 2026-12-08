@@ -148,6 +148,37 @@ html.trpl-interactive .interactive-only {
   margin-top: 0.85rem;
 }
 
+.trpl-short-label,
+.trpl-tracing-compiles label,
+.trpl-tracing-error label {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+.trpl-short-input,
+.trpl-tracing-stdout,
+.trpl-tracing-line {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 32rem;
+  margin-top: 0.35rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--trpl-layer-border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+.trpl-tracing-line {
+  max-width: 8rem;
+}
+
+.trpl-tracing-compiles[hidden],
+.trpl-tracing-error[hidden] {
+  display: none;
+}
+
 .trpl-quiz button,
 .trpl-viz button,
 .trpl-progress button,

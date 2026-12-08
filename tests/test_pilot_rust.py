@@ -54,6 +54,7 @@ class RustPilotTests(unittest.TestCase):
             "ch04-clone": "",
             "ch04-return": "",
             "ch10-03-return-origin": "hola\n",
+            "brown-ch04-01-move-tracing": "hello world\n",
         }
         self.assertEqual(set(snippets), set(cases))
         diagnostics = (ROOT / "src" / "acerca-de-esta-edicion.md").read_text(encoding="utf-8")
@@ -73,7 +74,10 @@ class RustPilotTests(unittest.TestCase):
             binary = Path(directory) / "pilot"
             for quiz_id, expected in cases.items():
                 with self.subTest(quiz=quiz_id):
-                    source.write_text("fn main() {\n" + snippets[quiz_id] + "\n}\n", encoding="utf-8")
+                    program = snippets[quiz_id]
+                    if "fn main()" not in program:
+                        program = "fn main() {\n" + program + "\n}\n"
+                    source.write_text(program, encoding="utf-8")
                     compiled = subprocess.run(
                         ["rustc", "--edition=2024", "--error-format=json", str(source), "-o", str(binary)],
                         capture_output=True, text=True, timeout=30,

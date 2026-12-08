@@ -6,6 +6,7 @@
 
 | Unidad | Capa | Cuestionarios | Visualizaciones | Estado |
 |---|---|---:|---:|---|
+| `ch03-01-variables-and-mutability.md` | Prueba breve de mutabilidad | 1 | 0 | Implementado |
 | `ch04-00-understanding-ownership.md` | Introducción al modo y al recorrido | 0 | 0 | Implementado |
 | `ch04-01-what-is-ownership.md` | Pila/montículo, movimiento y copia | 3 | 1 | Implementado |
 | `ch04-02-references-and-borrowing.md` | Permisos, conflictos y referencias colgantes | 2 | 1 | Implementado |
@@ -15,9 +16,9 @@
 ## Funcionalidades implementadas
 
 - [x] Modo interactivo opcional, persistente y desactivable.
-- [x] Capa intercalada en los capítulos 4 y 10; acceso directo desde la portada.
+- [x] Capa intercalada en los capítulos 3, 4 y 10; acceso directo desde la portada.
 - [x] Edición clásica intacta y funcional sin JavaScript.
-- [x] 8 cuestionarios con feedback específico por opción y dos ejercicios con pistas.
+- [x] 11 cuestionarios (8 propios y 3 adaptados de Brown) y dos ejercicios con pistas.
 - [x] 3 visualizaciones estáticas con pasos y descripción textual.
 - [x] Progreso local de capítulos y actividades.
 - [x] Exportación y restablecimiento del progreso.
@@ -25,7 +26,7 @@
 - [x] Pruebas Playwright de interacción, persistencia, teclado, móvil, modo clásico y
       ausencia de peticiones externas de la capa.
 - [x] Validación automatizada de preguntas, respuestas, retroalimentación y enlaces.
-- [x] Recursos interactivos limitados a las cinco páginas con capa; variante estrictamente
+- [x] Recursos interactivos limitados a las seis páginas con capa; variante estrictamente
       clásica e impresión sin suplementos ni referencias a esos recursos.
 - [x] Validación del HTML generado y de fragmentos de cuestionarios, ejercicios y
       diagnósticos con rustc.
@@ -41,6 +42,8 @@
       de quien los redactó.
 - [ ] Validación con estudiantes reales.
 - [ ] Pruebas con lector de pantalla real (NVDA, JAWS o VoiceOver).
+- [ ] Resto del banco de cuestionarios de Brown: 219 preguntas pendientes de
+      traducción, adaptación contextual y validación.
 - [ ] Ampliaciones opcionales según la cobertura de `PEDAGOGY.md`; no se añaden sin
       evidencia de uso real.
 - [ ] Integración o descarte definitivo de Aquascope.
@@ -59,12 +62,13 @@
 
 ## Métricas
 
-- Cuestionarios: **8**.
+- Cuestionarios: **11**.
 - Visualizaciones: **3**.
-- Capítulos con capa: **2** (cinco páginas).
+- Capítulos con capa: **3** (seis páginas).
 - Fichas de diagnóstico: **8**, en el artículo «Acerca de esta edición».
-- Pruebas Playwright: **29**; pruebas Python: **8**; casos Rust: **17**.
+- Pruebas Playwright: **31**; pruebas Python: **8**; casos Rust: **18**.
 - La portada no carga los recursos interactivos; solo enlaza al modo activo.
+- Primer lote de Brown: 3 preguntas con los tres tipos, trazabilidad en `BROWN_QUIZ_INVENTORY.md`.
 - Resultados de pruebas y mediciones: `QA_REPORT.md`.
 - Peticiones externas atribuibles a la capa: **0**.
 - Peticiones externas de la edición base que se conservan: el playground de Rust de los

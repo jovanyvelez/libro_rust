@@ -178,6 +178,39 @@ assert_eq!(b, "hola!");</code></pre>
 <p>El clon conserva el texto inicial sin consumir <code>a</code>. Mover el valor sería adecuado si ya no necesitaras <code>a</code>; un préstamo compartido serviría para leer, pero no para modificar una segunda cadena independiente.</p>
 </details>
 </details>
+
+<div class="trpl-quiz" data-quiz-id="brown-ch04-01-move-tracing" data-quiz-type="tracing" data-expected-compile="true" data-expected-stdout="hello world" data-explanation="El programa compila. s se mueve a add_suffix, que devuelve el String modificado; s2 recibe la propiedad y contiene «hello world»." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch04-01-ownership-sec2-moves.toml:94425a4e-043e-47f8-9fba-c5b09fb60aa3">
+<p class="trpl-activity-kicker">Analiza la ejecución</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-move-prompt">¿Compila este programa? Si compila, escribe su salida estándar.</p>
+<pre><code class="language-rust noplayground">fn add_suffix(mut s: String) -&gt; String {
+    s.push_str(" world");
+    s
+}
+
+fn main() {
+    let s = String::from("hello");
+    let s2 = add_suffix(s);
+    println!("{}", s2);
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-move-prompt">
+<legend>¿Compila?</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch04-01-move-tracing" value="compila" data-correct="true" data-feedback="El movimiento transfiere s a add_suffix; después s2 recibe el String devuelto."><span class="trpl-option-text">Sí, compila.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch04-01-move-tracing" value="no-compila" data-correct="false" data-feedback="No se usa s después del movimiento; el valor devuelto se asigna a s2."><span class="trpl-option-text">No compila.</span></label>
+</fieldset>
+<div class="trpl-tracing-compiles" hidden>
+<label>Salida estándar <textarea class="trpl-tracing-stdout" rows="2" placeholder="Escribe la salida exacta"></textarea></label>
+</div>
+<div class="trpl-tracing-error" hidden>
+<label>Línea del error <input class="trpl-tracing-line" type="number" min="1" inputmode="numeric"></label>
+</div>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#variables-and-data-interacting-with-move">movimiento</a>.</p>
+</div>
 <!-- /trpl-before -->
 
 <button type="button" class="trpl-complete" data-complete-chapter="ch04-01" aria-pressed="false">Marcar sección como completada</button>

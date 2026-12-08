@@ -162,10 +162,11 @@ que había quedado tras la interrupción; al cerrarlo, la misma batería complet
 | Criterio | Evidencia local y límite |
 |---|---|
 | Fidelidad y navegación | 114 unidades en el seguimiento; 357 enlaces internos y 111 páginas con anclas verificadas. No se editaron los capítulos clásicos ni los listados. Los añadidos editoriales están en la página «Acerca de esta edición» y en el glosario generado. |
-| Cobertura | Revisión heurística por capítulo en `PEDAGOGY.md`. Propiedad y tiempos de vida: 8 cuestionarios, 3 diagramas, una tabla comparativa y 2 ejercicios con pistas. Los demás capítulos aprovechan los ejemplos y proyectos clásicos. |
-| Diagnósticos y práctica | 17 comprobaciones con `rustc` 1.99.1 dentro de la batería Python: 9 fragmentos de actividades y 8 diagnósticos, con código y mensaje original verificados. `mdbook test` también pasó. |
-| Pruebas de navegador | 29 pruebas Playwright superadas en Chromium. Sin infracciones detectadas por axe en las cinco páginas con actividades y en el paso auditado del diagrama oscuro. Incluye sesión nueva sin progreso heredado, exportación y restablecimiento. |
+| Cobertura | Revisión heurística por capítulo en `PEDAGOGY.md`. Propiedad, tiempos de vida y una prueba de mutabilidad: 11 cuestionarios, 3 diagramas, una tabla comparativa y 2 ejercicios con pistas. Los demás capítulos aprovechan los ejemplos y proyectos clásicos. |
+| Diagnósticos y práctica | 18 comprobaciones con `rustc` 1.99.1 dentro de la batería Python: 10 fragmentos de actividades y 8 diagnósticos, con código y mensaje original verificados. `mdbook test` también pasó. |
+| Pruebas de navegador | 31 pruebas Playwright superadas en Chromium. Sin infracciones detectadas por axe en las seis páginas con actividades y en el paso auditado del diagrama oscuro. Incluye sesión nueva sin progreso heredado, exportación y restablecimiento. |
 | Glosario y portada | Búsqueda en Chromium con `ownership` y `propiedad`; enlace directo al diagrama desde la portada, sin scripts interactivos en la portada. `GLOSSARY.md` sigue siendo la fuente única. |
+| Banco de Brown | Primer lote de 3 preguntas adaptadas (respuesta corta, Tracing y opción única), con los tres tipos y trazabilidad en `BROWN_QUIZ_INVENTORY.md`; quedan 219 preguntas de la revisión `88250e0`. |
 | Recursos y privacidad | 6218 referencias locales a recursos HTML (imágenes, scripts, hojas de estilo e iframes) comprobadas en el artefacto, sin archivos faltantes. Las actividades no ejecutan código en el navegador. La edición base conserva su integración previa con el Playground. |
 | Publicación y mantenimiento | `./scripts/build.sh` construye `book/` con `/clasico/`. El artefacto se probó localmente. Publicación manual documentada en `PUBLISHING.md`; sin ejecución remota para esta consolidación. |
 | Atribución | Licencias MIT y Apache del libro y de la copia consultada de Brown comprobadas localmente; mdBook y herramientas de pruebas registrados en `CREDITS.md`. Aquascope y `mdbook-quiz` siguen sin incorporarse. |
@@ -178,13 +179,14 @@ gzip mide tamaño, no latencia ni experiencia en una red real.
 
 | Página | Bytes HTML | Bytes gzip |
 |---|---:|---:|
-| Portada | 23 091 → 23 906 | 6680 → 7018 |
-| Propiedad | 73 735 → 76 401 | 20 692 → 21 460 |
-| Tiempos de vida | 72 449 → 75 909 | 18 435 → 19 472 |
-| Impresión | 2 072 626 → 2 079 189 | 489 260 → 491 213 |
+| Portada | 23 091 → 23 906 | 6680 → 7017 |
+| Propiedad | 73 735 → 78 818 | 20 692 → 21 988 |
+| Tiempos de vida | 72 449 → 75 909 | 18 435 → 19 470 |
+| Mutabilidad (cap. 3) | — → 38 063 | — → 11 362 |
+| Impresión | 2 072 626 → 2 079 455 | 489 260 → 491 337 |
 
 El aumento en impresión incluye las fichas estáticas de diagnóstico; no incluye las
-actividades interactivas. El CSS y el JS de la capa suman 6575 bytes en gzip y no se
+actividades interactivas. El CSS y el JS de la capa suman 7619 bytes en gzip y no se
 cargan en la portada ni en las páginas sin actividades. Las pruebas de navegador cubren el uso sin JavaScript, el modo
 oscuro en pantalla estrecha y los controles mediante teclado. Las regresiones nuevas
 detectaron contraste insuficiente en el diagrama oscuro y un solapamiento del índice con

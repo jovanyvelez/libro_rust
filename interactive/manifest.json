@@ -4,6 +4,9 @@
   "source_edition": "Rust 2024",
   "description": "Capa educativa opcional de la edición interactiva. Los archivos se inyectan después de los preprocesadores del libro clásico y permanecen ocultos hasta que el lector active el modo interactivo.",
   "chapters": {
+    "ch03-01-variables-and-mutability.md": [
+      "ch03-01.html"
+    ],
     "ch04-00-understanding-ownership.md": [
       "ch04-00.html"
     ],
@@ -23,6 +26,11 @@
   "pilot": {
     "title": "Propiedad, préstamos y slices",
     "chapters": [
+      {
+        "id": "ch03-01",
+        "path": "ch03-01-variables-and-mutability.html",
+        "title": "Variables y mutabilidad"
+      },
       {
         "id": "ch04-00",
         "path": "ch04-00-understanding-ownership.html",
@@ -50,6 +58,9 @@
       }
     ],
     "quizzes": [
+      "brown-ch03-01-mut",
+      "brown-ch04-01-move-tracing",
+      "brown-ch04-02-round-all",
       "ch04-01-stack-heap",
       "ch04-01-move",
       "ch04-01-copy",

@@ -63,12 +63,12 @@ registrarse en el glosario cuando afecten a una decisión terminológica.
 
 Una parte de esta edición incorpora una capa educativa opcional con cuestionarios, visualizaciones y seguimiento local del progreso. La capa se activa desde el botón **Interactivo** y no modifica el texto clásico ni las URLs existentes. Los datos de progreso se guardan únicamente en el navegador; no hay cuentas, telemetría ni servicios externos.
 
-La capa interactiva se centra en propiedad, préstamos, slices y un caso de tiempos de vida. Su diseño se inspira en ideas pedagógicas de la edición experimental de Rust de la Universidad de Brown, pero la implementación, los textos y las visualizaciones son propios de esta edición. No existe afiliación con Brown University.
+La capa interactiva se centra en propiedad, préstamos, slices y un caso de tiempos de vida. Su diseño se inspira en ideas pedagógicas de la edición experimental de Rust de la Universidad de Brown, pero la implementación, los textos y las visualizaciones son propios de esta edición. El primer lote incluye tres preguntas adaptadas del banco de Brown, con atribución y trazabilidad en `CREDITS.md` y `BROWN_QUIZ_INVENTORY.md`; no existe afiliación con Brown University.
 
 ## Créditos y atribuciones
 
 - Autores originales: Steve Klabnik, Carol Nichols y Chris Krycho, con contribuciones de la comunidad de Rust.
-- Edición experimental de Brown University: Cognitive Engineering Lab.
+- Edición experimental de Brown University: Cognitive Engineering Lab, autor del banco de cuestionarios del que se adaptaron tres preguntas.
 - Herramientas evaluadas: `mdbook-quiz` y Aquascope.
 - Traducción, adaptación y capa interactiva: comunidad de esta edición española.
 

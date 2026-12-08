@@ -94,7 +94,7 @@ inventario verificable, con hashes y marcadores, está en
 [`BROWN_QUIZ_INVENTORY.md`](BROWN_QUIZ_INVENTORY.md) y
 [`data/brown-quiz-inventory.json`](data/brown-quiz-inventory.json).
 
-La licencia dual MIT/Apache-2.0 permite la adaptación, pero la integración completa
-requiere extender el motor actual, traducir y validar el contenido y resolver las
-diferencias de secuencia. **No se incorporó el banco en esta pasada**; no se presenta una
-copia parcial como cobertura total.
+La licencia dual MIT/Apache-2.0 permite la adaptación. La integración completa
+requiere traducir y validar el resto del banco. El primer lote incorpora tres preguntas
+y los tres tipos de pregunta; **la cobertura total no está terminada** (219 preguntas
+pendientes).

@@ -153,11 +153,11 @@ Este archivo se genera con `python3 scripts/progress.py` a partir de `data/statu
 - audit_terminology.py: sin incidencias terminológicas.
 - mdbook test: todos los ejemplos de código compilan y pasan.
 - Búsqueda verificada con palabras acentuadas, ñ, términos en inglés y equivalentes en español.
-- Capa opcional: 8 cuestionarios, 3 visualizaciones y 2 ejercicios en los capítulos 4 y 10; 8 fichas de diagnósticos en la página de la edición.
+- Capa opcional: 11 cuestionarios (8 propios y 3 de Brown), 3 visualizaciones y 2 ejercicios en los capítulos 3, 4 y 10; 8 fichas de diagnósticos.
 - check_interactive.py: manifiesto, preguntas, respuestas, feedback y enlaces válidos.
-- Playwright: 29 pruebas superadas; axe-core sin infracciones en las cinco páginas con capa. Consulta QA_REPORT.md.
+- Playwright: 31 pruebas superadas; axe-core sin infracciones en las seis páginas con capa. Consulta QA_REPORT.md.
 - La variante clásica y print.html no contienen suplementos ni recursos interactivos; se conservan las URLs.
-- Python: 8 pruebas de regresión del HTML generado y de fragmentos Rust (17 casos contrastados con rustc).
+- Python: 8 pruebas de regresión del HTML generado y de fragmentos Rust (18 casos contrastados con rustc).
 - La capa no incluye bloques playground ni ejecución externa de Rust; los bloques se comprueban en el HTML generado.
 
 ## Notas de la edición en español

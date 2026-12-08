@@ -8,7 +8,7 @@
 - [x] Análisis de la edición de Brown University.
 - [x] Arquitectura de una sola fuente con capa interactiva opcional.
 - [x] Capa de propiedad, préstamos y slices, con extensión a tiempos de vida:
-  - [x] 8 cuestionarios con feedback por opción.
+  - [x] 11 cuestionarios, incluidos tres tipos adaptados del banco de Brown.
   - [x] 3 visualizaciones estáticas.
   - [x] Panel de progreso local.
   - [x] Modo interactivo persistente y desactivable.

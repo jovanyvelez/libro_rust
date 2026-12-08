@@ -25,8 +25,8 @@ para propiedad, préstamos, slices y tiempos de vida.
   muestreo.
 - 357 enlaces internos y 111 páginas con anclas originales.
 - `mdbook test` correcto.
-- 29 pruebas de navegador para la capa interactiva.
-- axe-core sin violaciones en las cinco páginas con actividades.
+- 31 pruebas de navegador para la capa interactiva.
+- axe-core sin violaciones en las seis páginas con actividades.
 - CI reproducible en GitHub Actions.
 - Glosario, guía de estilo, estrategia de sincronización y registro de decisiones.
 - Licencia dual MIT/Apache-2.0 y atribuciones en `CREDITS.md`.
@@ -38,7 +38,7 @@ para propiedad, préstamos, slices y tiempos de vida.
 - La capa interactiva cubre los capítulos 4 y 10; el resto se mantiene clásico.
 - Aquascope y `mdbook-quiz` fueron evaluados, pero no integrados.
 - La revisión editorial independiente de los textos interactivos está pendiente.
-- La capa interactiva cubre los capítulos 4 y 10; no se ha extendido al resto del libro.
+- La capa interactiva cubre los capítulos 3, 4 y 10; no se ha extendido al resto del libro.
 
 ## Borrador de entrada para el apéndice de traducciones
 

@@ -15,6 +15,7 @@
   const MODE_KEY = 'trpl-es-interactive-v1';
   const PILOT = {
     chapters: [
+      { id: 'ch03-01', path: 'ch03-01-variables-and-mutability.html', title: 'Variables y mutabilidad' },
       { id: 'ch04-00', path: 'ch04-00-understanding-ownership.html', title: 'Comprender la propiedad' },
       { id: 'ch04-01', path: 'ch04-01-what-is-ownership.html', title: '¿Qué es la propiedad?' },
       { id: 'ch04-02', path: 'ch04-02-references-and-borrowing.html', title: 'Referencias y préstamos' },
@@ -22,6 +23,9 @@
       { id: 'ch10-03', path: 'ch10-03-lifetime-syntax.html', title: 'Validar referencias con tiempos de vida' },
     ],
     quizzes: [
+      'brown-ch03-01-mut',
+      'brown-ch04-01-move-tracing',
+      'brown-ch04-02-round-all',
       'ch04-01-stack-heap',
       'ch04-01-move',
       'ch04-01-copy',
@@ -264,54 +268,143 @@
     document.querySelectorAll('.trpl-quiz').forEach(function (quiz) {
       const quizId = quiz.getAttribute('data-quiz-id');
       if (!quizId) return;
+      const type = quiz.getAttribute('data-quiz-type') || 'multiple';
       const check = quiz.querySelector('.trpl-quiz-check');
       const retry = quiz.querySelector('.trpl-quiz-retry');
       const feedback = quiz.querySelector('.trpl-quiz-feedback');
       const history = quiz.querySelector('.trpl-quiz-history');
-      const inputs = Array.from(quiz.querySelectorAll('input[type="radio"]'));
+      const inputs = Array.from(quiz.querySelectorAll('input[type="radio"], input[type="checkbox"]'));
+      const shortInput = quiz.querySelector('.trpl-short-input');
+      const traceStdout = quiz.querySelector('.trpl-tracing-stdout');
+      const traceLine = quiz.querySelector('.trpl-tracing-line');
 
-      if (!check || !retry || !feedback || inputs.length === 0) return;
+      if (!check || !retry || !feedback) return;
+      if (type === 'short' ? !shortInput : type === 'tracing' ? inputs.length === 0 : inputs.length === 0) return;
 
       if (history && state.quizzes[quizId] && state.quizzes[quizId].correct) {
         history.hidden = false;
       }
 
+      function normalize(value) {
+        return String(value || '').trim().replace(/\s+/g, ' ');
+      }
+
+      function expectedAnswers() {
+        return (quiz.getAttribute('data-answers') || quiz.getAttribute('data-answer') || '')
+          .split('|')
+          .map(normalize)
+          .filter(Boolean);
+      }
+
+      function selectedOption() {
+        return inputs.find(function (input) { return input.checked; });
+      }
+
+      function evaluate() {
+        if (type === 'short') {
+          const value = normalize(shortInput.value);
+          const expected = expectedAnswers();
+          return {
+            correct: value !== '' && expected.includes(value),
+            missing: value === '',
+            correctText: expected.join(' · '),
+            optionFeedback: shortInput.getAttribute('data-feedback'),
+          };
+        }
+        if (type === 'tracing') {
+          const compileInput = selectedOption();
+          if (!compileInput) return { missing: true };
+          const expectedCompile = quiz.getAttribute('data-expected-compile') === 'true';
+          let correct = compileInput.value === (expectedCompile ? 'compila' : 'no-compila');
+          let expectedText = expectedCompile ? 'Compila.' : 'No compila.';
+          if (correct && expectedCompile && traceStdout) {
+            correct = normalize(traceStdout.value) === normalize(quiz.getAttribute('data-expected-stdout'));
+            if (!correct) expectedText += ' Salida: «' + (quiz.getAttribute('data-expected-stdout') || '') + '».';
+          }
+          if (correct && !expectedCompile && traceLine) {
+            correct = normalize(traceLine.value) === normalize(quiz.getAttribute('data-expected-line'));
+            if (!correct) expectedText += ' Línea: ' + (quiz.getAttribute('data-expected-line') || '') + '.';
+          }
+          return { correct, correctText: expectedText, optionFeedback: compileInput.getAttribute('data-feedback') };
+        }
+        const selected = inputs.filter(function (input) { return input.checked; });
+        if (selected.length === 0) return { missing: true };
+        const correctInputs = inputs.filter(function (input) {
+          return input.getAttribute('data-correct') === 'true';
+        });
+        const correct = selected.length === correctInputs.length && selected.every(function (input) {
+          return correctInputs.includes(input);
+        });
+        return {
+          correct,
+          correctText: correctInputs.map(function (input) {
+            const label = input.closest('label');
+            return label && label.querySelector('.trpl-option-text')
+              ? label.querySelector('.trpl-option-text').textContent.trim()
+              : '';
+          }).filter(Boolean).join(' · '),
+          optionFeedback: selected[0] ? selected[0].getAttribute('data-feedback') : '',
+        };
+      }
+
+      function setDisabled(disabled) {
+        inputs.forEach(function (input) { input.disabled = disabled; });
+        [shortInput, traceStdout, traceLine].forEach(function (field) {
+          if (field) field.disabled = disabled;
+        });
+      }
+
+      function syncTracingFields() {
+        const compile = selectedOption();
+        const compiles = compile && compile.value === 'compila';
+        const stdoutField = quiz.querySelector('.trpl-tracing-compiles');
+        const lineField = quiz.querySelector('.trpl-tracing-error');
+        if (stdoutField) stdoutField.hidden = !compiles;
+        if (lineField) lineField.hidden = compiles || !compile;
+      }
+
+      if (type === 'tracing') {
+        inputs.forEach(function (input) { input.addEventListener('change', syncTracingFields); });
+        syncTracingFields();
+      }
+
       check.addEventListener('click', function () {
-        const selected = inputs.find(function (input) { return input.checked; });
-        if (!selected) {
+        const result = evaluate();
+        if (result.missing) {
           feedback.hidden = false;
           feedback.className = 'trpl-quiz-feedback is-incorrect';
-          feedback.textContent = 'Selecciona una opción antes de comprobar.';
+          feedback.textContent = type === 'short'
+            ? 'Escribe una respuesta antes de comprobar.'
+            : 'Selecciona una opción antes de comprobar.';
           feedback.focus();
           return;
         }
 
-        const correctInput = inputs.find(function (input) {
-          return input.getAttribute('data-correct') === 'true';
-        });
-        const correct = selected === correctInput;
-        const selectedLabel = selected.closest('label');
-        const correctLabel = correctInput ? correctInput.closest('label') : null;
-        const selectedText = selectedLabel ? selectedLabel.querySelector('.trpl-option-text').textContent.trim() : '';
-        const correctText = correctLabel ? correctLabel.querySelector('.trpl-option-text').textContent.trim() : '';
-
         quiz.querySelectorAll('.trpl-option').forEach(function (label) {
           label.classList.remove('is-correct', 'is-incorrect');
         });
-        if (selectedLabel) selectedLabel.classList.add(correct ? 'is-correct' : 'is-incorrect');
-        if (!correct && correctLabel) correctLabel.classList.add('is-correct');
+        if (type === 'multiple') {
+          const correctInputs = inputs.filter(function (input) {
+            return input.getAttribute('data-correct') === 'true';
+          });
+          inputs.forEach(function (input) {
+            const label = input.closest('label');
+            if (!label) return;
+            if (correctInputs.includes(input)) label.classList.add('is-correct');
+            else if (input.checked) label.classList.add('is-incorrect');
+          });
+        }
 
         feedback.hidden = false;
-        feedback.className = 'trpl-quiz-feedback ' + (correct ? 'is-correct' : 'is-incorrect');
+        feedback.className = 'trpl-quiz-feedback ' + (result.correct ? 'is-correct' : 'is-incorrect');
         feedback.innerHTML = '';
 
-        const result = make('p', 'trpl-quiz-result ' + (correct ? 'is-correct' : 'is-incorrect'), correct ? 'Correcto.' : 'Aún no.');
-        feedback.appendChild(result);
+        const message = make('p', 'trpl-quiz-result ' + (result.correct ? 'is-correct' : 'is-incorrect'), result.correct ? 'Correcto.' : 'Aún no.');
+        feedback.appendChild(message);
 
-        const optionFeedback = selected.getAttribute('data-feedback');
-        if (optionFeedback) {
+        if (result.optionFeedback) {
           const detail = make('p');
-          detail.textContent = optionFeedback;
+          detail.textContent = result.optionFeedback;
           feedback.appendChild(detail);
         }
 
@@ -322,9 +415,9 @@
           feedback.appendChild(why);
         }
 
-        if (!correct) {
+        if (!result.correct) {
           const answer = make('p');
-          answer.textContent = 'La respuesta correcta es: ' + correctText;
+          answer.textContent = 'La respuesta correcta es: ' + result.correctText;
           feedback.appendChild(answer);
         }
 
@@ -338,13 +431,13 @@
 
         feedback.focus();
         check.disabled = true;
-        inputs.forEach(function (input) { input.disabled = true; });
+        setDisabled(true);
         retry.hidden = false;
 
         const previous = state.quizzes[quizId] || { attempts: 0, correct: false };
         state.quizzes[quizId] = {
           attempts: previous.attempts + 1,
-          correct: previous.correct || correct,
+          correct: previous.correct || result.correct,
           updatedAt: new Date().toISOString(),
         };
         saveState();
@@ -354,10 +447,10 @@
       });
 
       retry.addEventListener('click', function () {
-        inputs.forEach(function (input) {
-          input.checked = false;
-          input.disabled = false;
-        });
+        inputs.forEach(function (input) { input.checked = false; });
+        if (shortInput) shortInput.value = '';
+        if (traceStdout) traceStdout.value = '';
+        if (traceLine) traceLine.value = '';
         quiz.querySelectorAll('.trpl-option').forEach(function (label) {
           label.classList.remove('is-correct', 'is-incorrect');
         });
@@ -365,7 +458,13 @@
         feedback.textContent = '';
         retry.hidden = true;
         check.disabled = false;
-        if (inputs[0]) inputs[0].focus();
+        setDisabled(false);
+        syncTracingFields();
+        if (shortInput) shortInput.focus();
+        else if (type === 'tracing') {
+          const first = quiz.querySelector('input[type="radio"]');
+          if (first) first.focus();
+        } else if (inputs[0]) inputs[0].focus();
       });
     });
   }

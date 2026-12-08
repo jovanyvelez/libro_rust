@@ -1,8 +1,8 @@
 # Inventario del banco de cuestionarios de Brown University
 
-**Estado: inventario realizado; integración no realizada.** Este documento no
-presenta el banco como incorporado. Describe el alcance verificado y la brecha
-técnica que debe resolverse antes de copiar o traducir preguntas.
+**Estado: integración parcial.** El primer lote incorpora tres preguntas que cubren
+los tres tipos y conserva su trazabilidad. Quedan 219 preguntas pendientes; este
+documento no presenta la cobertura parcial como cobertura total.
 
 ## Fuente y licencia
 
@@ -85,8 +85,8 @@ Las cifras totales lo incluyen y se identifican por archivo en el JSON.
 | Mantenimiento | Un solo motor propio; más código de tipos. | Dependencia externa y cadena de build adicional. |
 | GitHub Pages | Sin cambios de despliegue. | Requiere verificar assets y build. |
 
-**Recomendación:** opción A, extender el motor existente, si se autoriza una fase
-de integración. No se ha añadido `mdbook-quiz` ni se ha duplicado el motor.
+**Recomendación:** opción A, extender el motor existente. No se ha añadido
+`mdbook-quiz` ni se ha duplicado el motor. El primer lote ya usa ese camino.
 
 ## Bloqueos para una integración completa
 
@@ -108,10 +108,21 @@ de integración. No se ha añadido `mdbook-quiz` ni se ha duplicado el motor.
 - [`scripts/inventory_brown_quizzes.py`](scripts/inventory_brown_quizzes.py): regenera el
   JSON a partir de un clon del repositorio fuente.
 
+## Primer lote integrado
+
+| ID local | Fuente | Pregunta original | Destino | Tipo |
+|---|---|---|---|---|
+| `brown-ch03-01-mut` | `ch03-01-variables-and-mutability-sec1-variables.toml` | `dcf53c67...` | ch03-01 | Short Answer |
+| `brown-ch04-01-move-tracing` | `ch04-01-ownership-sec2-moves.toml` | `94425a4e...` | ch04-01 | Tracing |
+| `brown-ch04-02-round-all` | `ch04-05-ownership-recap.toml` | `1ec0098c...` | ch04-02 | Multiple Choice |
+
+Los textos están en español y conservan el código, los identificadores y las reglas
+evaluadas. La validación de los tres casos está cubierta por las pruebas de navegador
+y, en el caso de Tracing, por una comprobación de `rustc`.
+
 ## Decisión de esta intervención
 
-No se copiaron ni tradujeron preguntas en esta pasada. Una integración parcial silenciosa
-haría imposible afirmar que se cubrió el banco y dejaría dos niveles de calidad. La
-candidata 1.0 permanece intacta. La siguiente fase debe acordar un alcance verificable:
-empezar por el capítulo 4, implementar los tres tipos o priorizar un subconjunto, y
-registrar cada exclusión.
+La cobertura total no está terminada: quedan 219 preguntas en 93 archivos de origen y
+las adaptaciones de contexto correspondientes. El primer lote amplía el motor de forma
+reutilizable y mantiene la candidata 1.0 intacta. La siguiente fase debe continuar por
+capítulos, registrando cada exclusión y validación.

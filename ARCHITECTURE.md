@@ -100,10 +100,12 @@ Alternativas evaluadas:
 
 ## 7. Rendimiento
 
-- CSS adicional: ~8,4 KB.
-- JavaScript adicional: ~15,6 KB, sin dependencias.
-- Los capítulos 4 y 10 reciben suplementos en cinco páginas. La portada solo incluye un
+- CSS adicional: ~9 KB.
+- JavaScript adicional: ~20,5 KB, sin dependencias.
+- Los capítulos 3, 4 y 10 reciben suplementos en seis páginas. La portada solo incluye un
   aviso HTML y un enlace directo al modo interactivo.
+- Incremento medido en `ch04-01` frente a la variante clásica actual: ~20 KB sin
+  comprimir (20 028 B), incluido el primer lote de Brown.
 - Los componentes no cargan fuentes, frameworks ni servicios remotos.
 - Los recursos interactivos se cargan únicamente en páginas con controles interactivos.
 - `print.html` no contiene los suplementos ni carga sus recursos.
