@@ -75,9 +75,6 @@ jobs:
           python3 scripts/check_interactive.py book
           python3 -m unittest discover -s tests -p 'test_*.py'
 
-      - name: Construir variante clásica
-        run: ./scripts/build-classic.sh
-
       - name: Probar preprocesadores
         run: cargo test --manifest-path packages/mdbook-trpl/Cargo.toml --quiet
 

@@ -6,6 +6,7 @@
 <p class="trpl-layer-intro">Estas actividades acompañan a la explicación clásica de la propiedad. No cambian los ejemplos oficiales: te ayudan a comprobar si el modelo mental que estás construyendo explica lo que hace el compilador.</p>
 </div>
 
+<!-- trpl-before: variables-and-data-interacting-with-move -->
 <div class="trpl-activity">
 <p class="trpl-activity-kicker">Profundización</p>
 <p class="trpl-activity-title" role="heading" aria-level="3">Un modelo para separar los metadatos y los bytes</p>
@@ -33,7 +34,10 @@
 <p class="trpl-quiz-reference">Para repasar: <a href="#the-stack-and-the-heap">la pila y el montículo</a>.</p>
 </div>
 
-<div class="trpl-viz" data-viz-id="ch04-01-move">
+<!-- /trpl-before -->
+
+<!-- trpl-before: scope-and-assignment -->
+<div class="trpl-viz" data-viz-id="ch04-01-move" id="practica-propiedad">
 <p class="trpl-activity-kicker">Observa qué sucede</p>
 <p class="trpl-viz-title" id="trpl-viz-ch04-01-move-title" role="heading" aria-level="3">Mover un <code>String</code> no copia el texto</p>
 <div class="trpl-viz-stage" aria-labelledby="trpl-viz-ch04-01-move-title">
@@ -121,6 +125,23 @@ println!("{}", s1);</code></pre>
 <p>Cuando <code>s1</code> se mueve a <code>s2</code>, los bytes del montículo siguen existiendo y siguen siendo accesibles a través de <code>s2</code>. Lo que cambia es qué variable es la propietaria del valor. El compilador invalida el enlace <code>s1</code>, no el dato. Esta distinción importa: el programa no entra en pánico ni libera la memoria en ese instante; simplemente se impide usar el enlace anterior.</p>
 </div>
 
+<!-- /trpl-before -->
+
+<!-- trpl-before: ownership-and-functions -->
+<div class="trpl-activity">
+<p class="trpl-activity-title" role="heading" aria-level="3">Movimiento, clonación y copia</p>
+<table>
+<caption>Qué queda después de cada operación</caption>
+<thead><tr><th scope="col">Operación</th><th scope="col">Antes</th><th scope="col">Después</th></tr></thead>
+<tbody>
+<tr><th scope="row">Movimiento: <code>let b = a;</code></th><td><code>a</code> posee un <code>String</code>.</td><td><code>b</code> posee el mismo búfer. Ya no puedes leer el valor de <code>a</code>.</td></tr>
+<tr><th scope="row">Clonación: <code>let b = a.clone();</code></th><td><code>a</code> posee un <code>String</code>.</td><td>Ambos se pueden usar. En <code>String</code>, los búferes son independientes; otros tipos pueden compartir recursos al clonarse.</td></tr>
+<tr><th scope="row">Copia: <code>let b = a;</code></th><td><code>a</code> es un <code>i32</code>.</td><td>Ambos conservan el mismo número. El tipo implementa <code>Copy</code>.</td></tr>
+</tbody>
+</table>
+<p>Al salir del ámbito, cada <code>String</code> se destruye y libera su búfer, si lo tiene. Tras el movimiento, solo <code>b</code> posee el búfer original. La tabla muestra cambios de propiedad y validez de los enlaces.</p>
+</div>
+
 <div class="trpl-quiz" data-quiz-id="ch04-01-copy" data-explanation="i32 implementa el trait Copy: asignar copia el valor y x sigue siendo válido. La razón es la implementación del trait, no el tamaño ni la ubicación del valor.">
 <p class="trpl-activity-kicker">Comprueba tu comprensión</p>
 <p class="trpl-quiz-prompt" id="trpl-q-copy-prompt">¿Por qué este programa compila y puede imprimir <code>5</code>?</p>
@@ -142,6 +163,22 @@ println!("{}", x);</code></pre>
 <p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
 <p class="trpl-quiz-reference">Para repasar: <a href="#stack-only-data-copy">datos solo en la pila: Copy</a>.</p>
 </div>
+
+<details>
+<summary>Aplica lo aprendido: conserva dos cadenas independientes</summary>
+<p>Partiendo de <code>let a = String::from("hola");</code>, crea una variable <code>b</code>, añade un signo de exclamación a <code>b</code> y comprueba que <code>a</code> siga siendo «hola».</p>
+<details><summary>Pista 1</summary><p>Las dos variables deben seguir siendo utilizables tras la operación.</p></details>
+<details><summary>Pista 2</summary><p><code>a.clone()</code> produce un búfer independiente. Para modificar <code>b</code>, declara su enlace con <code>mut</code>.</p></details>
+<details><summary>Solución explicada</summary>
+<pre><code class="language-rust noplayground" data-verify="ch04-clone">let a = String::from("hola");
+let mut b = a.clone();
+b.push('!');
+assert_eq!(a, "hola");
+assert_eq!(b, "hola!");</code></pre>
+<p>El clon conserva el texto inicial sin consumir <code>a</code>. Mover el valor sería adecuado si ya no necesitaras <code>a</code>; un préstamo compartido serviría para leer, pero no para modificar una segunda cadena independiente.</p>
+</details>
+</details>
+<!-- /trpl-before -->
 
 <button type="button" class="trpl-complete" data-complete-chapter="ch04-01" aria-pressed="false">Marcar sección como completada</button>
 

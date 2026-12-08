@@ -31,13 +31,13 @@ También puedes usar la búsqueda del sitio (tecla `S` o `/`) para localizar un 
 | to borrow | tomar prestado / prestar | C | «Una referencia toma prestado el valor»; «el propietario presta el valor». Se evita la voz pasiva innecesaria. |
 | mutable reference | referencia mutable | C | Referencia `&mut T`; permite modificar el valor prestado. |
 | immutable reference | referencia inmutable | C | Referencia `&T`; no permite modificar el valor. |
-| shared reference | referencia compartida | C | Sinónimo pedagógico de referencia inmutable: varias lecturas simultáneas. |
-| exclusive reference | referencia exclusiva | C | Sinónimo pedagógico de referencia mutable: acceso de escritura exclusivo. |
+| shared reference | referencia compartida | C | `&T`: permite accesos compartidos; ciertos tipos ofrecen mutabilidad interior. Véase [Referencias y préstamos](ch04-02-references-and-borrowing.html). |
+| exclusive reference | referencia exclusiva | C | `&mut T`: concede acceso exclusivo, de lectura y escritura, mientras está activo el préstamo. Véase [Referencias mutables](ch04-02-references-and-borrowing.html#mutable-references). |
 | move semantics | semántica de movimiento | C | Transferencia de la propiedad a otro enlace; el origen deja de ser válido. |
 | to move | mover | C | Transferir la propiedad de un valor. |
 | copy semantics | semántica de copia | C | Duplicación de datos para tipos que implementan `Copy`. |
 | to copy | copiar | C | Duplicar un valor sin invalidar el original. |
-| clone | clonar / clon | C | Duplicación explícita mediante `Clone`, que puede ser costosa. |
+| clone | clonar / clon | C | Obtención explícita de otro valor mediante `Clone`. Un `String` tiene búfer independiente tras `s.clone()`; otros tipos pueden compartir recursos. Véase [clonación](ch04-01-what-is-ownership.html#variables-and-data-interacting-with-clone). |
 | shadowing | sombreado | C | Declaración de un nuevo enlace con el mismo nombre que uno anterior. Primera mención: «sombreado (*shadowing*)». |
 | to shadow | sombrear | C | Declarar una variable que oculta otra del mismo nombre. |
 | stack | pila | C | Región de memoria de crecimiento automático; también «pila de llamadas». |

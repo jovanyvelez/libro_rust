@@ -11,24 +11,23 @@ proyecto Rust.**
 ## Estado
 
 La traducción integral clásica está completa: 114 unidades y 188 615 palabras, con 33
-unidades revisadas de forma independiente. Además, el capítulo 4 incorpora un **piloto
-interactivo opcional**: 7 cuestionarios, 3 visualizaciones y progreso local. La edición
-clásica sigue siendo el modo predeterminado. Consulta [`PROGRESS.md`](PROGRESS.md) e
+unidades revisadas de forma independiente. La consolidación local ofrece actividades
+opcionales de propiedad (capítulo 4) y tiempos de vida (capítulo 10), además de una guía
+de diagnósticos. La edición clásica sigue siendo el modo predeterminado. Consulta
+[`PROGRESS.md`](PROGRESS.md) e
 [`INTERACTIVE_STATUS.md`](INTERACTIVE_STATUS.md).
 
-> **Estado de desarrollo:** esta evolución vive en la rama local `interactive`. No se ha
-> publicado ni se ha hecho push de estos cambios; la autorización de publicación debe ser
-> explícita.
+> La consolidación se prepara en `interactive`. El sitio público conserva el despliegue previo.
 
 Comprobaciones principales ya superadas:
 
 - `mdbook build` sin advertencias de HTML.
-- 346 enlaces internos y 111 páginas con las anclas originales conservadas.
+- 357 enlaces internos y 111 páginas con las anclas originales conservadas.
 - Estructura, bloques de código y directivas verificados en las 114 unidades.
 - Ejemplos de código compilados y ejecutados con `mdbook test`.
 - Búsqueda comprobada con palabras acentuadas, `ñ`, términos en inglés y equivalentes en español.
 - Auditoría terminológica sin incidencias y glosario del lector generado desde `GLOSSARY.md`.
-- Piloto interactivo comprobado con 7 cuestionarios, 3 visualizaciones y 23 pruebas de navegador.
+- Ocho cuestionarios, tres visualizaciones, una tabla comparativa y dos ejercicios con pistas.
 - La capa interactiva no realiza peticiones externas y pasa axe-core; la edición clásica funciona sin JavaScript.
 
 ## Fuente de verdad
@@ -43,8 +42,8 @@ Comprobaciones principales ya superadas:
 | Rust del proyecto | 1.99 (archivo `rust-toolchain`) |
 
 La revisión se eligió por corresponder a la edición estable publicada en el sitio oficial
-en el momento de iniciar el proyecto. El repositorio conserva el remoto `origin` del
-proyecto original para facilitar la comparación y la sincronización.
+en el momento de iniciar el proyecto. `origin` apunta a la edición española; consulta
+[`UPSTREAM.md`](UPSTREAM.md) para comparar revisiones oficiales.
 
 ## Estructura del proyecto
 
@@ -111,7 +110,9 @@ También puedes descargar el binario oficial de mdBook 0.5.1 desde sus
 ./scripts/build.sh
 ```
 
-El resultado queda en `book/`. La capa interactiva está oculta hasta que se activa desde el botón **Interactivo**. Para construir la variante estrictamente clásica:
+El resultado queda en `book/`, incluida la ruta `book/clasico/`. La capa interactiva está
+oculta hasta que se activa desde el botón **Interactivo** o desde el enlace de la portada.
+Para reconstruir solo la variante estrictamente clásica:
 
 ```bash
 ./scripts/build-classic.sh

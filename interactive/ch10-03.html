@@ -1,0 +1,37 @@
+<section class="interactive-only trpl-layer" data-chapter-id="ch10-03" aria-labelledby="trpl-ch10-03-title">
+<!-- trpl-before: in-struct-definitions -->
+<div class="trpl-quiz" data-quiz-id="ch10-03-return-origin" data-explanation="Este caso compila: el retorno comparte el tiempo de vida de saludo. La firma no vincula el resultado con nombre, así que destruir nombre no invalida el préstamo de saludo.">
+<p class="trpl-activity-kicker">Anticipa y comprueba</p>
+<p class="trpl-quiz-prompt" id="trpl-q-return-origin">¿Qué sucede cuando el bloque termina y después se usa <code>salida</code>?</p>
+<pre><code class="language-rust noplayground">fn elegir_saludo&lt;'a&gt;(saludo: &amp;'a str, _nombre: &amp;str) -&gt; &amp;'a str {
+    saludo
+}
+let saludo = String::from("hola");
+let salida;
+{
+    let nombre = String::from("Ada");
+    salida = elegir_saludo(&amp;saludo, &amp;nombre);
+}
+println!("{salida}");</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-return-origin">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="ch10-03-return-origin" value="a" data-correct="false" data-feedback="La firma vincula la salida solo con saludo. El préstamo de nombre no necesita durar hasta println!."><span class="trpl-option-text">No compila: el préstamo de <code>nombre</code> es demasiado corto.</span></label>
+<label class="trpl-option"><input type="radio" name="ch10-03-return-origin" value="b" data-correct="true" data-feedback="saludo vive hasta después de println!. La firma indica que la salida toma prestado ese argumento, cuyo contenido es «hola»."><span class="trpl-option-text">Compila e imprime «hola» usando un préstamo de <code>saludo</code>.</span></label>
+<label class="trpl-option"><input type="radio" name="ch10-03-return-origin" value="c" data-correct="false" data-feedback="Una anotación de tiempo de vida describe qué referencias pueden usarse juntas; no mueve ni clona el valor."><span class="trpl-option-text">Compila e imprime «hola» porque la función clona <code>saludo</code>.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#relationships">relaciones entre tiempos de vida</a>.</p>
+</div>
+<!-- /trpl-before -->
+<div class="trpl-layer-header">
+<p class="trpl-overline">Edición interactiva · material adicional</p>
+<p class="trpl-layer-title" id="trpl-ch10-03-title" role="heading" aria-level="3">Consolida los tiempos de vida</p>
+<p>Cuando una función devuelve una referencia, lee primero qué préstamo relaciona la firma con la salida. Después, comprueba si el valor prestado sigue disponible en el punto de uso.</p>
+</div>
+<button type="button" class="trpl-complete" data-complete-chapter="ch10-03" aria-pressed="false">Marcar sección como completada</button>
+</section>

@@ -14,7 +14,7 @@
   - [x] Modo interactivo persistente y desactivable.
   - [x] Pruebas de navegador, teclado, móvil y accesibilidad de la capa.
 - [ ] Validación con estudiantes reales.
-- [ ] Expansión a nuevos capítulos.
+- [x] Primera extensión: un caso de tiempos de vida en el capítulo 10.
 
 ## Fases siguientes
 
@@ -28,7 +28,7 @@
 
 ### Fase B — Expansión priorizada
 
-1. Tiempos de vida (capítulo 10).
+1. Tiempos de vida (capítulo 10): primer caso aplicado; ampliación adicional opcional.
 2. Estructuras y enumeraciones (capítulos 5 y 6).
 3. Coincidencia de patrones (capítulo 19).
 4. Traits y genéricos (capítulo 10).

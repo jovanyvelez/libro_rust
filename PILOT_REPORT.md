@@ -54,8 +54,9 @@ posiciones variadas; las pruebas seleccionan opciones por su texto, no por su po
 Los bloques Rust llevan `noplayground`; el validador rechaza un `pre.playground` generado
 dentro de la capa. El feedback muestra primero el error de la opción elegida y bloquea los
 radios hasta reintentar. Los cuestionarios se etiquetan como comprobación, no como
-predicción genuina, porque la capa se inserta después del texto clásico. Esto no sustituye
-la revisión editorial independiente ni las pruebas con estudiantes.
+predicción cuando el texto ya muestra el resultado. En la consolidación los bloques se
+intercalan, se añaden ejercicios sobre clonación y retorno por valor, y se contrasta
+`Clone` con el movimiento y `Copy`. Los resultados actualizados están en `QA_REPORT.md`.
 
 ### Accesibilidad corregida
 
@@ -75,8 +76,8 @@ WCAG completa: faltan pruebas con lectores de pantalla reales y revisión manual
 
 - **Fortalezas:** las visualizaciones separan estructura y datos; el feedback explica el
   error, no solo la respuesta; se puede leer el capítulo sin actividades.
-- **Riesgos:** la densidad de actividades al final del capítulo puede llegar tarde para
-  quien ya se perdió; conviene probar variantes intercaladas con lectores reales.
+- **Riesgos:** la colocación intercalada permite practicar antes de avanzar; queda por
+  observar con lectores reales si la cantidad de bloques resulta adecuada.
 - **Riesgo de respuestas:** al fallar se revela la opción correcta. Es deliberado para
   favorecer la explicación, pero puede facilitar el ensayo-error. La prueba con estudiantes
   debe decidir si conviene ocultarla en el primer intento.
@@ -114,9 +115,9 @@ WCAG completa: faltan pruebas con lectores de pantalla reales y revisión manual
 
 ## 6. Decisión
 
-El piloto es técnicamente estable y pedagógicamente prometedor, pero **no se declara
-validado para estudiantes**. Se mantiene como piloto y no se extiende a otros capítulos
-hasta completar:
+El piloto sirve de patrón para una primera extensión técnica acotada sobre tiempos de
+vida (capítulo 10). La revisión heurística no permite afirmar que se haya validado con
+estudiantes. Antes de extender el patrón de forma general siguen pendientes:
 
 1. revisión editorial independiente;
 2. pruebas con estudiantes principiantes;

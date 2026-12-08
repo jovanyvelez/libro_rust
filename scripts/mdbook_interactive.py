@@ -2,7 +2,7 @@
 """Preprocesador de mdBook para la capa educativa interactiva.
 
 La edición clásica vive en `src/` sin modificaciones. Este preprocesador añade
-al final de los capítulos del piloto el HTML de `interactive/`, que permanece
+junto a los conceptos del piloto el HTML de `interactive/`, que permanece
 oculto hasta que el lector activa el modo interactivo.
 
 La variable de entorno TRPL_INTERACTIVE=0 permite construir una variante
@@ -18,12 +18,30 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
+from finalize_interactive import START, END
 
 ROOT = Path(__file__).resolve().parent.parent
 INTERACTIVE = ROOT / "interactive"
 MANIFEST = INTERACTIVE / "manifest.json"
+PLACEMENT = re.compile(r"<!-- trpl-before: ([\w-]+) -->\s*(.*?)\s*<!-- /trpl-before -->", re.S)
+
+
+def marked(html: str) -> str:
+    return f"\n\n{START}\n{html}\n{END}\n\n"
+
+
+def insert_activities(content: str, fragment: str) -> str:
+    for anchor, html in PLACEMENT.findall(fragment):
+        heading = re.compile(rf"^#{{1,6}} .+ \{{#{re.escape(anchor)}\}}[ \t]*$", re.M)
+        matches = list(heading.finditer(content))
+        if len(matches) != 1:
+            raise ValueError(f"Se esperaba un encabezado único #{anchor}")
+        position = matches[0].start()
+        content = content[:position] + marked(f'<div class="interactive-only">\n{html}\n</div>') + content[position:]
+    return content.rstrip() + marked(PLACEMENT.sub("", fragment).strip())
 
 
 def enabled() -> bool:
@@ -74,13 +92,14 @@ def main() -> int:
                         print(f"Falta el contenido interactivo: {path}", file=sys.stderr)
                         return 1
                     chunks.append(path.read_text(encoding="utf-8").rstrip())
-                if chunks:
-                    chapter["content"] = (
-                        (chapter.get("content") or "").rstrip()
-                        + "\n\n<!-- trpl-interactive:start -->\n"
-                        + "\n\n".join(chunks)
-                        + "\n<!-- trpl-interactive:end -->\n"
-                    )
+                try:
+                    chapter["content"] = insert_activities(chapter["content"], "\n\n".join(chunks))
+                except ValueError as error:
+                    print(f"{name}: {error}", file=sys.stderr)
+                    return 1
+            if name == "title-page.md":
+                notice = (INTERACTIVE / "portada.html").read_text(encoding="utf-8")
+                chapter["content"] += marked(notice.strip())
             nested = chapter.get("sub_items", [])
             if nested:
                 result = process(nested)

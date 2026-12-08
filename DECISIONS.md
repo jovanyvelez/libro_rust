@@ -144,3 +144,13 @@ feedback específico del error se muestra antes de la explicación general.
 **Consecuencias:** la capa no ejecuta código ni requiere el servicio del playground. Una
 predicción real exigiría insertar actividades antes del texto clásico, cambio estructural no
 adoptado en este piloto.
+
+## ADR-014 — Actividades junto al contenido clásico
+
+Los suplementos declaran su ubicación por ancla en `interactive/`. El preprocesador
+usa encabezados con IDs explícitos y conserva el contenido original. Los fragmentos
+siguen delimitados para que impresión los pueda retirar. La portada enlaza directamente
+al diagrama de movimiento y no carga el código ni los estilos de la capa.
+Se conserva la decisión de ADR-013 de evitar la ejecución externa: la predicción se usa
+solo ante un caso nuevo. La extensión de tiempos de vida reutiliza los mismos componentes
+y conserva los identificadores de progreso anteriores.

@@ -73,3 +73,119 @@ El piloto se centra en propiedad, préstamos y slices. Su diseño se inspira en 
 - Traducción, adaptación y capa interactiva: comunidad de esta edición española.
 
 Las licencias y atribuciones completas están en los archivos `LICENSE-MIT`, `LICENSE-APACHE`, `COPYRIGHT` y `CREDITS.md` del repositorio.
+
+## Cómo leer los errores del compilador {#diagnosticos-rust}
+
+Empieza por el primer error, observa qué expresión señala el compilador y lee las
+notas que relacionan esa expresión con otras líneas. Estas fichas conservan el texto
+principal en inglés; Rust puede añadir notas y sugerencias según el contexto.
+Cada fragmento marcado como `compile_fail` ilustra un error deliberado.
+
+### E0382: ``borrow of moved value: `s` `` {#diagnostico-e0382}
+
+```rust,compile_fail,E0382,noplayground
+let s = String::from("hola");
+let destino = s;
+println!("{s}");
+```
+
+`destino` recibe la propiedad; `println!` intenta tomar prestado `s` después del
+movimiento. Usa `destino` si solo necesitas un propietario. Si necesitas dos cadenas
+independientes, puedes clonar antes de mover; si solo quieres observar, toma prestado.
+[Movimiento](ch04-01-what-is-ownership.html#variables-and-data-interacting-with-move) · [E0382 oficial](https://doc.rust-lang.org/error_codes/E0382.html)
+
+### E0499: ``cannot borrow `s` as mutable more than once at a time`` {#diagnostico-e0499}
+
+```rust,compile_fail,E0499,noplayground
+let mut s = String::new();
+let a = &mut s;
+let b = &mut s;
+a.push('a');
+b.push('b');
+```
+
+Los dos préstamos exclusivos se solapan porque `a` vuelve a usarse después de crear
+`b`. Termina de usar `a` antes de crear `b`, o usa una sola referencia para ambas
+operaciones.
+[Referencias mutables](ch04-02-references-and-borrowing.html#mutable-references) · [E0499 oficial](https://doc.rust-lang.org/error_codes/E0499.html)
+
+### E0502: ``cannot borrow `s` as mutable because it is also borrowed as immutable`` {#diagnostico-e0502}
+
+```rust,compile_fail,E0502,noplayground
+let mut s = String::from("hola");
+let vista = &s;
+s.clear();
+println!("{vista}");
+```
+
+`clear` requiere acceso exclusivo, pero la vista compartida todavía se usará. Imprime
+primero si quieres observar el contenido anterior. Si necesitas conservarlo después
+de vaciar `s`, crea una copia propia del contenido antes de modificarlo.
+[Referencias mutables](ch04-02-references-and-borrowing.html#mutable-references) · [E0502 oficial](https://doc.rust-lang.org/error_codes/E0502.html)
+
+### E0597: ``` `s` does not live long enough ``` {#diagnostico-e0597}
+
+```rust,compile_fail,E0597,noplayground
+let vista;
+{
+    let s = String::from("hola");
+    vista = &s;
+}
+println!("{vista}");
+```
+
+`s` se destruye al terminar el bloque, antes del uso de la referencia. Mueve el uso
+dentro del bloque, declara el propietario en el bloque exterior o mueve el valor al
+enlace exterior si necesitas conservarlo.
+[Tiempos de vida](ch10-03-lifetime-syntax.html) · [E0597 oficial](https://doc.rust-lang.org/error_codes/E0597.html)
+
+### E0308: ``mismatched types`` {#diagnostico-e0308}
+
+```rust,compile_fail,E0308,noplayground
+let cantidad: u32 = "42";
+```
+
+La anotación exige `u32`, pero el literal es `&str`. Usa `42` si el dato es un
+número conocido; si recibes texto, emplea `parse::<u32>()` y maneja su `Result`.
+[Tipos de datos](ch03-02-data-types.html) · [E0308 oficial](https://doc.rust-lang.org/error_codes/E0308.html)
+
+### E0277: `` `Vec<{integer}>` doesn't implement `std::fmt::Display` `` {#diagnostico-e0277}
+
+```rust,compile_fail,E0277,noplayground
+fn imprime<T: std::fmt::Display>(valor: T) {
+    println!("{valor}");
+}
+imprime(vec![1, 2]);
+```
+
+`Vec<i32>` no implementa `Display`, que exige esta función. Si quieres una vista
+para depuración, define una función que acepte `Debug` y use `{:?}`. Si la salida es
+para lectores, decide un formato y transforma los elementos en ese texto.
+[Traits](ch10-02-traits.html) · [E0277 oficial](https://doc.rust-lang.org/error_codes/E0277.html)
+
+### E0596: ``cannot borrow `s` as mutable, as it is not declared as mutable`` {#diagnostico-e0596}
+
+```rust,compile_fail,E0596,noplayground
+let s = String::from("hola");
+s.push('!');
+```
+
+`push` requiere `&mut self`; el enlace propietario no admite ese préstamo. Declara
+`let mut s` si quieres modificarlo. Si quieres preservar `s`, modifica una nueva
+cadena. Declarar mutable un enlace a `&String` no vuelve mutable el valor prestado.
+[Variables y mutabilidad](ch03-01-variables-and-mutability.html) · [E0596 oficial](https://doc.rust-lang.org/error_codes/E0596.html)
+
+### E0106: ``missing lifetime specifier`` {#diagnostico-e0106}
+
+```rust,compile_fail,E0106,noplayground
+fn saludo() -> &str {
+    let s = String::from("hola");
+    &s
+}
+```
+
+La firma no tiene un préstamo de entrada del que se pueda inferir el tiempo de
+vida del retorno. Además, anotar un tiempo de vida no prolonga el valor local.
+Devuelve `String` para transferir su propiedad; si el texto viene de un argumento,
+devuelve una vista de ese argumento con su tiempo de vida.
+[Referencias colgantes](ch04-02-references-and-borrowing.html#dangling-references) · [E0106 oficial](https://doc.rust-lang.org/error_codes/E0106.html)

@@ -27,7 +27,7 @@ def finalize(book: Path) -> None:
             raise ValueError(f"Marcadores interactivos incompletos en {path}")
         if path.name == "print.html":
             text = LAYER.sub("", text)
-        if START not in text:
+        if not any('data-chapter-id=' in block for block in LAYER.findall(text)):
             text = ASSET_TAG.sub("", text)
         else:
             has_layers = True

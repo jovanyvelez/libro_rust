@@ -1,12 +1,17 @@
 # Capa interactiva
 
-Esta carpeta contiene el material educativo adicional que se inyecta en el capítulo 4
-mediante `scripts/mdbook_interactive.py`.
+Esta carpeta contiene los suplementos de los capítulos 4 y 10 y el aviso de la portada,
+que añade `scripts/mdbook_interactive.py`.
 
 - `manifest.json`: capítulos y actividades del piloto.
 - `ch04-*.html`: secciones adicionales, cuestionarios y visualizaciones.
+- `ch10-03.html`: actividad sobre tiempos de vida en el retorno.
+- `portada.html`: acceso público a los recursos, sin cargar la capa interactiva.
 - El contenido está oculto por defecto y se muestra con el botón **Interactivo**.
 - No se editan los archivos de `src/` para añadir actividades.
+- Un bloque delimitado por `<!-- trpl-before: ID -->` y `<!-- /trpl-before -->`
+  se sitúa antes del encabezado clásico con ese ID. Los bloques delimitados deben
+  contener HTML completo. Los ejemplos Rust usan `noplayground`.
 - Cada cambio debe validarse con `python3 scripts/check_interactive.py book`,
   `python3 scripts/check_interactive.py --classic book-classic` y
   `npm run test:interactive`.

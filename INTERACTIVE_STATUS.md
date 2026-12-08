@@ -10,25 +10,25 @@
 | `ch04-01-what-is-ownership.md` | Pila/montículo, movimiento y copia | 3 | 1 | Implementado |
 | `ch04-02-references-and-borrowing.md` | Permisos, conflictos y referencias colgantes | 2 | 1 | Implementado |
 | `ch04-03-slices.md` | Vistas, préstamos y límites UTF-8 | 2 | 1 | Implementado |
+| `ch10-03-lifetime-syntax.md` | Tiempos de vida en el retorno | 1 | 0 | Implementado |
 
 ## Funcionalidades implementadas
 
 - [x] Modo interactivo opcional, persistente y desactivable.
-- [x] Capa adicional inyectada solo en los cuatro capítulos del piloto.
+- [x] Capa intercalada en los capítulos 4 y 10; acceso directo desde la portada.
 - [x] Edición clásica intacta y funcional sin JavaScript.
-- [x] 7 cuestionarios con feedback específico por opción.
+- [x] 8 cuestionarios con feedback específico por opción y dos ejercicios con pistas.
 - [x] 3 visualizaciones estáticas con pasos y descripción textual.
 - [x] Progreso local de capítulos y actividades.
 - [x] Exportación y restablecimiento del progreso.
 - [x] Enlace para continuar en la última sección visitada.
 - [x] Pruebas Playwright de interacción, persistencia, teclado, móvil, modo clásico y
       ausencia de peticiones externas de la capa.
-- [x] Auditoría axe de las cuatro páginas del piloto sin violaciones detectables.
-- [x] Validación automatizada de preguntas, respuestas correctas, feedback y enlaces.
+- [x] Validación automatizada de preguntas, respuestas, retroalimentación y enlaces.
 - [x] Recursos interactivos limitados a las páginas del piloto; variante estrictamente
       clásica e impresión sin suplementos ni referencias a esos recursos.
-- [x] Validación del HTML generado y 8 pruebas Python, incluidos cinco fragmentos de
-      cuestionarios contrastados con rustc.
+- [x] Validación del HTML generado y de fragmentos de cuestionarios, ejercicios y
+      diagnósticos con rustc.
 - [x] Bloques Rust sin playground ni ejecución externa; las respuestas se comprueban
       después de responder y los radios se bloquean hasta reintentar.
 - [x] Visitas clásicas sin modificación del progreso; anclas recordadas en modo activo.
@@ -43,7 +43,7 @@
 - [ ] Pruebas con lector de pantalla real (NVDA, JAWS o VoiceOver).
 - [ ] Traducción de nuevas preguntas si se incorporan desde Brown.
 - [ ] Evaluación de notas personales.
-- [ ] Expansión a otros capítulos.
+- [ ] Ampliaciones opcionales según la cobertura de `PEDAGOGY.md`.
 - [ ] Integración o descarte definitivo de Aquascope.
 - [ ] Revisión del impacto en el tamaño del sitio tras la expansión.
 
@@ -55,17 +55,16 @@
   `noplayground` y no se ejecutan desde el navegador.
 - El modo clásico es el estado predeterminado.
 - Las URLs existentes no cambian.
-- La capa se inserta después del texto clásico; por eso los cuestionarios se presentan como
-  comprobación, no como predicción previa a la explicación.
+- Los bloques se intercalan con anclas clásicas. Las preguntas son de comprobación o de
+  anticipación ante un caso nuevo.
 
 ## Métricas
 
-- Cuestionarios: **7**.
+- Cuestionarios: **8**.
 - Visualizaciones: **3**.
-- Capítulos con capa: **4**.
-- Pruebas Playwright: **23** (incluyen accesibilidad y `/clasico/`).
-- Pruebas Python: **8**, con cinco casos Rust dentro de una prueba.
-- Incremento de HTML de `ch04-01` frente a la variante clásica actual: **14 945 B**.
+- Capítulos con capa: **2** (cinco páginas).
+- Fichas de diagnóstico: **8**, en el artículo «Acerca de esta edición».
+- Resultados de pruebas y mediciones: `QA_REPORT.md`.
 - Peticiones externas atribuibles a la capa: **0**.
 - Peticiones externas de la edición base que se conservan: el playground de Rust de los
   ejemplos clásicos, ya existente antes de esta evolución.

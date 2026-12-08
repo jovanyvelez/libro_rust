@@ -19,6 +19,7 @@
       { id: 'ch04-01', path: 'ch04-01-what-is-ownership.html', title: '¿Qué es la propiedad?' },
       { id: 'ch04-02', path: 'ch04-02-references-and-borrowing.html', title: 'Referencias y préstamos' },
       { id: 'ch04-03', path: 'ch04-03-slices.html', title: 'El tipo slice' },
+      { id: 'ch10-03', path: 'ch10-03-lifetime-syntax.html', title: 'Validar referencias con tiempos de vida' },
     ],
     quizzes: [
       'ch04-01-stack-heap',
@@ -28,6 +29,7 @@
       'ch04-02-dangling',
       'ch04-03-utf8-boundary',
       'ch04-03-slice-borrow',
+      'ch10-03-return-origin',
     ],
   };
 
@@ -125,7 +127,7 @@
   }
 
   function addProgressPanel() {
-    const sidebar = document.getElementById('mdbook-sidebar');
+    const sidebar = document.querySelector('#mdbook-sidebar .sidebar-scrollbox');
     if (!sidebar || document.getElementById('trpl-progress-panel')) return;
 
     const panel = make('section', 'trpl-progress');
@@ -144,7 +146,7 @@
       '</div>',
       '<p class="trpl-progress-note">El progreso se guarda solo en este navegador. Completar una sección no equivale a dominar sus conceptos.</p>',
     ].join('');
-    sidebar.insertBefore(panel, sidebar.querySelector('.sidebar-resize-handle'));
+    sidebar.prepend(panel);
 
     panel.querySelector('#trpl-progress-reset').addEventListener('click', function () {
       if (window.confirm('¿Restablecer todo el progreso guardado en este navegador?')) {
@@ -408,7 +410,17 @@
     } catch (error) {
       storageAvailable = false;
     }
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('modo') === 'interactivo') {
+      savedMode = true;
+      url.searchParams.delete('modo');
+      window.history.replaceState(null, '', url);
+    }
     setMode(savedMode);
+    if (savedMode && url.hash) {
+      const target = document.getElementById(url.hash.slice(1));
+      if (target?.closest('.interactive-only')) target.scrollIntoView();
+    }
     window.addEventListener('hashchange', function () {
       recordVisit();
       updateProgress();

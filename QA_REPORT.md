@@ -38,7 +38,7 @@ Accesibilidad inicial de la página clásica `ch04-01` con axe-core:
 La línea base no incluía pruebas de navegador ni auditoría axe automatizada; se
 incorporaron durante esta evolución para poder comparar.
 
-## 2. Resultado tras el piloto
+## 2. Resultado histórico tras el piloto
 
 | Métrica | Antes | Después |
 |---|---:|---:|
@@ -57,7 +57,7 @@ El CSS y JS interactivos solo se referencian en las cuatro páginas del piloto.
 `print.html` no contiene los suplementos ni carga sus recursos. La variante clásica
 elimina también los archivos generados de esos recursos; conserva `a11y.css` y `a11y.js`.
 
-## 3. Pruebas ejecutadas
+## 3. Pruebas del piloto antes de la consolidación
 
 ### Construcción y contenido
 
@@ -148,9 +148,48 @@ interactiva.
   sitio.
 - La revisión editorial independiente de los textos interactivos está pendiente.
 
-## 6. Conclusión
+## 6. Consolidación de la versión 1.0
 
-El piloto supera las comprobaciones técnicas ejecutadas, incluidas las regresiones de
-aislamiento de recursos y salida clásica. Estas pruebas no demuestran ausencia de toda
-regresión ni validación pedagógica. La revisión editorial y las pruebas con personas
-siguen pendientes antes de expandir la interactividad.
+La referencia local `baseline-consolidacion-1.0` apunta a `35209b2`. Antes de editar se
+confirmaron HTTP 200 para la portada, la página de propiedad y `/clasico/` en el sitio
+público; se verificaron construcción, ejemplos de Rust y 23 pruebas de navegador en
+Chromium. La primera ejecución de navegador se vio impedida por un servidor de pruebas
+que había quedado tras la interrupción; al cerrarlo, la misma batería completó.
+
+| Criterio | Evidencia local y límite |
+|---|---|
+| Fidelidad y navegación | 114 unidades en el seguimiento; 357 enlaces internos y 111 páginas con anclas verificadas. No se editaron los capítulos clásicos ni los listados. Los añadidos editoriales están en la página «Acerca de esta edición» y en el glosario generado. |
+| Cobertura | Revisión heurística por capítulo en `PEDAGOGY.md`. Propiedad y tiempos de vida: 8 cuestionarios, 3 diagramas, una tabla comparativa y 2 ejercicios con pistas. Los demás capítulos aprovechan los ejemplos y proyectos clásicos. |
+| Diagnósticos y práctica | 17 comprobaciones con `rustc` 1.99.1 dentro de la batería Python: 9 fragmentos de actividades y 8 diagnósticos, con código y mensaje original verificados. `mdbook test` también pasó. |
+| Pruebas de navegador | 28 pruebas Playwright superadas en Chromium. Sin infracciones detectadas por axe en las cinco páginas con actividades y en el paso auditado del diagrama oscuro. Incluye exportación y restablecimiento del progreso. |
+| Glosario y portada | Búsqueda en Chromium con `ownership` y `propiedad`; enlace directo al diagrama desde la portada, sin scripts interactivos en la portada. `GLOSSARY.md` sigue siendo la fuente única. |
+| Recursos y privacidad | 6218 referencias locales a recursos HTML (imágenes, scripts, hojas de estilo e iframes) comprobadas en el artefacto, sin archivos faltantes. Las actividades no ejecutan código en el navegador. La edición base conserva su integración previa con el Playground. |
+| Publicación y mantenimiento | `./scripts/build.sh` construye `book/` con `/clasico/`. El artefacto se probó localmente. Publicación manual documentada en `PUBLISHING.md`; sin ejecución remota para esta consolidación. |
+| Atribución | Licencias MIT y Apache del libro y de la copia consultada de Brown comprobadas localmente; mdBook y herramientas de pruebas registrados en `CREDITS.md`. Aquascope y `mdbook-quiz` siguen sin incorporarse. |
+| Cierre editorial | 33 unidades con revisión independiente registrada; 81 verificadas automáticamente y por muestreo. No se certifica una edición independiente nueva de esas 81 unidades. La revisión pedagógica realizada aquí es heurística. |
+
+### Tamaño de la salida
+
+Bytes de HTML sin comprimir y con gzip local (`mtime=0`), antes → después. El dato de
+gzip mide tamaño, no latencia ni experiencia en una red real.
+
+| Página | Bytes HTML | Bytes gzip |
+|---|---:|---:|
+| Portada | 23 091 → 23 723 | 6680 → 6935 |
+| Propiedad | 73 735 → 76 401 | 20 692 → 21 460 |
+| Tiempos de vida | 72 449 → 75 909 | 18 435 → 19 473 |
+| Impresión | 2 072 626 → 2 079 151 | 489 260 → 491 204 |
+
+El aumento en impresión incluye las fichas estáticas de diagnóstico; no incluye las
+actividades interactivas. El CSS y el JS de la capa suman 6575 bytes en gzip y no se
+cargan en la portada ni en las páginas sin actividades. Las pruebas de navegador cubren el uso sin JavaScript, el modo
+oscuro en pantalla estrecha y los controles mediante teclado. Las regresiones nuevas
+detectaron contraste insuficiente en el diagrama oscuro y un solapamiento del índice con
+los botones de progreso. Se corrigieron los colores y el panel quedó dentro de la zona
+desplazable del índice. No se probó con estudiantes,
+lectores de pantalla ni dispositivos físicos, y no se declara conformidad WCAG completa.
+
+La consulta al libro oficial y a la introducción de Brown respondió HTTP 200;
+`book.rustlang-es.org` devolvió HTTP 403 desde este entorno. Eso no permite determinar
+si el sitio es accesible desde otros clientes. No se ha verificado una sincronización
+con una revisión oficial posterior.

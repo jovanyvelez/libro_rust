@@ -53,7 +53,7 @@ html.trpl-interactive .interactive-only {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--links, #0969da);
+  color: var(--fg);
 }
 
 .trpl-layer-title,
@@ -294,7 +294,10 @@ html.trpl-interactive .interactive-only {
 }
 
 .trpl-memory-row.is-invalid {
-  opacity: 0.55;
+  color: var(--trpl-bad);
+}
+
+.trpl-memory-row.is-invalid > :first-child {
   text-decoration: line-through;
 }
 

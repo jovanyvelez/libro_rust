@@ -8,12 +8,15 @@ identificable y ofrecer una forma de comprobarla.
 
 ## 2. Estrategias utilizadas
 
-- **Predicción antes de explicación, cuando la posición lo permite:** el estudiante intenta
-  predecir el resultado antes de leer la respuesta. En este piloto la capa se añade al final
-  del capítulo, después de la explicación clásica; por eso los cuestionarios se presentan
-  como comprobación y no se atribuyen una predicción genuina.
-- **Recuperación activa:** preguntas breves al final del capítulo piloto, después de la
-  explicación clásica.
+- **Comprender y visualizar:** conserva la explicación clásica y sitúa la actividad junto
+  al concepto. Una figura muestra qué cambia y cuál es la regla; su texto debe poder leerse
+  por separado.
+- **Anticipar, comprobar y reflexionar:** pide una predicción si el código es un caso nuevo;
+  si la explicación ya muestra el desenlace, plantea una comprobación. La retroalimentación
+  comenta el razonamiento elegido antes de dar la solución.
+- **Aplicar y consolidar:** si hay un error frecuente que merezca práctica, propón una
+  modificación breve con pistas separadas y una solución que el lector abra por decisión
+  propia. No todas las secciones necesitan cada paso.
 - **Feedback específico por error:** cada distractor explica la concepción equivocada que
   representa, en lugar de limitarse a decir «incorrecto».
 - **Transferencia entre representaciones:** código, diagrama de memoria y explicación
@@ -78,3 +81,37 @@ Una actividad se incorpora a otro capítulo solo si:
 4. funciona con teclado, lector de pantalla y sin JavaScript para el contenido clásico;
 5. puede mantenerse cuando cambie el capítulo oficial;
 6. aporta más que una simple pregunta de memorización.
+
+## 8. Cobertura pedagógica de la consolidación
+
+Inventario heurístico basado en los objetivos, el orden de las secciones y los ejemplos
+del texto. «Clásica» indica que los ejemplos o proyectos ya ofrecen la práctica señalada;
+la dificultad de la tabla es una hipótesis editorial, no un resultado con estudiantes.
+
+| Capítulo | Concepto y dificultad que conviene comprobar | Cobertura y decisión |
+|---|---|---|
+| 1. Primeros pasos | Distinguir `rustc` de Cargo y verificar la instalación. | Clásica: instalación y dos saludos verificables. |
+| 2. Adivinanzas | Separar entrada, conversión y decisiones de control. | Clásica: el proyecto incremental aporta práctica y errores reales. |
+| 3. Conceptos comunes | Diferenciar sombreado y mutabilidad; expresión y sentencia. | Clásica con apoyo del diagnóstico E0308; los ejemplos contrastan los casos. |
+| 4. Propiedad | Rastrear qué enlace puede usarse después de mover, prestar o cortar el valor. | Actividades intercaladas, diagramas, comparación movimiento/clonación/copia y ejercicios. |
+| 5. Estructuras | Distinguir un método de una función asociada y razonar sobre `self`. | Clásica: el programa del rectángulo progresa de parámetros a métodos y deja variantes comparables. |
+| 6. Enumeraciones | Identificar qué variantes cubre cada brazo y qué información se descarta. | Clásica: `Option`, `match` y control de flujo conciso cubren exhaustividad; una práctica cruzada con el cap. 19 es opcional. |
+| 7. Módulos | Separar la visibilidad de la resolución de nombres. | Clásica: el ejemplo del restaurante permite cambiar rutas y comprobar accesos. |
+| 8. Colecciones | Distinguir límites de bytes UTF-8 de índices de elementos. | Clásica con remisión desde el caso UTF-8 del capítulo 4. |
+| 9. Errores | No confundir un `Err` recuperable con un `panic!`; propagar con `?`. | Clásica: apertura de archivos y comparaciones antes/después de `?`. |
+| 10. Genéricos, traits y tiempos de vida | Leer restricciones como contratos; no confundir el tiempo de vida con prolongar un valor. | Fichas E0277, E0597 y E0106; un caso de aplicación de tiempos de vida priorizado por su continuidad con propiedad. |
+| 11. Pruebas | Distinguir un fallo de aserción de un error de compilación; evitar falsos positivos. | Clásica: ejemplos de pruebas unitarias y de integración con resultados. |
+| 12. E/S | Separar errores de configuración, ejecución y salida. | Clásica: proyecto con refactorización, pruebas y manejo de errores. |
+| 13. Clausuras e iteradores | Rastrear capturas y distinguir adaptadores diferidos de consumidores. | Clásica: cambios sobre el proyecto de E/S y ejemplos de consumo; trazar capturas es ampliación opcional. |
+| 14. Cargo | Distinguir perfiles de compilación, paquetes y espacios de trabajo. | Clásica: procedimientos reproducibles; no se exige publicar para practicar. |
+| 15. Punteros inteligentes | Separar propiedad, conteo de referencias y comprobación dinámica de préstamos. | Clásica: `Box`, `Rc`, `RefCell` y ciclos se contrastan; trazar el conteo sería una ampliación. |
+| 16. Concurrencia | Diferenciar transferir un valor y compartirlo de forma coordinada. | Clásica: paso de mensajes y estado compartido ofrecen dos implementaciones; no se presupone un orden de ejecución. |
+| 17. Asincronía | Distinguir crear un *future* de impulsarlo y separar ámbitos de tareas e hilos. | Clásica: los ejemplos progresan de un *future* a *streams*; un trazado futuro requeriría casos comprobados. |
+| 18. Orientación a objetos | Distinguir objetos trait, encapsulación y estado representado por tipos. | Clásica: los diseños del flujo de publicación permiten comparar compromisos. |
+| 19. Patrones | Distinguir coincidencia refutable, sombreado y desestructuración. | Clásica: el repertorio de casos permite usarla como referencia tras el capítulo 6. |
+| 20. Características avanzadas | Entender que `unsafe` exige invariantes y que la comprobación de tipos continúa. | Clásica: prioriza la lectura de contratos; material práctico adicional exigiría revisión específica. |
+| 21. Proyecto final | Integrar propiedad, coordinación de tareas y terminación ordenada. | Clásica: el proyecto es la aplicación acumulativa. |
+
+Los apéndices se mantienen como consulta. El glosario ofrece entradas en ambos idiomas y
+enlaces contextuales en conceptos de propiedad seleccionados; las fichas de diagnóstico
+agrupan ejemplos breves sin duplicar capítulos.

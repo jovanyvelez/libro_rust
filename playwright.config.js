@@ -16,7 +16,7 @@ module.exports = defineConfig({
     reuseExistingServer: false,
     timeout: 180000,
   }, {
-    command: './scripts/build-classic.sh && python3 -m http.server 18767 --bind 127.0.0.1 -d book-classic',
+    command: 'python3 -m http.server 18767 --bind 127.0.0.1 -d book-classic',
     url: 'http://127.0.0.1:18767/ch04-01-what-is-ownership.html',
     reuseExistingServer: false,
     timeout: 180000,

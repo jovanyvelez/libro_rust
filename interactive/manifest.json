@@ -15,6 +15,9 @@
     ],
     "ch04-03-slices.md": [
       "ch04-03.html"
+    ],
+    "ch10-03-lifetime-syntax.md": [
+      "ch10-03.html"
     ]
   },
   "pilot": {
@@ -39,6 +42,11 @@
         "id": "ch04-03",
         "path": "ch04-03-slices.html",
         "title": "El tipo slice"
+      },
+      {
+        "id": "ch10-03",
+        "path": "ch10-03-lifetime-syntax.html",
+        "title": "Validar referencias con tiempos de vida"
       }
     ],
     "quizzes": [
@@ -48,7 +56,8 @@
       "ch04-02-borrow-conflict",
       "ch04-02-dangling",
       "ch04-03-utf8-boundary",
-      "ch04-03-slice-borrow"
+      "ch04-03-slice-borrow",
+      "ch10-03-return-origin"
     ]
   }
 }

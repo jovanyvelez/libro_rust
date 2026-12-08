@@ -3,8 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-python3 scripts/build_glossary.py
-python3 scripts/heading_ids.py
+./scripts/build.sh
 
 python3 - <<'PY'
 import json
@@ -33,11 +32,6 @@ if failed:
     raise SystemExit(1)
 print("Verificación estructural de unidades traducidas: OK")
 PY
-
-mdbook build
-python3 scripts/finalize_interactive.py book
-python3 scripts/check_links.py book
-python3 scripts/check_anchors.py book
 
 cargo test --manifest-path packages/mdbook-trpl/Cargo.toml --quiet
 python3 scripts/audit_book.py

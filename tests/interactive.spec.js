@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { readFile } = require('node:fs/promises');
 
 const PILOT_PAGE = '/ch04-01-what-is-ownership.html';
 
@@ -52,7 +53,7 @@ test.describe('capa interactiva', () => {
     await quiz.locator('.trpl-quiz-check').click();
 
     await expect(quiz.locator('.trpl-quiz-feedback')).toContainText('Correcto');
-    await expect(page.locator('#trpl-progress-quizzes')).toContainText('1 de 7');
+    await expect(page.locator('#trpl-progress-quizzes')).toContainText('1 de 8');
     await expect(quiz.locator('.trpl-quiz-history')).toBeVisible();
     expect(await quiz.locator('input[type="radio"]').evaluateAll(inputs => inputs.every(input => input.disabled))).toBe(true);
     await expect(quiz.locator('.trpl-quiz-retry')).toBeVisible();
@@ -60,7 +61,7 @@ test.describe('capa interactiva', () => {
     await page.reload();
     await expect(page.locator('.interactive-only').first()).toBeVisible();
     await expect(page.locator('.trpl-quiz[data-quiz-id="ch04-01-stack-heap"] .trpl-quiz-history')).toBeVisible();
-    await expect(page.locator('#trpl-progress-quizzes')).toContainText('1 de 7');
+    await expect(page.locator('#trpl-progress-quizzes')).toContainText('1 de 8');
   });
 
   test('una respuesta incorrecta ofrece retroalimentación y permite reintentar', async ({ page }) => {
@@ -101,11 +102,28 @@ test.describe('capa interactiva', () => {
     const complete = page.locator('[data-complete-chapter="ch04-01"]');
     await complete.click();
     await expect(complete).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#trpl-progress-chapters')).toContainText('1 de 4');
+    await expect(page.locator('#trpl-progress-chapters')).toContainText('1 de 5');
 
     await page.reload();
-    await expect(page.locator('#trpl-progress-chapters')).toContainText('1 de 4');
+    await expect(page.locator('#trpl-progress-chapters')).toContainText('1 de 5');
     await expect(page.locator('[data-complete-chapter="ch04-01"]')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('el progreso se puede exportar y restablecer', async ({ page }) => {
+    await clearAndOpen(page);
+    await page.locator('#trpl-interactive-toggle').click();
+    await page.locator('[data-complete-chapter="ch04-01"]').click();
+    const exported = page.waitForEvent('download');
+    await page.locator('#trpl-progress-export').click();
+    const download = await exported;
+    expect(download.suggestedFilename()).toBe('progreso-rust-es.json');
+    const progress = JSON.parse(await readFile(await download.path(), 'utf8'));
+    expect(progress.completedChapters['ch04-01']).toBe(true);
+
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#trpl-progress-reset').click();
+    await expect(page.locator('#trpl-progress-chapters')).toContainText('0 de 5');
+    await expect(page.locator('[data-complete-chapter="ch04-01"]')).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('el enlace de continuar apunta a la última sección visitada', async ({ page }) => {

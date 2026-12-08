@@ -13,6 +13,9 @@
 
 - Traducción, revisión y adaptación: comunidad de la edición española.
 - Glosario, guía de estilo, verificación y publicación: ver el historial del repositorio.
+- Actividades, diagramas y fichas de diagnóstico: aportaciones propias. Las fichas
+  reproducen mensajes de `rustc` y enlazan a su índice oficial, con ejemplos y
+  explicaciones en español elaborados para esta edición.
 - Las decisiones terminológicas se documentan en `GLOSSARY.md`.
 
 ## Edición experimental de Brown University

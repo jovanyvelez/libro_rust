@@ -29,7 +29,7 @@ Reglas transversales:
    Se conservan exactamente, incluso si contienen errores ortográficos o mayúsculas.
 2. Los comentarios de los ejemplos de código se conservan en inglés. Así se preservan
    literalmente los listados, las pruebas y las directivas de inclusión.
-3. `String` (tipo propietario, UTF-8, en el montículo) y `str` (tipo de cadena, casi siempre
+3. `String` (tipo propietario con un búfer UTF-8) y `str` (tipo de cadena, casi siempre
    usado como `&str`) son cosas distintas y nunca se sustituyen entre sí.
 4. `ownership` y `borrowing` son conceptos distintos: propiedad y préstamo.
 5. `move` y `copy` son operaciones distintas: movimiento y copia.
@@ -77,13 +77,13 @@ Reglas transversales:
 | to borrow | tomar prestado / prestar | C | «Una referencia toma prestado el valor»; «el propietario presta el valor». Se evita la voz pasiva innecesaria. | pedir prestado, emprestar |
 | mutable reference | referencia mutable | C | Referencia `&mut T`; permite modificar el valor prestado. | referencia modificable |
 | immutable reference | referencia inmutable | C | Referencia `&T`; no permite modificar el valor. | referencia constante |
-| shared reference | referencia compartida | C | Sinónimo pedagógico de referencia inmutable: varias lecturas simultáneas. | referencia compartida |
-| exclusive reference | referencia exclusiva | C | Sinónimo pedagógico de referencia mutable: acceso de escritura exclusivo. | referencia exclusiva |
+| shared reference | referencia compartida | C | `&T`: permite accesos compartidos; ciertos tipos ofrecen mutabilidad interior. Véase [Referencias y préstamos](ch04-02-references-and-borrowing.html). | |
+| exclusive reference | referencia exclusiva | C | `&mut T`: concede acceso exclusivo, de lectura y escritura, mientras está activo el préstamo. Véase [Referencias mutables](ch04-02-references-and-borrowing.html#mutable-references). | |
 | move semantics | semántica de movimiento | C | Transferencia de la propiedad a otro enlace; el origen deja de ser válido. | semántica de traslado |
 | to move | mover | C | Transferir la propiedad de un valor. | trasladar, desplazar |
 | copy semantics | semántica de copia | C | Duplicación de datos para tipos que implementan `Copy`. | semántica de copiado |
 | to copy | copiar | C | Duplicar un valor sin invalidar el original. | duplicar (reservado para `clone`) |
-| clone | clonar / clon | C | Duplicación explícita mediante `Clone`, que puede ser costosa. | copiar (para `Clone`) |
+| clone | clonar / clon | C | Obtención explícita de otro valor mediante `Clone`. Un `String` tiene búfer independiente tras `s.clone()`; otros tipos pueden compartir recursos. Véase [clonación](ch04-01-what-is-ownership.html#variables-and-data-interacting-with-clone). | copiar (para `Clone`) |
 | shadowing | sombreado | C | Declaración de un nuevo enlace con el mismo nombre que uno anterior. Primera mención: «sombreado (*shadowing*)». | ensombrecimiento, ocultación |
 | to shadow | sombrear | C | Declarar una variable que oculta otra del mismo nombre. | ocultar, tapar |
 | stack | pila | C | Región de memoria de crecimiento automático; también «pila de llamadas». | stack (en prosa) |

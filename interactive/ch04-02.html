@@ -6,6 +6,7 @@
 <p class="trpl-layer-intro">Las referencias permiten usar un valor sin tomar su propiedad. La dificultad no está en la sintaxis de <code>&amp;</code> y <code>&amp;mut</code>, sino en entender qué accesos son compatibles y durante cuánto tiempo.</p>
 </div>
 
+<!-- trpl-before: dangling-references -->
 <div class="trpl-activity">
 <p class="trpl-activity-kicker">Profundización</p>
 <p class="trpl-activity-title" role="heading" aria-level="3">Un modelo pedagógico de permisos</p>
@@ -133,6 +134,9 @@ println!("{}", r);</code></pre>
 <p>Un préstamo inmutable no congela el valor de por vida. Lo que hace es impedir modificaciones incompatibles mientras ese préstamo esté activo. Cuando la referencia deja de usarse, el préstamo deja de estar activo y el valor puede volver a prestarse de otra forma. El compilador analiza los usos, no solo el lugar donde se declara la variable.</p>
 </div>
 
+<!-- /trpl-before -->
+
+<!-- trpl-before: the-rules-of-references -->
 <div class="trpl-quiz" data-quiz-id="ch04-02-dangling" data-explanation="La firma no indica de qué préstamo de entrada toma el retorno, así que el compilador emite E0106. Además, s es local: si se pudiera devolver una referencia, quedaría colgante al liberarse al final de dangle.">
 <p class="trpl-activity-kicker">Comprueba el resultado</p>
 <p class="trpl-quiz-prompt" id="trpl-q-dangling-prompt">¿Qué ocurre al compilar esta función?</p>
@@ -155,6 +159,21 @@ println!("{}", r);</code></pre>
 <p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
 <p class="trpl-quiz-reference">Para repasar: <a href="#dangling-references">referencias colgantes</a>.</p>
 </div>
+
+<details>
+<summary>Aplica lo aprendido: devuelve el texto creado en la función</summary>
+<p>Modifica <code>dangle</code> para que su llamador pueda utilizar el texto después de que termine la función.</p>
+<details><summary>Pista 1</summary><p>La función crea el texto; no recibe un valor del que pueda tomarlo prestado.</p></details>
+<details><summary>Pista 2</summary><p>Cambia el tipo de retorno para transferir la propiedad al llamador.</p></details>
+<details><summary>Solución explicada</summary>
+<pre><code class="language-rust noplayground" data-verify="ch04-return">fn saludo() -&gt; String {
+    String::from("hola")
+}
+assert_eq!(saludo(), "hola");</code></pre>
+<p>El llamador recibe el <code>String</code>. Si en cambio quisieras devolver una vista de un texto recibido como argumento, podrías devolver una referencia ligada al préstamo de entrada.</p>
+</details>
+</details>
+<!-- /trpl-before -->
 
 <button type="button" class="trpl-complete" data-complete-chapter="ch04-02" aria-pressed="false">Marcar sección como completada</button>
 

@@ -1,6 +1,7 @@
 """Contrasta los fragmentos reales de los cuestionarios con rustc."""
 
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -15,30 +16,31 @@ from check_interactive import LayerParser
 class Snippets(LayerParser):
     def __init__(self):
         super().__init__()
-        self.capturing = False
+        self.capturing = None
         self.code = {}
 
     def handle_starttag(self, tag, attrs):
         super().handle_starttag(tag, attrs)
-        classes = dict(attrs).get("class", "").split()
-        if tag == "code" and self.current_quiz and "language-rust" in classes:
-            self.capturing = True
-            self.code[self.current_quiz["id"]] = ""
+        attributes = dict(attrs)
+        if tag == "code" and "language-rust" in attributes.get("class", "").split():
+            self.capturing = attributes.get("data-verify") or (self.current_quiz and self.current_quiz["id"])
+            if self.capturing:
+                self.code[self.capturing] = ""
 
     def handle_data(self, data):
         if self.capturing:
-            self.code[self.current_quiz["id"]] += data
+            self.code[self.capturing] += data
 
     def handle_endtag(self, tag):
         if tag == "code":
-            self.capturing = False
+            self.capturing = None
         super().handle_endtag(tag)
 
 
 class RustPilotTests(unittest.TestCase):
     def test_quiz_predictions_match_compiler_and_runtime(self):
         snippets = {}
-        for path in (ROOT / "interactive").glob("ch04-*.html"):
+        for path in (ROOT / "interactive").glob("ch*.html"):
             parser = Snippets()
             parser.feed(path.read_text(encoding="utf-8"))
             snippets.update(parser.code)
@@ -48,8 +50,22 @@ class RustPilotTests(unittest.TestCase):
             "ch04-02-borrow-conflict": "E0502",
             "ch04-02-dangling": "E0106",
             "ch04-03-utf8-boundary": "panic",
+            "ch04-03-slice-borrow": "E0502",
+            "ch04-clone": "",
+            "ch04-return": "",
+            "ch10-03-return-origin": "hola\n",
         }
         self.assertEqual(set(snippets), set(cases))
+        diagnostics = (ROOT / "src" / "acerca-de-esta-edicion.md").read_text(encoding="utf-8")
+        messages = {
+            code: message.strip()
+            for code, _, message in re.findall(r"^### (E\d+): (`{2,3})(.+)\2 \{#", diagnostics, re.M)
+        }
+        diagnostic_snippets = dict(re.findall(r"^```rust,compile_fail,(E\d+),noplayground\n(.*?)^```", diagnostics, re.M | re.S))
+        self.assertEqual(set(diagnostic_snippets), {"E0382", "E0499", "E0502", "E0597", "E0308", "E0277", "E0596", "E0106"})
+        self.assertEqual(set(messages), set(diagnostic_snippets))
+        snippets.update(diagnostic_snippets)
+        cases.update({code: code for code in diagnostic_snippets})
         with tempfile.TemporaryDirectory(
             prefix="trpl-rust-", dir="/tmp/opencode" if Path("/tmp/opencode").is_dir() else None,
         ) as directory:
@@ -64,11 +80,11 @@ class RustPilotTests(unittest.TestCase):
                     )
                     if expected.startswith("E"):
                         self.assertNotEqual(compiled.returncode, 0)
-                        codes = [
-                            (json.loads(line).get("code") or {}).get("code")
-                            for line in compiled.stderr.splitlines()
-                        ]
-                        self.assertIn(expected, codes)
+                        reports = [json.loads(line) for line in compiled.stderr.splitlines()]
+                        matching = [report["message"] for report in reports if (report.get("code") or {}).get("code") == expected]
+                        self.assertTrue(matching, compiled.stderr)
+                        if quiz_id in messages:
+                            self.assertIn(messages[quiz_id], matching)
                     else:
                         self.assertEqual(compiled.returncode, 0, compiled.stderr)
                         result = subprocess.run([str(binary)], capture_output=True, text=True, timeout=10)

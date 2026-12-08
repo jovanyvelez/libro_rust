@@ -45,8 +45,8 @@ git status --short
   dentro de esos archivos.**
 - La capa interactiva vive en `interactive/`.
 - `scripts/mdbook_interactive.py` es un preprocesador local de mdBook que añade
-  los archivos de `interactive/` al final de los capítulos indicados en
-  `interactive/manifest.json`, después de los preprocesadores originales.
+  los archivos de `interactive/` en capítulos indicados en `interactive/manifest.json`,
+  junto a encabezados clásicos mediante marcadores en los propios suplementos.
 - El HTML añadido empieza con la clase `.interactive-only`, oculta por defecto.
   `theme/interactive.js` y `theme/interactive.css` implementan el modo opcional,
   los cuestionarios, las visualizaciones y el progreso local. `theme/a11y.js` contiene

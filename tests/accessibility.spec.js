@@ -9,7 +9,7 @@ test.describe('accesibilidad de la capa interactiva', () => {
     await page.locator('#trpl-interactive-toggle').click();
 
     const results = await new AxeBuilder({ page })
-      .include('.trpl-layer')
+      .include('.interactive-only')
       .include('#trpl-progress-panel')
       .include('#trpl-interactive-toggle')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -37,14 +37,30 @@ test.describe('accesibilidad de la capa interactiva', () => {
     await expect(page.locator('.trpl-viz .trpl-viz-fallback')).toHaveCount(1);
     await expect(page.locator('.trpl-viz [data-viz-prev]')).toHaveAttribute('disabled', '');
   });
+
+  test('se puede recorrer el diagrama en tema oscuro, con teclado y movimiento reducido', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+    await page.goto('/ch04-01-what-is-ownership.html?modo=interactivo#practica-propiedad');
+    const diagram = page.locator('#practica-propiedad');
+    await expect(diagram).toBeVisible();
+    await diagram.getByRole('button', { name: 'Siguiente' }).press('Enter');
+    await expect(diagram.getByText('Paso 2 de 3')).toBeVisible();
+    const results = await new AxeBuilder({ page }).include('#practica-propiedad')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    expect(results.violations).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
+  });
 });
 
-test('las cuatro páginas del piloto pasan axe con el modo activo', async ({ page }) => {
+test('las páginas con actividades pasan axe con el modo activo', async ({ page }) => {
+  test.setTimeout(90_000);
   const pages = [
     '/ch04-00-understanding-ownership.html',
     '/ch04-01-what-is-ownership.html',
     '/ch04-02-references-and-borrowing.html',
     '/ch04-03-slices.html',
+    '/ch10-03-lifetime-syntax.html',
   ];
   for (const path of pages) {
     await page.goto(path);

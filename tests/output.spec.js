@@ -1,5 +1,34 @@
 const { test, expect } = require('@playwright/test');
 
+test('la portada lleva a la actividad situada entre las explicaciones clásicas', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Prueba la propiedad con actividades' }).click();
+  await expect(page).toHaveURL(/ch04-01-what-is-ownership\.html#practica-propiedad$/);
+  await expect(page.locator('#trpl-interactive-toggle')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#practica-propiedad')).toBeInViewport();
+  await expect(page.locator('#variables-and-data-interacting-with-move ~ .interactive-only + #scope-and-assignment')).toHaveCount(1);
+  const exercise = page.locator('details').filter({ has: page.getByText('Aplica lo aprendido: conserva dos cadenas independientes', { exact: true }) }).first();
+  const answer = exercise.getByText('Solución explicada', { exact: true });
+  await expect(answer).toBeHidden();
+  await exercise.locator(':scope > summary').press('Enter');
+  await expect(answer).toBeVisible();
+  await expect(exercise.getByText('El clon conserva el texto inicial', { exact: false })).toBeHidden();
+  await answer.press('Enter');
+  await expect(exercise.getByText('El clon conserva el texto inicial', { exact: false })).toBeVisible();
+});
+
+test('se puede consultar el glosario desde la búsqueda en ambos idiomas', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#mdbook-search-toggle').click();
+  await expect(page.locator('#mdbook-searchbar-outer')).not.toHaveClass(/searching/);
+  const search = page.locator('#mdbook-searchbar');
+  for (const term of ['ownership', 'propiedad']) {
+    await search.fill(term);
+    await search.press('End');
+    await expect(page.locator('#mdbook-searchresults')).toContainText(/glosario/i);
+  }
+});
+
 test('las páginas ajenas al piloto no cargan recursos ni escriben progreso interactivo', async ({ page }) => {
   const resources = [];
   page.on('request', request => resources.push(request.url()));

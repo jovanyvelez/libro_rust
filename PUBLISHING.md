@@ -21,8 +21,8 @@ El flujo:
 `mdbook build` solo produce una salida intermedia; no la publiques sin ejecutar
 `python3 scripts/finalize_interactive.py book`.
 
-La integración continua de `.github/workflows/es.yml` reproduce este proceso, valida la capa
-interactiva, construye la variante clásica y publica el artefacto de Pages.
+La integración continua de `.github/workflows/es.yml` reproduce este proceso y valida la capa
+interactiva y la variante clásica antes de empaquetar el artefacto de Pages.
 
 La edición publicada en `book/` incluye la capa interactiva **oculta por defecto**. La
 variante estrictamente clásica se genera en `book-classic/` y se copia a `book/clasico/`,

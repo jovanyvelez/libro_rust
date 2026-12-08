@@ -6,6 +6,7 @@
 <p class="trpl-layer-intro">Un slice permite referirse a una parte contigua de una colección sin copiarla. Para entenderlo, conviene separar tres cosas: los datos originales, la posición inicial y la longitud de la vista.</p>
 </div>
 
+<!-- trpl-before: string-literals-as-slices -->
 <div class="trpl-activity">
 <p class="trpl-activity-kicker">Profundización</p>
 <p class="trpl-activity-title" role="heading" aria-level="3">Puntero y longitud, sin propiedad</p>
@@ -100,7 +101,10 @@ println!("{}", p);</code></pre>
 <div class="trpl-quiz" data-quiz-id="ch04-03-slice-borrow" data-explanation="Mientras word se use, el compilador no permite tomar &amp;mut s; s.clear() necesita ese préstamo exclusivo. Así se evita que el slice apunte a datos que ya no son válidos.">
 <p class="trpl-activity-kicker">Comprueba tu comprensión</p>
 <p class="trpl-quiz-prompt" id="trpl-q-slice-borrow-prompt">Si <code>first_word</code> devuelve un <code>&amp;str</code> que apunta al interior de <code>s</code> y <code>word</code> se usa después, ¿por qué no compila <code>s.clear()</code>?</p>
-<pre><code class="language-text">let mut s = String::from("hola mundo");
+<pre><code class="language-rust noplayground">fn first_word(s: &amp;str) -&gt; &amp;str {
+    s.split_whitespace().next().unwrap_or("")
+}
+let mut s = String::from("hola mundo");
 let word = first_word(&amp;s);
 s.clear();
 println!("{}", word);</code></pre>
@@ -119,6 +123,8 @@ println!("{}", word);</code></pre>
 <p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
 <p class="trpl-quiz-reference">Para repasar: <a href="#string-slices">slices de cadena</a>.</p>
 </div>
+
+<!-- /trpl-before -->
 
 <button type="button" class="trpl-complete" data-complete-chapter="ch04-03" aria-pressed="false">Marcar sección como completada</button>
 

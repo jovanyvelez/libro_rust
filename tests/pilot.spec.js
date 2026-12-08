@@ -5,6 +5,7 @@ const PILOT = [
   { path: '/ch04-01-what-is-ownership.html', quizzes: 3, visualizations: 1 },
   { path: '/ch04-02-references-and-borrowing.html', quizzes: 2, visualizations: 1 },
   { path: '/ch04-03-slices.html', quizzes: 2, visualizations: 1 },
+  { path: '/ch10-03-lifetime-syntax.html', quizzes: 1, visualizations: 0 },
 ];
 
 for (const unit of PILOT) {

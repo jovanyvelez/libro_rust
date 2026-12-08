@@ -44,8 +44,9 @@ raíz con la capa opcional y `/clasico/` como edición estrictamente clásica.
 
 1. mdBook carga el capítulo clásico.
 2. `mdbook-trpl-note` y `mdbook-trpl-listing` procesan el contenido original.
-3. `mdbook-interactive` añade al final del capítulo el HTML de `interactive/` si el capítulo
-   aparece en el manifiesto.
+3. `mdbook-interactive` usa `<!-- trpl-before: ID -->` y `<!-- /trpl-before -->` en los
+   suplementos para insertar un bloque antes de un encabezado existente. Falla si el ancla
+   no identifica un encabezado único. El material sin marcador queda al final.
 4. Los scripts de construcción ejecutan `finalize_interactive.py`: eliminan los bloques
    delimitados por comentarios de `print.html` y las referencias a los recursos interactivos
    en páginas sin capa. La variante clásica elimina también esos archivos generados.
@@ -66,7 +67,7 @@ Alternativas evaluadas:
 |---|---|---|---|
 | Duplicar `src/` en `src-interactive/` | Separación total. | Duplica mantenimiento, traducciones y sincronización. | Descartada. |
 | Rama o repositorio separado | Aislamiento. | Duplica publicación y enlaces. | Descartada. |
-| Preprocesador que inyecta una capa oculta | Una fuente, URLs estables, modo opcional, sin duplicar texto. | El HTML adicional viaja en cuatro páginas del piloto. | **Elegida.** |
+| Preprocesador que inyecta una capa oculta | Una fuente, URLs estables, modo opcional, sin duplicar texto. | El HTML adicional viaja en las páginas con actividades. | **Elegida.** |
 | Sustituir el sitio por una SPA | Interactividad total. | Rompe la naturaleza de libro, la accesibilidad y la sincronización. | Descartada. |
 | Integrar mdbook-quiz/Aquascope | Funcionalidades ya hechas. | UI inglesa, dependencias pesadas, toolchain nightly y menor control del feedback. | Descartadas para el piloto; ver `BROWN_ANALYSIS.md`. |
 
@@ -101,10 +102,10 @@ Alternativas evaluadas:
 
 - CSS adicional: ~8,4 KB.
 - JavaScript adicional: ~15,6 KB, sin dependencias.
-- El HTML adicional solo se inyecta en los cuatro capítulos del piloto.
-- Incremento medido en `ch04-01` frente a la variante clásica actual: ~14,9 KB sin comprimir (14 945 B).
+- Los capítulos 4 y 10 reciben suplementos en cinco páginas. La portada solo incluye un
+  aviso HTML y un enlace directo al modo interactivo.
 - Los componentes no cargan fuentes, frameworks ni servicios remotos.
-- Los recursos interactivos se cargan únicamente en las cuatro páginas del piloto.
+- Los recursos interactivos se cargan únicamente en páginas con controles interactivos.
 - `print.html` no contiene los suplementos ni carga sus recursos.
 - `theme/a11y.js` añade foco a los bloques de código desplazables y operabilidad por teclado
   al control de la barra lateral; no introduce dependencias.
