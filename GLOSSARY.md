@@ -77,6 +77,8 @@ Reglas transversales:
 | to borrow | tomar prestado / prestar | C | «Una referencia toma prestado el valor»; «el propietario presta el valor». Se evita la voz pasiva innecesaria. | pedir prestado, emprestar |
 | mutable reference | referencia mutable | C | Referencia `&mut T`; permite modificar el valor prestado. | referencia modificable |
 | immutable reference | referencia inmutable | C | Referencia `&T`; no permite modificar el valor. | referencia constante |
+| shared reference | referencia compartida | C | Sinónimo pedagógico de referencia inmutable: varias lecturas simultáneas. | referencia compartida |
+| exclusive reference | referencia exclusiva | C | Sinónimo pedagógico de referencia mutable: acceso de escritura exclusivo. | referencia exclusiva |
 | move semantics | semántica de movimiento | C | Transferencia de la propiedad a otro enlace; el origen deja de ser válido. | semántica de traslado |
 | to move | mover | C | Transferir la propiedad de un valor. | trasladar, desplazar |
 | copy semantics | semántica de copia | C | Duplicación de datos para tipos que implementan `Copy`. | semántica de copiado |

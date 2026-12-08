@@ -78,6 +78,7 @@ proyecto original para facilitar la comparación y la sincronización.
 ├── DECISIONS.md              # Registro de decisiones
 ├── UPSTREAM.md               # Estrategia de sincronización
 ├── CREDITS.md                # Atribuciones
+├── COMMUNITY.md              # Preparación para reconocimiento comunitario
 └── PROGRESS.md               # Seguimiento por unidad
 ```
 

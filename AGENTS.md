@@ -49,7 +49,8 @@ git status --short
   `interactive/manifest.json`, después de los preprocesadores originales.
 - El HTML añadido empieza con la clase `.interactive-only`, oculta por defecto.
   `theme/interactive.js` y `theme/interactive.css` implementan el modo opcional,
-  los cuestionarios, las visualizaciones y el progreso local.
+  los cuestionarios, las visualizaciones y el progreso local. `theme/a11y.js` contiene
+  correcciones de accesibilidad del tema base.
 - `TRPL_INTERACTIVE=0` construye una variante estrictamente clásica.
 - La edición por defecto (`book/`) conserva el texto clásico y añade la capa
   interactiva oculta; el lector decide activarla.

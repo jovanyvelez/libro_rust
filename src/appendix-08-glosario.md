@@ -31,6 +31,8 @@ También puedes usar la búsqueda del sitio (tecla `S` o `/`) para localizar un 
 | to borrow | tomar prestado / prestar | C | «Una referencia toma prestado el valor»; «el propietario presta el valor». Se evita la voz pasiva innecesaria. |
 | mutable reference | referencia mutable | C | Referencia `&mut T`; permite modificar el valor prestado. |
 | immutable reference | referencia inmutable | C | Referencia `&T`; no permite modificar el valor. |
+| shared reference | referencia compartida | C | Sinónimo pedagógico de referencia inmutable: varias lecturas simultáneas. |
+| exclusive reference | referencia exclusiva | C | Sinónimo pedagógico de referencia mutable: acceso de escritura exclusivo. |
 | move semantics | semántica de movimiento | C | Transferencia de la propiedad a otro enlace; el origen deja de ser válido. |
 | to move | mover | C | Transferir la propiedad de un valor. |
 | copy semantics | semántica de copia | C | Duplicación de datos para tipos que implementan `Copy`. |
