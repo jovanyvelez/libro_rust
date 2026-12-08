@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Valida la capa interactiva y mantiene sincronizados manifiesto, HTML y JS.
+
+Uso:
+    python3 scripts/check_interactive.py [book]
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parent.parent
+INTERACTIVE = ROOT / "interactive"
+MANIFEST = json.loads((INTERACTIVE / "manifest.json").read_text(encoding="utf-8"))
+JS = (ROOT / "theme" / "interactive.js").read_text(encoding="utf-8")
+
+
+class LayerParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.tags: list[tuple[str, dict[str, str]]] = []
+        self.quizzes: list[dict] = []
+        self.viz: list[dict] = []
+        self.sections: list[dict] = []
+        self.links: list[str] = []
+        self.headings: list[str] = []
+        self.current_quiz: dict | None = None
+        self.current_viz: dict | None = None
+        self.quiz_depth = 0
+        self.viz_depth = 0
+
+    def handle_starttag(self, tag: str, attrs_raw: list[tuple[str, str | None]]) -> None:
+        attrs = {key: value or "" for key, value in attrs_raw}
+        self.tags.append((tag, attrs))
+        if tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+            self.headings.append(tag)
+        if tag == "a" and "href" in attrs:
+            self.links.append(attrs["href"])
+        classes = set(attrs.get("class", "").split())
+        if tag == "section" and "trpl-layer" in classes:
+            self.sections.append(attrs)
+        if tag == "div" and "trpl-quiz" in classes:
+            self.current_quiz = {"id": attrs.get("data-quiz-id", ""), "inputs": [], "legends": 0, "prompt": False, "explanation": attrs.get("data-explanation", "")}
+            self.quizzes.append(self.current_quiz)
+            self.quiz_depth = 1
+        elif tag == "div" and self.current_quiz is not None:
+            self.quiz_depth += 1
+        if self.current_quiz is not None and tag == "input":
+            self.current_quiz["inputs"].append(attrs)
+        if self.current_quiz is not None and tag == "legend":
+            self.current_quiz["legends"] += 1
+        if self.current_quiz is not None and "trpl-quiz-prompt" in classes:
+            self.current_quiz["prompt"] = True
+
+        if tag == "div" and "trpl-viz" in classes:
+            self.current_viz = {"id": attrs.get("data-viz-id", ""), "steps": 0, "prev": False, "next": False}
+            self.viz.append(self.current_viz)
+            self.viz_depth = 1
+        elif tag == "div" and self.current_viz is not None:
+            self.viz_depth += 1
+        if self.current_viz is not None and "trpl-viz-step" in classes:
+            self.current_viz["steps"] += 1
+        if self.current_viz is not None and attrs.get("data-viz-prev") is not None:
+            self.current_viz["prev"] = True
+        if self.current_viz is not None and attrs.get("data-viz-next") is not None:
+            self.current_viz["next"] = True
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "div" and self.current_quiz is not None:
+            self.quiz_depth -= 1
+            if self.quiz_depth <= 0:
+                self.current_quiz = None
+        if tag == "div" and self.current_viz is not None:
+            self.viz_depth -= 1
+            if self.viz_depth <= 0:
+                self.current_viz = None
+
+
+def js_pilot() -> dict:
+    match = re.search(r"const PILOT = \{(.*?)\n  \};", JS, re.S)
+    if not match:
+        raise ValueError("No se encontró el objeto PILOT en theme/interactive.js")
+    block = match.group(1)
+    chapters = re.findall(r"\{ id: '([^']+)', path: '([^']+)', title: '([^']+)' \}", block)
+    quizzes_block = re.search(r"quizzes: \[(.*?)\]", block, re.S)
+    quizzes = re.findall(r"'([^']+)'", quizzes_block.group(1)) if quizzes_block else []
+    return {"chapters": chapters, "quizzes": quizzes}
+
+
+def built_ids(book: Path) -> dict[str, set[str]]:
+    class Parser(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__()
+            self.ids: set[str] = set()
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            for key, value in attrs:
+                if key == "id" and value:
+                    self.ids.add(value)
+    result = {}
+    for html in book.glob("*.html"):
+        parser = Parser()
+        parser.feed(html.read_text(encoding="utf-8", errors="replace"))
+        result[html.name] = parser.ids
+    return result
+
+
+def main() -> int:
+    book = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "book"
+    errors: list[str] = []
+    all_quizzes: list[str] = []
+    all_viz: list[str] = []
+    chapters_seen: set[str] = set()
+
+    chapter_to_page = {}
+    for source, files in MANIFEST["chapters"].items():
+        page = Path(source).stem + ".html"
+        chapter_to_page[source] = page
+        for relative in files:
+            path = INTERACTIVE / relative
+            if not path.exists():
+                errors.append(f"Falta {path}")
+                continue
+            parser = LayerParser()
+            parser.feed(path.read_text(encoding="utf-8"))
+            if not parser.sections:
+                errors.append(f"{relative}: no contiene una sección .trpl-layer")
+            if parser.headings:
+                errors.append(f"{relative}: usa encabezados HTML {parser.headings}; no debe alterar las anclas originales")
+            for section in parser.sections:
+                chapter_id = section.get("data-chapter-id", "")
+                chapters_seen.add(chapter_id)
+                if not section.get("aria-labelledby"):
+                    errors.append(f"{relative}: la capa no tiene aria-labelledby")
+            for quiz in parser.quizzes:
+                quiz_id = quiz["id"]
+                all_quizzes.append(quiz_id)
+                if not quiz_id:
+                    errors.append(f"{relative}: cuestionario sin data-quiz-id")
+                    continue
+                if not quiz["prompt"]:
+                    errors.append(f"{quiz_id}: falta el prompt")
+                if not quiz["explanation"] or len(quiz["explanation"]) < 30:
+                    errors.append(f"{quiz_id}: explicación ausente o demasiado breve")
+                if quiz["legends"] != 1:
+                    errors.append(f"{quiz_id}: debe tener exactamente un legend")
+                correct = [i for i in quiz["inputs"] if i.get("data-correct") == "true"]
+                if len(correct) != 1:
+                    errors.append(f"{quiz_id}: debe haber exactamente una respuesta correcta; hay {len(correct)}")
+                if len(quiz["inputs"]) < 2:
+                    errors.append(f"{quiz_id}: debe tener al menos dos opciones")
+                for index, option in enumerate(quiz["inputs"], start=1):
+                    if not option.get("data-feedback", "").strip():
+                        errors.append(f"{quiz_id}: la opción {index} no tiene data-feedback")
+            for viz in parser.viz:
+                all_viz.append(viz["id"])
+                if not viz["id"]:
+                    errors.append(f"{relative}: visualización sin data-viz-id")
+                if viz["steps"] < 2:
+                    errors.append(f"{viz['id']}: debe tener al menos dos pasos")
+                if not viz["prev"] or not viz["next"]:
+                    errors.append(f"{viz['id']}: faltan controles anterior/siguiente")
+            for href in parser.links:
+                parts = urlsplit(href)
+                if not parts.fragment:
+                    continue
+                target = parts.path or chapter_to_page[source]
+                if target.endswith(".md"):
+                    target = target[:-3] + ".html"
+                if "/" in target:
+                    continue
+                if book.exists() and target in built_ids_cache:
+                    if unquote(parts.fragment) not in built_ids_cache[target]:
+                        errors.append(f"{relative}: ancla inexistente {href}")
+                else:
+                    errors.append(f"{relative}: no se pudo comprobar el enlace {href}")
+
+    pilot = MANIFEST["pilot"]
+    manifest_quizzes = pilot["quizzes"]
+    if Counter(all_quizzes) != Counter(manifest_quizzes):
+        errors.append(f"Los cuestionarios del HTML no coinciden con el manifiesto: HTML={all_quizzes}, manifiesto={manifest_quizzes}")
+    if len(set(all_quizzes)) != len(all_quizzes):
+        errors.append("Hay identificadores de cuestionario duplicados")
+
+    pilot_js = js_pilot()
+    js_quizzes = pilot_js["quizzes"]
+    if Counter(js_quizzes) != Counter(manifest_quizzes):
+        errors.append(f"Los cuestionarios de interactive.js no coinciden: JS={js_quizzes}, manifiesto={manifest_quizzes}")
+    js_chapters = [chapter[0] for chapter in pilot_js["chapters"]]
+    manifest_chapters = [chapter["id"] for chapter in pilot["chapters"]]
+    if js_chapters != manifest_chapters:
+        errors.append(f"Los capítulos de interactive.js no coinciden: JS={js_chapters}, manifiesto={manifest_chapters}")
+    if chapters_seen != set(manifest_chapters):
+        errors.append(f"Los capítulos de las capas no coinciden: {sorted(chapters_seen)}")
+
+    if all_viz and len(set(all_viz)) != len(all_viz):
+        errors.append("Hay identificadores de visualización duplicados")
+
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}")
+        print(f"\n{len(errors)} problema(s) en la capa interactiva.")
+        return 1
+    print(f"OK: {len(all_quizzes)} cuestionarios y {len(all_viz)} visualizaciones en {len(chapters_seen)} capítulos del piloto.")
+    return 0
+
+
+if __name__ == "__main__":
+    built_ids_cache = built_ids(ROOT / "book") if (ROOT / "book").exists() else {}
+    raise SystemExit(main())

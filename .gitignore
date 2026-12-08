@@ -15,3 +15,10 @@ __pycache__/
 
 # HTML inglés de referencia (local)
 reference/book-en/
+
+# Salida de la variante clásica
+book-classic/
+
+node_modules/
+test-results/
+playwright-report/

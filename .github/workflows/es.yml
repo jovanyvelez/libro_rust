@@ -26,6 +26,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependencias de pruebas
+        run: npm ci
+
+      - name: Instalar navegador de pruebas
+        run: npx playwright install --with-deps chromium
+
       - name: Instalar Rust 1.99
         run: |
           rustup set profile minimal
@@ -61,11 +72,20 @@ jobs:
       - name: Auditar estructura global
         run: python3 scripts/audit_book.py
 
+      - name: Validar capa interactiva
+        run: python3 scripts/check_interactive.py book
+
+      - name: Construir variante clásica
+        run: ./scripts/build-classic.sh
+
       - name: Probar preprocesadores
         run: cargo test --manifest-path packages/mdbook-trpl/Cargo.toml --quiet
 
       - name: Probar ejemplos de código
         run: ./scripts/test_examples.sh
+
+      - name: Probar interacción en navegador
+        run: npm run test:interactive
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5

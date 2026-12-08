@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "source_revision": "c976903459e37407cfa6964530ea3469957b3549",
+  "source_edition": "Rust 2024",
+  "description": "Capa educativa opcional de la edición interactiva. Los archivos se inyectan después de los preprocesadores del libro clásico y permanecen ocultos hasta que el lector active el modo interactivo.",
+  "chapters": {
+    "ch04-00-understanding-ownership.md": [
+      "ch04-00.html"
+    ],
+    "ch04-01-what-is-ownership.md": [
+      "ch04-01.html"
+    ],
+    "ch04-02-references-and-borrowing.md": [
+      "ch04-02.html"
+    ],
+    "ch04-03-slices.md": [
+      "ch04-03.html"
+    ]
+  },
+  "pilot": {
+    "title": "Propiedad, préstamos y slices",
+    "chapters": [
+      {
+        "id": "ch04-00",
+        "path": "ch04-00-understanding-ownership.html",
+        "title": "Comprender la propiedad"
+      },
+      {
+        "id": "ch04-01",
+        "path": "ch04-01-what-is-ownership.html",
+        "title": "¿Qué es la propiedad?"
+      },
+      {
+        "id": "ch04-02",
+        "path": "ch04-02-references-and-borrowing.html",
+        "title": "Referencias y préstamos"
+      },
+      {
+        "id": "ch04-03",
+        "path": "ch04-03-slices.html",
+        "title": "El tipo slice"
+      }
+    ],
+    "quizzes": [
+      "ch04-01-stack-heap",
+      "ch04-01-move",
+      "ch04-01-copy",
+      "ch04-02-borrow-conflict",
+      "ch04-02-dangling",
+      "ch04-03-utf8-boundary",
+      "ch04-03-slice-borrow"
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+<section class="interactive-only trpl-layer" data-chapter-id="ch04-02" data-chapter-title="Referencias y préstamos" aria-labelledby="trpl-ch04-02-title" role="region">
+
+<div class="trpl-layer-header">
+<p class="trpl-overline">Edición interactiva · material adicional</p>
+<p class="trpl-layer-title" id="trpl-ch04-02-title" role="heading" aria-level="2">Préstamos: permisos que duran hasta el último uso</p>
+<p class="trpl-layer-intro">Las referencias permiten usar un valor sin tomar su propiedad. La dificultad no está en la sintaxis de <code>&amp;</code> y <code>&amp;mut</code>, sino en entender qué accesos son compatibles y durante cuánto tiempo.</p>
+</div>
+
+<div class="trpl-activity">
+<p class="trpl-activity-kicker">Profundización</p>
+<p class="trpl-activity-title" role="heading" aria-level="3">Un modelo pedagógico de permisos</p>
+<p>Para razonar sobre préstamos, puede ayudar pensar que cada variable tiene permisos sobre una región de memoria: <strong>leer</strong>, <strong>modificar</strong> y <strong>poseer</strong>. No es una representación literal de las estructuras internas del compilador, pero explica muchas de sus decisiones.</p>
+<table>
+<thead><tr><th>Permiso</th><th>Qué permite</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td>Leer</td><td>Consultar el valor sin modificarlo.</td><td>Una referencia <code>&amp;T</code> compartida.</td></tr>
+<tr><td>Modificar</td><td>Cambiar el valor mientras el permiso está activo.</td><td>Una referencia <code>&amp;mut T</code> exclusiva.</td></tr>
+<tr><td>Poseer</td><td>Ser responsable de liberar el valor.</td><td>La variable propietaria del <code>String</code>.</td></tr>
+</tbody>
+</table>
+<p>La regla central: puedes tener muchas lecturas simultáneas <em>o</em> una modificación exclusiva, pero no ambas a la vez sobre la misma región. El compilador calcula hasta dónde se usa cada préstamo; por eso un préstamo inmutable que ya no se utiliza puede dejar paso a uno mutable.</p>
+</div>
+
+<div class="trpl-viz" data-viz-id="ch04-02-borrows">
+<p class="trpl-activity-kicker">Observa qué sucede</p>
+<p class="trpl-viz-title" role="heading" aria-level="3">Lecturas compartidas y escritura exclusiva</p>
+<div class="trpl-viz-stage">
+<div class="trpl-viz-step" data-step="1" hidden>
+<p>Empezamos con un <code>String</code> mutable. Su variable propietaria puede leerlo y modificarlo.</p>
+<pre><code class="language-rust">let mut s = String::from("hola");</code></pre>
+<div class="trpl-memory">
+<div class="trpl-memory-column"><p class="trpl-memory-heading">Variable</p>
+<div class="trpl-memory-row"><span>s</span><span>propietaria</span></div>
+<div class="trpl-memory-row"><span>permisos</span><span>leer + escribir</span></div>
+</div>
+<div class="trpl-memory-column"><p class="trpl-memory-heading">Estado</p>
+<div class="trpl-memory-row"><span>préstamos</span><span>ninguno</span></div>
+<div class="trpl-memory-row"><span>acceso</span><span>válido</span></div>
+</div>
+</div>
+<p class="trpl-memory-note">El propietario puede crear préstamos, pero mientras exista un préstamo exclusivo no puede usarse el valor de otra forma incompatible.</p>
+</div>
+
+<div class="trpl-viz-step" data-step="2" hidden>
+<p>Dos referencias inmutables pueden coexistir: ambas solo leen.</p>
+<pre><code class="language-rust">let r1 = &amp;s;
+let r2 = &amp;s;</code></pre>
+<div class="trpl-memory">
+<div class="trpl-memory-column"><p class="trpl-memory-heading">Préstamos</p>
+<div class="trpl-memory-row"><span>r1</span><span>lectura</span></div>
+<div class="trpl-memory-row"><span>r2</span><span>lectura</span></div>
+</div>
+<div class="trpl-memory-column"><p class="trpl-memory-heading">Estado</p>
+<div class="trpl-memory-row"><span>compatibilidad</span><span>válida</span></div>
+<div class="trpl-memory-row"><span>escritura</span><span>bloqueada</span></div>
+</div>
+</div>
+<p class="trpl-memory-note">Muchas lecturas simultáneas son seguras: nadie cambia los datos mientras otros los leen.</p>
+</div>
+
+<div class="trpl-viz-step" data-step="3" hidden>
+<p>Si <code>r1</code> o <code>r2</code> se usan después, pedir <code>&amp;mut s</code> entra en conflicto: no se puede modificar mientras hay lecturas activas.</p>
+<pre><code class="language-rust">let w = &amp;mut s;
+println!("{}", r1);</code></pre>
+<div class="trpl-memory">
+<div class="trpl-memory-column"><p class="trpl-memory-heading">Préstamos</p>
+<div class="trpl-memory-row"><span>r1</span><span>lectura activa</span></div>
+<div class="trpl-memory-row"><span>w</span><span>escritura solicitada</span></div>
+</div>
+<div class="trpl-memory-column"><p class="trpl-memory-heading">Estado</p>
+<div class="trpl-memory-row"><span>compatibilidad</span><span class="is-invalid">conflicto</span></div>
+<div class="trpl-memory-row"><span>resultado</span><span class="is-invalid">error de préstamo</span></div>
+</div>
+</div>
+<p class="trpl-memory-note">El conflicto no depende solo de que exista una referencia: depende de que esa referencia todavía se use. Si <code>r1</code> y <code>r2</code> no se usaran después, el préstamo mutable podría empezar.</p>
+</div>
+
+<div class="trpl-viz-step" data-step="4" hidden>
+<p>Este programa sí es válido: las lecturas terminan antes de pedir la escritura.</p>
+<pre><code class="language-rust">let mut s = String::from("hola");
+let r = &amp;s;
+println!("{}", r);
+let w = &amp;mut s;
+w.push_str(" mundo");</code></pre>
+<div class="trpl-memory">
+<div class="trpl-memory-column"><p class="trpl-memory-heading">Orden</p>
+<div class="trpl-memory-row"><span>lectura</span><span>termina en el println!</span></div>
+<div class="trpl-memory-row"><span>escritura</span><span>empieza después</span></div>
+</div>
+<div class="trpl-memory-column"><p class="trpl-memory-heading">Estado</p>
+<div class="trpl-memory-row"><span>compatibilidad</span><span class="is-valid">válida</span></div>
+<div class="trpl-memory-row"><span>motivo</span><span>no hay solapamiento</span></div>
+</div>
+</div>
+<p class="trpl-memory-note">Los préstamos tienen un alcance que llega hasta su último uso, no necesariamente hasta el final del bloque. Esta es la parte que más cuesta visualizar al principio.</p>
+</div>
+</div>
+<div class="trpl-viz-controls">
+<button type="button" data-viz-prev disabled>Anterior</button>
+<span class="trpl-viz-status" aria-live="polite">Paso 1 de 4</span>
+<button type="button" data-viz-next>Siguiente</button>
+</div>
+<p class="trpl-viz-fallback"><strong>Descripción textual:</strong> un propietario mutable puede prestar su valor; dos referencias inmutables pueden coexistir; una referencia mutable no puede convivir con lecturas que todavía se usan; si las lecturas terminan antes, la referencia mutable es válida.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="ch04-02-borrow-conflict" data-explanation="El préstamo inmutable r sigue activo porque se usa en el println! posterior. Pedir &mut s mientras r está activo crea un conflicto: no se puede modificar el valor que otra referencia está leyendo. Si r no se usara después, el programa podría compilar.">
+<p class="trpl-activity-kicker">Predice el resultado</p>
+<p class="trpl-quiz-prompt" id="trpl-q-borrow-conflict-prompt">¿Qué ocurre al compilar este programa?</p>
+<pre><code class="language-rust">let mut s = String::from("hola");
+let r = &amp;s;
+let w = &amp;mut s;
+println!("{}", r);</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-borrow-conflict-prompt">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="ch04-02-borrow-conflict" value="a" data-correct="true" data-feedback="r es un préstamo inmutable que todavía se usa después. Mientras esté activo, no puede existir un préstamo mutable incompatible."><span class="trpl-option-text">No compila: no se puede tomar <code>&amp;mut s</code> mientras <code>r</code> sigue activo.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-02-borrow-conflict" value="b" data-correct="false" data-feedback="Que s sea mutable permite pedir &mut s, pero no elimina el conflicto con una lectura que sigue viva."><span class="trpl-option-text">Compila porque <code>s</code> es mutable.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-02-borrow-conflict" value="c" data-correct="false" data-feedback="El conflicto no depende de que r modifique el valor. Una lectura activa ya impide una escritura incompatible."><span class="trpl-option-text">Compila porque <code>r</code> no modifica <code>s</code>.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-02-borrow-conflict" value="d" data-correct="false" data-feedback="El problema no es la falta de mut en r: r es una referencia inmutable válida. El error está en la coexistencia con &mut s."><span class="trpl-option-text">No compila porque falta <code>mut</code> en <code>r</code>.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#mutable-references">referencias mutables</a>.</p>
+</div>
+
+<div class="trpl-activity">
+<p class="trpl-activity-kicker">Error conceptual frecuente</p>
+<p class="trpl-activity-title" role="heading" aria-level="3">«Inmutable» no significa «bloqueado para siempre»</p>
+<p>Un préstamo inmutable no congela el valor de por vida. Lo que hace es impedir modificaciones incompatibles mientras ese préstamo esté activo. Cuando la referencia deja de usarse, el préstamo deja de estar activo y el valor puede volver a prestarse de otra forma. El compilador analiza los usos, no solo el lugar donde se declara la variable.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="ch04-02-dangling" data-explanation="La referencia devuelta apunta a s, una variable local que se libera al terminar dangle. Una referencia no puede sobrevivir al valor al que apunta; el compilador exige una relación de tiempos de vida que aquí no existe.">
+<p class="trpl-activity-kicker">Predice el resultado</p>
+<p class="trpl-quiz-prompt" id="trpl-q-dangling-prompt">¿Qué ocurre al compilar esta función?</p>
+<pre><code class="language-rust">fn dangle() -&gt; &amp;String {
+    let s = String::from("hola");
+    &amp;s
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-dangling-prompt">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="ch04-02-dangling" value="a" data-correct="true" data-feedback="s se libera al final de dangle. La referencia devuelta quedaría colgante; el compilador rechaza la función porque no hay un tiempo de vida válido para el retorno."><span class="trpl-option-text">No compila: devuelve una referencia a un valor local que se libera al terminar la función.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-02-dangling" value="b" data-correct="false" data-feedback="Que el texto esté en el montículo no salva la referencia: el propietario local se libera y la referencia quedaría apuntando a memoria no válida."><span class="trpl-option-text">Compila porque el <code>String</code> está en el montículo.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-02-dangling" value="c" data-correct="false" data-feedback="No se ejecuta ni devuelve vacío: es un error detectado en tiempo de compilación."><span class="trpl-option-text">Compila, pero devuelve una cadena vacía.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-02-dangling" value="d" data-correct="false" data-feedback="La mutabilidad no es la causa. El problema es la validez temporal de la referencia devuelta."><span class="trpl-option-text">No compila solo porque falta <code>mut</code>.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#dangling-references">referencias colgantes</a>.</p>
+</div>
+
+<button type="button" class="trpl-complete" data-complete-chapter="ch04-02" aria-pressed="false">Marcar sección como completada</button>
+
+</section>

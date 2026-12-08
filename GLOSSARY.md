@@ -729,6 +729,27 @@ Reglas transversales:
 | keyboard shortcut | atajo de teclado | C | Combinación de teclas. | shortcut |
 | print | imprimir | C | Enviar la página a la impresora o generar una versión imprimible. | print |
 
+## Edición interactiva
+
+| Original | Decisión | Cat. | Definición y matices | Evitar |
+|---|---|---|---|---|
+| interactive mode | modo interactivo | C | Capa opcional de actividades y visualizaciones sobre el texto clásico. | modo interactivo |
+| quiz | cuestionario | C | Actividad breve de recuperación o predicción. | quiz (en prosa), test |
+| question | pregunta | C | Enunciado de una actividad. | pregunta |
+| option | opción | C | Alternativa seleccionable de un cuestionario. | respuesta (cuando es una opción) |
+| distractor | distractor | B | Opción incorrecta diseñada para revelar un error conceptual. Primera mención: «distractor (*distractor*)». | respuesta falsa |
+| feedback | retroalimentación | C | Explicación que ayuda a comprender por qué una respuesta es válida o no. | feedback (en prosa) |
+| explanation | explicación | C | Texto que conecta la respuesta con la regla de Rust. | justificación |
+| visualization | visualización | C | Representación gráfica o por pasos de un estado o proceso. | gráfico (si es interactiva) |
+| model | modelo | C | Abstracción pedagógica; no debe confundirse con la implementación literal. | simulación (cuando es conceptual) |
+| progress | progreso | C | Estado local de capítulos y actividades completadas. | avance |
+| completion | finalización | C | Acción de marcar una sección como completada. | completitud |
+| toggle | interruptor | C | Control que activa o desactiva el modo interactivo. | toggle (en prosa) |
+| localStorage | localStorage | A | API del navegador usada para guardar el progreso local. | almacenamiento local (como API) |
+| accessibility | accesibilidad | C | Cualidad de un recurso usable por personas con distintas capacidades. | accesibilidad |
+| screen reader | lector de pantalla | C | Tecnología de asistencia que lee la interfaz. | lector de pantalla |
+| reduced motion | movimiento reducido | C | Preferencia del sistema para evitar animaciones. | movimiento reducido |
+
 ## Formas verbales y expresiones recurrentes
 
 | Original | Decisión | Cat. | Nota |

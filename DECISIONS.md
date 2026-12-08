@@ -1,0 +1,101 @@
+# Registro de decisiones
+
+## ADR-001 — Una sola fuente con capa interactiva inyectada
+
+**Contexto:** se necesitan edición clásica e interactiva sin duplicar el libro.
+
+**Decisión:** mantener `src/` intacto y añadir una capa HTML opcional mediante un
+preprocesador local de mdBook.
+
+**Consecuencias:** URLs estables, una sola traducción, menor coste de sincronización; el HTML
+adicional viaja en los capítulos del piloto y el lector debe activar el modo.
+
+**Alternativas descartadas:** duplicar `src/`, mantener dos ramas completas o convertirlo en
+una SPA.
+
+## ADR-002 — Modo interactivo oculto por defecto
+
+**Contexto:** la experiencia clásica no debe deteriorarse y el lector debe poder leer sin
+interrupciones.
+
+**Decisión:** la capa empieza oculta; un botón persistente la activa.
+
+**Consecuencias:** la lectura clásica no cambia; descubrir las actividades requiere un paso
+explícito; el HTML adicional se descarga aunque no se active.
+
+## ADR-003 — Cuestionarios propios en lugar de mdbook-quiz
+
+**Contexto:** se necesita feedback específico por error y localización completa.
+
+**Decisión:** HTML estático + JavaScript sin dependencias, con datos en atributos y
+validación Python.
+
+**Consecuencias:** control total del español, la accesibilidad y el feedback; hay que
+mantener el motor y las pruebas.
+
+**Alternativas descartadas:** forkear mdbook-quiz o aceptar su UI inglesa y su feedback
+genérico.
+
+## ADR-004 — Visualizaciones estáticas en lugar de Aquascope
+
+**Contexto:** Aquascope requiere toolchain nightly, Miri y componentes de compilador.
+
+**Decisión:** diagramas estáticos por pasos para el piloto, con descripción textual.
+
+**Consecuencias:** reproducibilidad y accesibilidad; menor expresividad que Aquascope.
+
+**Línea futura:** evaluar visualizaciones precalculadas con una cadena fijada.
+
+## ADR-005 — Progreso solo en localStorage
+
+**Contexto:** se quiere seguimiento personal sin cuentas ni servicios.
+
+**Decisión:** guardar capítulos, quizzes, intentos y última visita en el navegador.
+
+**Consecuencias:** privacidad y simplicidad; el progreso no se sincroniza entre dispositivos.
+Se ofrece exportación y restablecimiento.
+
+## ADR-006 — Sin telemetría ni feedback remoto
+
+**Contexto:** Brown incluye telemetría y feedback; nuestros principios lo prohíben.
+
+**Decisión:** no incluir ninguna recogida de datos.
+
+**Consecuencias:** no se pueden analizar errores de estudiantes de forma agregada; se
+prioriza la privacidad.
+
+## ADR-007 — Sin encabezados HTML en la capa
+
+**Contexto:** `check_anchors.py` compara los encabezados construidos con los del original.
+
+**Decisión:** usar `role="heading"` en la capa, nunca `<h1>`…`<h6>`.
+
+**Consecuencias:** las anclas originales no cambian; la jerarquía visual sigue siendo
+accesible.
+
+## ADR-008 — Pruebas Playwright y axe-core
+
+**Contexto:** una construcción correcta no garantiza que la interacción funcione.
+
+**Decisión:** pruebas de navegador para modo, quizzes, visualizaciones, persistencia, teclado,
+móvil, modo sin JavaScript y peticiones externas; axe para la capa.
+
+**Consecuencias:** mayor confianza y coste de CI; no sustituye una prueba con usuarios ni con
+lectores de pantalla reales.
+
+## ADR-009 — No sustituir el capítulo de propiedad de Brown
+
+**Contexto:** Brown reescribe la explicación oficial con un modelo de seguridad y permisos.
+
+**Decisión:** conservar el texto oficial y añadir una profundización opcional marcada.
+
+**Consecuencias:** fidelidad y sincronización; la explicación adicional no reemplaza la
+secuencia oficial.
+
+## ADR-010 — Correcciones de accesibilidad del tema base
+
+**Contexto:** axe detectó problemas heredados del tema de mdBook y del preprocesador de notas: `aria-role`, `aria-expanded` en un `label`, código desplazable no enfocable y un objetivo táctil pequeño.
+
+**Decisión:** corregir de forma mínima y local: `role="note"`, rol de botón y teclado para la barra lateral, foco en bloques de código desplazables y altura mínima del enlace activo.
+
+**Consecuencias:** las cuatro páginas del piloto pasan axe; se reduce la deuda de accesibilidad sin tocar el contenido. No se declara conformidad WCAG completa.

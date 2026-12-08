@@ -20,6 +20,8 @@ Este archivo se genera con `python3 scripts/progress.py` a partir de `data/statu
 - [x] Fase 4: traducción integral.
 - [x] Fase 5: auditoría global y revisión cruzada.
 - [x] Fase 6: publicación preparada y flujo de integración continua (sin despliegue externo).
+- [x] Piloto interactivo: propiedad, préstamos y slices.
+- [ ] Validación del piloto con estudiantes reales y revisión editorial independiente.
 
 ## Unidades
 
@@ -145,12 +147,17 @@ Este archivo se genera con `python3 scripts/progress.py` a partir de `data/statu
 - Traducción integral completada: 114 unidades y 188 615 palabras originales.
 - 33 unidades con revisión independiente; 81 verificadas automáticamente y por muestreo.
 - Sitio construido con mdBook 0.5.1 y Rust 1.99.1 sin advertencias de HTML.
-- check_links.py: 345 enlaces internos comprobados, 0 anclas rotas.
+- check_links.py: 346 enlaces internos comprobados, 0 anclas rotas.
 - check_anchors.py: anclas originales conservadas en 111 páginas.
 - audit_book.py: 114 unidades con estructura, código, directivas y enlaces conformes.
 - audit_terminology.py: sin incidencias terminológicas.
 - mdbook test: todos los ejemplos de código compilan y pasan.
 - Búsqueda verificada con palabras acentuadas, ñ, términos en inglés y equivalentes en español.
+- Piloto interactivo: 7 cuestionarios, 3 visualizaciones y progreso local en el capítulo 4.
+- check_interactive.py: manifiesto, preguntas, respuestas, feedback y enlaces válidos.
+- Playwright: 17 pruebas de interacción, accesibilidad, móvil, teclado y modo clásico.
+- axe-core: 0 violaciones detectadas en las cuatro páginas del piloto con el modo activo.
+- La variante clásica se construye sin la capa interactiva y conserva las URLs.
 
 ## Notas de la edición en español
 

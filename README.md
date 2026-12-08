@@ -10,19 +10,22 @@ proyecto Rust.**
 
 ## Estado
 
-La traducción integral está completa: las 114 unidades del inventario y las 188 615
-palabras del original están traducidas y auditadas; 33 unidades cuentan además con
-revisión independiente. Consulta
-[`PROGRESS.md`](PROGRESS.md) para ver el estado detallado y las verificaciones realizadas.
+La traducción integral clásica está completa: 114 unidades y 188 615 palabras, con 33
+unidades revisadas de forma independiente. Además, el capítulo 4 incorpora un **piloto
+interactivo opcional**: 7 cuestionarios, 3 visualizaciones y progreso local. La edición
+clásica sigue siendo el modo predeterminado. Consulta [`PROGRESS.md`](PROGRESS.md) e
+[`INTERACTIVE_STATUS.md`](INTERACTIVE_STATUS.md).
 
 Comprobaciones principales ya superadas:
 
 - `mdbook build` sin advertencias de HTML.
-- 345 enlaces internos y 111 páginas con las anclas originales conservadas.
+- 346 enlaces internos y 111 páginas con las anclas originales conservadas.
 - Estructura, bloques de código y directivas verificados en las 114 unidades.
 - Ejemplos de código compilados y ejecutados con `mdbook test`.
 - Búsqueda comprobada con palabras acentuadas, `ñ`, términos en inglés y equivalentes en español.
 - Auditoría terminológica sin incidencias y glosario del lector generado desde `GLOSSARY.md`.
+- Piloto interactivo validado con 7 cuestionarios, 3 visualizaciones y 17 pruebas de navegador.
+- La capa interactiva no realiza peticiones externas y pasa axe-core; la edición clásica funciona sin JavaScript.
 
 ## Fuente de verdad
 
@@ -52,7 +55,9 @@ proyecto original para facilitar la comparación y la sincronización.
 ├── packages/
 │   ├── trpl/                 # Crate de apoyo usado por los ejemplos
 │   └── mdbook-trpl/          # Preprocesadores del libro (notas y listados)
-├── theme/                    # Tema de mdBook y localización de la interfaz
+├── theme/                    # Tema, localización e interfaz interactiva
+├── interactive/              # Capa educativa opcional (piloto del capítulo 4)
+├── tests/                    # Pruebas Playwright de la capa interactiva
 ├── scripts/                  # Construcción, verificación y sincronización
 ├── reference/src/            # Fuente inglesa fijada para comparación y verificación
 ├── data/heading-ids.json     # Anclas originales por página
@@ -61,6 +66,18 @@ proyecto original para facilitar la comparación y la sincronización.
 ├── TRANSLATION_BRIEF.md      # Instrucciones para traductores
 ├── REVIEW_BRIEF.md           # Instrucciones para revisores
 ├── PUBLISHING.md             # Publicación y verificaciones previas
+├── AGENTS.md                 # Contexto operativo para agentes
+├── ARCHITECTURE.md           # Arquitectura clásica + interactiva
+├── BROWN_ANALYSIS.md         # Evaluación de la edición de Brown
+├── PEDAGOGY.md               # Criterios pedagógicos
+├── ROADMAP.md                # Plan de evolución
+├── INTERACTIVE_STATUS.md     # Estado del piloto
+├── PILOT_REPORT.md           # Informe del piloto
+├── QA_REPORT.md              # Línea base y resultados de calidad
+├── COMPATIBILITY.md          # Versiones y compatibilidad
+├── DECISIONS.md              # Registro de decisiones
+├── UPSTREAM.md               # Estrategia de sincronización
+├── CREDITS.md                # Atribuciones
 └── PROGRESS.md               # Seguimiento por unidad
 ```
 
@@ -89,7 +106,13 @@ También puedes descargar el binario oficial de mdBook 0.5.1 desde sus
 ./scripts/build.sh
 ```
 
-El resultado queda en `book/`. Para previsualizarlo:
+El resultado queda en `book/`. La capa interactiva está oculta hasta que se activa desde el botón **Interactivo**. Para construir la variante estrictamente clásica:
+
+```bash
+./scripts/build-classic.sh
+```
+
+Para previsualizar el sitio:
 
 ```bash
 mdbook serve --open
@@ -120,6 +143,15 @@ Para una unidad concreta:
 python3 scripts/verify_unit.py ch04-01-what-is-ownership.md
 ```
 
+Para validar la capa interactiva y sus pruebas de navegador:
+
+```bash
+python3 scripts/check_interactive.py book
+npm ci
+npx playwright install chromium
+npm run test:interactive
+```
+
 Para compilar y ejecutar las pruebas de todos los ejemplos de código:
 
 ```bash
@@ -131,19 +163,16 @@ Este último comando usa explícitamente la toolchain 1.99 para que `trpl` y
 
 ## Sincronización con el original
 
-El repositorio parte del historial oficial. Para incorporar cambios futuros:
+El repositorio parte del historial oficial. Para preparar una actualización:
 
 ```bash
-git fetch origin
-git switch main
-git merge --ff-only origin/main
-git switch es
-git merge main
+./scripts/sync-upstream.sh
 ```
 
-Las traducciones viven en la rama `es`; `main` se mantiene como espejo de
-`origin/main`. Los conflictos deben resolverse conservando la estructura y actualizando
-el glosario y `PROGRESS.md` cuando corresponda.
+El script crea una rama `sync/upstream-AAAA-MM-DD` y fusiona `upstream/main`. Resuelve los
+conflictos conservando la traducción, actualiza `reference/src/`, regenera las anclas y
+ejecuta las verificaciones. La rama de trabajo actual es `main`; no se publica nada desde el
+script.
 
 ## Decisiones de localización
 

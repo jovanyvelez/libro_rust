@@ -58,3 +58,18 @@ Si encuentras un error de traducción, una inconsistencia terminológica o un en
 consulta primero la revisión original citada y, después, el historial de esta edición.
 Las correcciones deben mantener la fidelidad técnica y la naturalidad del texto, y han de
 registrarse en el glosario cuando afecten a una decisión terminológica.
+
+## Edición interactiva
+
+Una parte de esta edición incorpora una capa educativa opcional con cuestionarios, visualizaciones y seguimiento local del progreso. La capa se activa desde el botón **Interactivo** y no modifica el texto clásico ni las URLs existentes. Los datos de progreso se guardan únicamente en el navegador; no hay cuentas, telemetría ni servicios externos.
+
+El piloto se centra en propiedad, préstamos y slices. Su diseño se inspira en ideas pedagógicas de la edición experimental de Rust de la Universidad de Brown, pero la implementación, los textos y las visualizaciones son propios de esta edición. No existe afiliación con Brown University.
+
+## Créditos y atribuciones
+
+- Autores originales: Steve Klabnik, Carol Nichols y Chris Krycho, con contribuciones de la comunidad de Rust.
+- Edición experimental de Brown University: Cognitive Engineering Lab.
+- Herramientas evaluadas: `mdbook-quiz` y Aquascope.
+- Traducción, adaptación y capa interactiva: comunidad de esta edición española.
+
+Las licencias y atribuciones completas están en los archivos `LICENSE-MIT`, `LICENSE-APACHE`, `COPYRIGHT` y `CREDITS.md` del repositorio.

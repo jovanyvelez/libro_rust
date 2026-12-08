@@ -1,0 +1,121 @@
+<section class="interactive-only trpl-layer" data-chapter-id="ch04-03" data-chapter-title="El tipo slice" aria-labelledby="trpl-ch04-03-title" role="region">
+
+<div class="trpl-layer-header">
+<p class="trpl-overline">Edición interactiva · material adicional</p>
+<p class="trpl-layer-title" id="trpl-ch04-03-title" role="heading" aria-level="2">Slices: una vista, no una copia</p>
+<p class="trpl-layer-intro">Un slice permite referirse a una parte contigua de una colección sin copiarla. Para entenderlo, conviene separar tres cosas: los datos originales, la posición inicial y la longitud de la vista.</p>
+</div>
+
+<div class="trpl-activity">
+<p class="trpl-activity-kicker">Profundización</p>
+<p class="trpl-activity-title" role="heading" aria-level="3">Puntero y longitud, sin propiedad</p>
+<p>Un <code>&amp;str</code> es un slice de cadena. Además de la dirección del primer byte, guarda cuántos bytes abarca. No posee esos bytes: solo los observa. Por eso el propietario original no puede modificarse de una forma que invalide la vista mientras esta siga en uso.</p>
+<p>Los índices de un <code>String</code> se refieren a bytes, no a caracteres visibles. En UTF-8, un carácter puede ocupar varios bytes; cortar por la mitad de un carácter produce un pánico en tiempo de ejecución.</p>
+</div>
+
+<div class="trpl-viz" data-viz-id="ch04-03-slices">
+<p class="trpl-activity-kicker">Observa qué sucede</p>
+<p class="trpl-viz-title" role="heading" aria-level="3">Dos slices del mismo <code>String</code></p>
+<div class="trpl-viz-stage">
+<div class="trpl-viz-step" data-step="1" hidden>
+<p>El <code>String</code> posee los bytes de «hola mundo». La variable <code>s</code> guarda el puntero, la longitud y la capacidad.</p>
+<pre><code class="language-rust">let s = String::from("hola mundo");</code></pre>
+<div class="trpl-memory">
+<div class="trpl-memory-column"><p class="trpl-memory-heading">Pila</p>
+<div class="trpl-memory-row"><span>s.ptr</span><span>→ montículo</span></div>
+<div class="trpl-memory-row"><span>s.len</span><span>10</span></div>
+<div class="trpl-memory-row"><span>s.cap</span><span>10</span></div>
+</div>
+<div class="trpl-memory-column"><p class="trpl-memory-heading">Montículo</p>
+<div class="trpl-memory-row"><span>0–3</span><span>hola</span></div>
+<div class="trpl-memory-row"><span>4</span><span>espacio</span></div>
+<div class="trpl-memory-row"><span>5–9</span><span>mundo</span></div>
+</div>
+</div>
+<p class="trpl-memory-note">El texto completo es una asignación en el montículo propiedad de <code>s</code>.</p>
+</div>
+
+<div class="trpl-viz-step" data-step="2" hidden>
+<p><code>saludo</code> es un slice de los primeros cuatro bytes. No copia «hola»: guarda una dirección y una longitud.</p>
+<pre><code class="language-rust">let saludo = &amp;s[0..4];</code></pre>
+<div class="trpl-memory">
+<div class="trpl-memory-column"><p class="trpl-memory-heading">Variable</p>
+<div class="trpl-memory-row"><span>saludo.ptr</span><span>byte 0</span></div>
+<div class="trpl-memory-row"><span>saludo.len</span><span>4</span></div>
+</div>
+<div class="trpl-memory-column"><p class="trpl-memory-heading">Vista</p>
+<div class="trpl-memory-row"><span>bytes</span><span>0–3: hola</span></div>
+<div class="trpl-memory-row"><span>propiedad</span><span>ninguna</span></div>
+</div>
+</div>
+<p class="trpl-memory-note">El slice toma prestado el <code>String</code>. Mientras <code>saludo</code> esté activo, no puedes modificar <code>s</code> de forma incompatible.</p>
+</div>
+
+<div class="trpl-viz-step" data-step="3" hidden>
+<p><code>mundo</code> empieza en el byte 5 y abarca cinco bytes. Ambos slices pueden coexistir porque solo leen.</p>
+<pre><code class="language-rust">let mundo = &amp;s[5..10];</code></pre>
+<div class="trpl-memory">
+<div class="trpl-memory-column"><p class="trpl-memory-heading">Slices</p>
+<div class="trpl-memory-row"><span>saludo</span><span>bytes 0–3</span></div>
+<div class="trpl-memory-row"><span>mundo</span><span>bytes 5–9</span></div>
+</div>
+<div class="trpl-memory-column"><p class="trpl-memory-heading">Estado</p>
+<div class="trpl-memory-row"><span>propietario</span><span>s</span></div>
+<div class="trpl-memory-row"><span>acceso</span><span>dos lecturas</span></div>
+</div>
+</div>
+<p class="trpl-memory-note">Ningún slice posee los datos. Si <code>s</code> se libera, los slices no pueden seguir usándose; el compilador impide que eso ocurra.</p>
+</div>
+</div>
+<div class="trpl-viz-controls">
+<button type="button" data-viz-prev disabled>Anterior</button>
+<span class="trpl-viz-status" aria-live="polite">Paso 1 de 3</span>
+<button type="button" data-viz-next>Siguiente</button>
+</div>
+<p class="trpl-viz-fallback"><strong>Descripción textual:</strong> <code>s</code> posee el texto «hola mundo»; <code>saludo</code> es un préstamo de los bytes 0 a 3 y <code>mundo</code> de los bytes 5 a 9. Los slices no copian ni poseen los datos.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="ch04-03-utf8-boundary" data-explanation="En UTF-8, «ñ» ocupa dos bytes. El índice 1 no es un límite de carácter, así que crear el slice &s[0..1] entra en panic. Los índices de un String son índices de byte, no de carácter.">
+<p class="trpl-activity-kicker">Predice el resultado</p>
+<p class="trpl-quiz-prompt" id="trpl-q-utf8-prompt">¿Qué ocurre al ejecutar este programa?</p>
+<pre><code class="language-rust">let s = "ñ";
+let p = &amp;s[0..1];
+println!("{}", p);</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-utf8-prompt">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="ch04-03-utf8-boundary" value="a" data-correct="true" data-feedback="El corte cae en medio de un carácter UTF-8. Rust no puede formar un &str válido y entra en panic."><span class="trpl-option-text">Entra en panic: el índice 1 no es un límite de carácter; «ñ» ocupa dos bytes.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-03-utf8-boundary" value="b" data-correct="false" data-feedback="El rango 0..1 solo incluye el primer byte, no los dos bytes del carácter «ñ»."><span class="trpl-option-text">Devuelve «ñ» completo.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-03-utf8-boundary" value="c" data-correct="false" data-feedback="No devuelve una cadena vacía: el problema es que el límite no coincide con un carácter completo."><span class="trpl-option-text">Devuelve una cadena vacía.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-03-utf8-boundary" value="d" data-correct="false" data-feedback="El código compila; el fallo ocurre en tiempo de ejecución al crear el slice."><span class="trpl-option-text">No compila por un error de tipos.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#string-slices">slices de cadena</a> y, más adelante, <a href="ch08-02-strings.html#indexing-into-strings">indexación de cadenas</a>.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="ch04-03-slice-borrow" data-explanation="Un slice es una referencia a una región de la cadena. Mientras ese préstamo esté activo, el propietario no puede modificarse de forma incompatible; así se evita que el slice apunte a datos que ya no son válidos.">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-slice-borrow-prompt">Si <code>first_word</code> devuelve un <code>&amp;str</code> que apunta al interior de <code>s</code>, ¿qué impide que <code>s</code> se modifique y el slice quede apuntando a otra cosa?</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-slice-borrow-prompt">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="ch04-03-slice-borrow" value="a" data-correct="true" data-feedback="El slice mantiene un préstamo sobre la cadena. Mientras se use, el borrow checker impide modificaciones incompatibles del propietario."><span class="trpl-option-text">El borrow checker: mientras el slice esté activo, <code>s</code> está prestado y no puede modificarse de forma incompatible.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-03-slice-borrow" value="b" data-correct="false" data-feedback="El slice no copia la palabra. Si la copiara, no tendría que preocuparse por la validez de la cadena original."><span class="trpl-option-text">Nada; el slice copia la palabra en una nueva asignación.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-03-slice-borrow" value="c" data-correct="false" data-feedback="Rust no usa un recolector de basura para esto. La seguridad se garantiza en tiempo de compilación mediante préstamos."><span class="trpl-option-text">El recolector de basura mantiene viva la cadena.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-03-slice-borrow" value="d" data-correct="false" data-feedback="El tipo usize solo representa la longitud o un índice; no controla la validez temporal de la referencia."><span class="trpl-option-text">El tipo <code>usize</code> bloquea la modificación.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#string-slices">slices de cadena</a>.</p>
+</div>
+
+<button type="button" class="trpl-complete" data-complete-chapter="ch04-03" aria-pressed="false">Marcar sección como completada</button>
+
+</section>

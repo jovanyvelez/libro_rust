@@ -15,7 +15,8 @@ Los términos de la **categoría A** no se traducen nunca: son palabras clave, t
 - [Programación orientada a objetos y patrones de diseño](#glosario-7-programacion-orientada-a-objetos-y-patrones-de-diseno)
 - [Unsafe, macros y características avanzadas](#glosario-8-unsafe-macros-y-caracteristicas-avanzadas)
 - [Ediciones, ecosistema y términos editoriales](#glosario-9-ediciones-ecosistema-y-terminos-editoriales)
-- [Formas verbales y expresiones recurrentes](#glosario-10-formas-verbales-y-expresiones-recurrentes)
+- [Edición interactiva](#glosario-10-edicion-interactiva)
+- [Formas verbales y expresiones recurrentes](#glosario-11-formas-verbales-y-expresiones-recurrentes)
 
 También puedes usar la búsqueda del sitio (tecla `S` o `/`) para localizar un término en todo el libro.
 
@@ -601,7 +602,28 @@ También puedes usar la búsqueda del sitio (tecla `S` o `/`) para localizar un 
 | keyboard shortcut | atajo de teclado | C | Combinación de teclas. |
 | print | imprimir | C | Enviar la página a la impresora o generar una versión imprimible. |
 
-## Formas verbales y expresiones recurrentes {#glosario-10-formas-verbales-y-expresiones-recurrentes}
+## Edición interactiva {#glosario-10-edicion-interactiva}
+
+| Inglés | Español | Cat. | Definición y matices |
+|---|---|---|---|
+| interactive mode | modo interactivo | C | Capa opcional de actividades y visualizaciones sobre el texto clásico. |
+| quiz | cuestionario | C | Actividad breve de recuperación o predicción. |
+| question | pregunta | C | Enunciado de una actividad. |
+| option | opción | C | Alternativa seleccionable de un cuestionario. |
+| distractor | distractor | B | Opción incorrecta diseñada para revelar un error conceptual. Primera mención: «distractor (*distractor*)». |
+| feedback | retroalimentación | C | Explicación que ayuda a comprender por qué una respuesta es válida o no. |
+| explanation | explicación | C | Texto que conecta la respuesta con la regla de Rust. |
+| visualization | visualización | C | Representación gráfica o por pasos de un estado o proceso. |
+| model | modelo | C | Abstracción pedagógica; no debe confundirse con la implementación literal. |
+| progress | progreso | C | Estado local de capítulos y actividades completadas. |
+| completion | finalización | C | Acción de marcar una sección como completada. |
+| toggle | interruptor | C | Control que activa o desactiva el modo interactivo. |
+| localStorage | localStorage | A | API del navegador usada para guardar el progreso local. |
+| accessibility | accesibilidad | C | Cualidad de un recurso usable por personas con distintas capacidades. |
+| screen reader | lector de pantalla | C | Tecnología de asistencia que lee la interfaz. |
+| reduced motion | movimiento reducido | C | Preferencia del sistema para evitar animaciones. |
+
+## Formas verbales y expresiones recurrentes {#glosario-11-formas-verbales-y-expresiones-recurrentes}
 
 | Inglés | Español | Cat. | Definición y matices |
 |---|---|---|---|

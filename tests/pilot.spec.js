@@ -1,0 +1,32 @@
+const { test, expect } = require('@playwright/test');
+
+const PILOT = [
+  { path: '/ch04-00-understanding-ownership.html', quizzes: 0, visualizations: 0 },
+  { path: '/ch04-01-what-is-ownership.html', quizzes: 3, visualizations: 1 },
+  { path: '/ch04-02-references-and-borrowing.html', quizzes: 2, visualizations: 1 },
+  { path: '/ch04-03-slices.html', quizzes: 2, visualizations: 1 },
+];
+
+for (const unit of PILOT) {
+  test(`el piloto ${unit.path} se activa sin peticiones externas`, async ({ page }) => {
+    const external = [];
+    const errors = [];
+    page.on('request', request => {
+      const url = new URL(request.url());
+      const knownBaseSiteService = url.hostname === 'play.rust-lang.org';
+      if (url.hostname !== '127.0.0.1' && url.hostname !== 'localhost' && !knownBaseSiteService) external.push(request.url());
+    });
+    page.on('pageerror', error => errors.push(String(error)));
+
+    await page.goto(unit.path);
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await page.locator('#trpl-interactive-toggle').click();
+
+    await expect(page.locator('.interactive-only').first()).toBeVisible();
+    await expect(page.locator('.trpl-quiz')).toHaveCount(unit.quizzes);
+    await expect(page.locator('.trpl-viz')).toHaveCount(unit.visualizations);
+    expect(external, 'la capa no debe cargar recursos externos').toEqual([]);
+    expect(errors, 'no debe haber errores JavaScript').toEqual([]);
+  });
+}

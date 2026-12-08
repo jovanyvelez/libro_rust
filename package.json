@@ -1,0 +1,12 @@
+{
+  "name": "rust-book-es-interactive-tests",
+  "private": true,
+  "description": "Pruebas de navegador para la capa interactiva de la edición española.",
+  "scripts": {
+    "test:interactive": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@axe-core/playwright": "^4.10.2"
+  }
+}

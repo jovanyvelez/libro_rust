@@ -1,0 +1,415 @@
+/*
+ * Capa interactiva de la edición española de The Rust Programming Language.
+ *
+ * Filosofía:
+ * - La edición clásica funciona sin JavaScript.
+ * - El modo interactivo es opcional y se recuerda en localStorage.
+ * - Los cuestionarios y visualizaciones son estáticos: no hay servicios,
+ *   telemetría ni ejecución remota de código.
+ * - El progreso se guarda únicamente en el navegador del lector.
+ */
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'trpl-es-progress-v1';
+  const MODE_KEY = 'trpl-es-interactive-v1';
+  const PILOT = {
+    chapters: [
+      { id: 'ch04-00', path: 'ch04-00-understanding-ownership.html', title: 'Comprender la propiedad' },
+      { id: 'ch04-01', path: 'ch04-01-what-is-ownership.html', title: '¿Qué es la propiedad?' },
+      { id: 'ch04-02', path: 'ch04-02-references-and-borrowing.html', title: 'Referencias y préstamos' },
+      { id: 'ch04-03', path: 'ch04-03-slices.html', title: 'El tipo slice' },
+    ],
+    quizzes: [
+      'ch04-01-stack-heap',
+      'ch04-01-move',
+      'ch04-01-copy',
+      'ch04-02-borrow-conflict',
+      'ch04-02-dangling',
+      'ch04-03-utf8-boundary',
+      'ch04-03-slice-borrow',
+    ],
+  };
+
+  let storageAvailable = true;
+  let state = loadState();
+
+  function emptyState() {
+    return {
+      version: 1,
+      completedChapters: {},
+      quizzes: {},
+      lastPath: null,
+      lastTitle: null,
+      updatedAt: null,
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return emptyState();
+      const parsed = JSON.parse(raw);
+      return {
+        ...emptyState(),
+        ...parsed,
+        completedChapters: parsed.completedChapters || {},
+        quizzes: parsed.quizzes || {},
+      };
+    } catch (error) {
+      storageAvailable = false;
+      return emptyState();
+    }
+  }
+
+  function saveState() {
+    if (!storageAvailable) return;
+    try {
+      state.updatedAt = new Date().toISOString();
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (error) {
+      storageAvailable = false;
+    }
+  }
+
+  function saveMode(enabled) {
+    try {
+      window.localStorage.setItem(MODE_KEY, enabled ? '1' : '0');
+    } catch (error) {
+      storageAvailable = false;
+    }
+  }
+
+  function modeEnabled() {
+    return document.documentElement.classList.contains('trpl-interactive');
+  }
+
+  function hasInteractiveLayer() {
+    return Boolean(document.querySelector('.interactive-only'));
+  }
+
+  function currentChapterId() {
+    const layer = document.querySelector('.interactive-only[data-chapter-id]');
+    return layer ? layer.getAttribute('data-chapter-id') : null;
+  }
+
+  function pageTitle() {
+    return document.title.split(' - ')[0].trim();
+  }
+
+  function make(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function addToggle() {
+    const rightButtons = document.querySelector('.right-buttons');
+    if (!rightButtons || document.getElementById('trpl-interactive-toggle')) return;
+
+    const button = make('button', 'icon-button trpl-toggle');
+    button.id = 'trpl-interactive-toggle';
+    button.type = 'button';
+    button.setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-label', 'Activar modo interactivo');
+    button.title = 'Activar modo interactivo';
+    button.appendChild(make('span', 'trpl-toggle-dot'));
+    button.appendChild(make('span', 'trpl-toggle-text', 'Interactivo'));
+
+    button.addEventListener('click', function () {
+      setMode(!modeEnabled());
+    });
+
+    rightButtons.insertBefore(button, rightButtons.firstChild);
+  }
+
+  function addProgressPanel() {
+    const sidebar = document.getElementById('mdbook-sidebar');
+    if (!sidebar || document.getElementById('trpl-progress-panel')) return;
+
+    const panel = make('section', 'trpl-progress');
+    panel.id = 'trpl-progress-panel';
+    panel.hidden = true;
+    panel.setAttribute('aria-labelledby', 'trpl-progress-title');
+    panel.innerHTML = [
+      '<p class="trpl-progress-title" id="trpl-progress-title">Tu progreso</p>',
+      '<p class="trpl-progress-summary" id="trpl-progress-chapters"></p>',
+      '<div class="trpl-progress-bar" role="progressbar" aria-label="Progreso del piloto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>',
+      '<p class="trpl-progress-summary" id="trpl-progress-quizzes"></p>',
+      '<p><a id="trpl-progress-continue" href="#">Continuar donde lo dejaste</a></p>',
+      '<div class="trpl-progress-actions">',
+      '  <button type="button" id="trpl-progress-export">Exportar</button>',
+      '  <button type="button" id="trpl-progress-reset">Restablecer</button>',
+      '</div>',
+      '<p class="trpl-progress-note">El progreso se guarda solo en este navegador. Completar una sección no equivale a dominar sus conceptos.</p>',
+    ].join('');
+    sidebar.insertBefore(panel, sidebar.querySelector('.sidebar-resize-handle'));
+
+    panel.querySelector('#trpl-progress-reset').addEventListener('click', function () {
+      if (window.confirm('¿Restablecer todo el progreso guardado en este navegador?')) {
+        state = emptyState();
+        saveState();
+        window.location.reload();
+      }
+    });
+
+    panel.querySelector('#trpl-progress-export').addEventListener('click', function () {
+      const payload = {
+        ...state,
+        exportedAt: new Date().toISOString(),
+        note: 'Progreso local de la edición interactiva; no contiene datos personales.',
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'progreso-rust-es.json';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    if (!storageAvailable) {
+      const note = panel.querySelector('.trpl-progress-note');
+      note.textContent = 'Tu navegador bloquea el almacenamiento local; el progreso no se guardará.';
+    }
+  }
+
+  function setMode(enabled) {
+    const html = document.documentElement;
+    html.classList.toggle('trpl-interactive', enabled);
+    saveMode(enabled);
+
+    const toggle = document.getElementById('trpl-interactive-toggle');
+    if (toggle) {
+      toggle.setAttribute('aria-controls', 'trpl-progress-panel');
+      toggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      toggle.setAttribute('aria-label', enabled ? 'Desactivar modo interactivo' : 'Activar modo interactivo');
+      toggle.title = enabled ? 'Desactivar modo interactivo' : 'Activar modo interactivo';
+    }
+
+    const panel = document.getElementById('trpl-progress-panel');
+    if (panel) panel.hidden = !enabled;
+    updateProgress();
+  }
+
+  function recordVisit() {
+    if (!hasInteractiveLayer()) return;
+    state.lastPath = window.location.pathname + window.location.hash;
+    state.lastTitle = pageTitle();
+    saveState();
+  }
+
+  function updateProgress() {
+    const chapterCount = PILOT.chapters.length;
+    const quizCount = PILOT.quizzes.length;
+    const completed = PILOT.chapters.filter(function (chapter) {
+      return Boolean(state.completedChapters[chapter.id]);
+    }).length;
+    const correct = PILOT.quizzes.filter(function (quiz) {
+      return Boolean(state.quizzes[quiz] && state.quizzes[quiz].correct);
+    }).length;
+
+    const panel = document.getElementById('trpl-progress-panel');
+    if (!panel) return;
+
+    panel.querySelector('#trpl-progress-chapters').textContent =
+      completed + ' de ' + chapterCount + ' secciones marcadas como completadas.';
+    panel.querySelector('#trpl-progress-quizzes').textContent =
+      correct + ' de ' + quizCount + ' actividades respondidas correctamente.';
+
+    const total = chapterCount + quizCount;
+    const percent = total === 0 ? 0 : Math.round(((completed + correct) / total) * 100);
+    const bar = panel.querySelector('.trpl-progress-bar');
+    bar.setAttribute('aria-valuenow', String(percent));
+    bar.querySelector('span').style.width = percent + '%';
+
+    const continueLink = panel.querySelector('#trpl-progress-continue');
+    if (state.lastPath) {
+      continueLink.href = state.lastPath;
+      const here = window.location.pathname === state.lastPath.split('#')[0];
+      continueLink.textContent = here
+        ? 'Estás en la última sección visitada'
+        : 'Continuar: ' + (state.lastTitle || 'última sección visitada');
+    } else {
+      continueLink.href = (window.path_to_root || '') + 'ch04-00-understanding-ownership.html';
+      continueLink.textContent = 'Empezar el piloto de propiedad';
+    }
+
+    document.querySelectorAll('[data-complete-chapter]').forEach(function (button) {
+      const id = button.getAttribute('data-complete-chapter');
+      const done = Boolean(state.completedChapters[id]);
+      button.setAttribute('aria-pressed', done ? 'true' : 'false');
+      button.textContent = done ? 'Sección completada ✓' : 'Marcar sección como completada';
+    });
+  }
+
+  function initCompleteButtons() {
+    document.querySelectorAll('[data-complete-chapter]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const id = button.getAttribute('data-complete-chapter');
+        state.completedChapters[id] = !state.completedChapters[id];
+        saveState();
+        updateProgress();
+      });
+    });
+  }
+
+  function initQuizzes() {
+    document.querySelectorAll('.trpl-quiz').forEach(function (quiz) {
+      const quizId = quiz.getAttribute('data-quiz-id');
+      if (!quizId) return;
+      const check = quiz.querySelector('.trpl-quiz-check');
+      const retry = quiz.querySelector('.trpl-quiz-retry');
+      const feedback = quiz.querySelector('.trpl-quiz-feedback');
+      const history = quiz.querySelector('.trpl-quiz-history');
+      const inputs = Array.from(quiz.querySelectorAll('input[type="radio"]'));
+
+      if (!check || !retry || !feedback || inputs.length === 0) return;
+
+      if (history && state.quizzes[quizId] && state.quizzes[quizId].correct) {
+        history.hidden = false;
+      }
+
+      check.addEventListener('click', function () {
+        const selected = inputs.find(function (input) { return input.checked; });
+        if (!selected) {
+          feedback.hidden = false;
+          feedback.className = 'trpl-quiz-feedback is-incorrect';
+          feedback.textContent = 'Selecciona una opción antes de comprobar.';
+          feedback.focus();
+          return;
+        }
+
+        const correctInput = inputs.find(function (input) {
+          return input.getAttribute('data-correct') === 'true';
+        });
+        const correct = selected === correctInput;
+        const selectedLabel = selected.closest('label');
+        const correctLabel = correctInput ? correctInput.closest('label') : null;
+        const selectedText = selectedLabel ? selectedLabel.querySelector('.trpl-option-text').textContent.trim() : '';
+        const correctText = correctLabel ? correctLabel.querySelector('.trpl-option-text').textContent.trim() : '';
+
+        quiz.querySelectorAll('.trpl-option').forEach(function (label) {
+          label.classList.remove('is-correct', 'is-incorrect');
+        });
+        if (selectedLabel) selectedLabel.classList.add(correct ? 'is-correct' : 'is-incorrect');
+        if (!correct && correctLabel) correctLabel.classList.add('is-correct');
+
+        feedback.hidden = false;
+        feedback.className = 'trpl-quiz-feedback ' + (correct ? 'is-correct' : 'is-incorrect');
+        feedback.innerHTML = '';
+
+        const result = make('p', 'trpl-quiz-result ' + (correct ? 'is-correct' : 'is-incorrect'), correct ? 'Correcto.' : 'Aún no.');
+        feedback.appendChild(result);
+
+        if (!correct) {
+          const answer = make('p');
+          answer.textContent = 'La respuesta correcta es: ' + correctText;
+          feedback.appendChild(answer);
+        }
+
+        const explanation = quiz.getAttribute('data-explanation');
+        if (explanation) {
+          const why = make('p');
+          why.textContent = explanation;
+          feedback.appendChild(why);
+        }
+
+        const optionFeedback = selected.getAttribute('data-feedback');
+        if (optionFeedback) {
+          const detail = make('p');
+          detail.textContent = optionFeedback;
+          feedback.appendChild(detail);
+        }
+
+        const reference = quiz.querySelector('.trpl-quiz-reference');
+        if (reference) {
+          const review = make('p');
+          review.className = 'trpl-quiz-review-hint';
+          review.textContent = 'Puedes repasar el apartado enlazado más abajo.';
+          feedback.appendChild(review);
+        }
+
+        feedback.focus();
+        check.disabled = true;
+        retry.hidden = false;
+
+        const previous = state.quizzes[quizId] || { attempts: 0, correct: false };
+        state.quizzes[quizId] = {
+          attempts: previous.attempts + 1,
+          correct: previous.correct || correct,
+          updatedAt: new Date().toISOString(),
+        };
+        saveState();
+        updateProgress();
+
+        if (history && state.quizzes[quizId].correct) history.hidden = false;
+      });
+
+      retry.addEventListener('click', function () {
+        inputs.forEach(function (input) { input.checked = false; });
+        quiz.querySelectorAll('.trpl-option').forEach(function (label) {
+          label.classList.remove('is-correct', 'is-incorrect');
+        });
+        feedback.hidden = true;
+        feedback.textContent = '';
+        retry.hidden = true;
+        check.disabled = false;
+        if (inputs[0]) inputs[0].focus();
+      });
+    });
+  }
+
+  function initVisualizations() {
+    document.querySelectorAll('.trpl-viz').forEach(function (viz) {
+      const steps = Array.from(viz.querySelectorAll('.trpl-viz-step'));
+      if (steps.length === 0) return;
+      const prev = viz.querySelector('[data-viz-prev]');
+      const next = viz.querySelector('[data-viz-next]');
+      const status = viz.querySelector('.trpl-viz-status');
+      let index = 0;
+
+      function show(nextIndex) {
+        index = Math.max(0, Math.min(steps.length - 1, nextIndex));
+        steps.forEach(function (step, stepIndex) {
+          step.hidden = stepIndex !== index;
+        });
+        if (status) status.textContent = 'Paso ' + (index + 1) + ' de ' + steps.length;
+        if (prev) prev.disabled = index === 0;
+        if (next) next.disabled = index === steps.length - 1;
+      }
+
+      if (prev) prev.addEventListener('click', function () { show(index - 1); });
+      if (next) next.addEventListener('click', function () { show(index + 1); });
+      show(0);
+    });
+  }
+
+  function init() {
+    if (!hasInteractiveLayer()) return;
+
+    addToggle();
+    addProgressPanel();
+    recordVisit();
+    initQuizzes();
+    initVisualizations();
+    initCompleteButtons();
+
+    let savedMode = false;
+    try {
+      savedMode = window.localStorage.getItem(MODE_KEY) === '1';
+    } catch (error) {
+      storageAvailable = false;
+    }
+    setMode(savedMode);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();

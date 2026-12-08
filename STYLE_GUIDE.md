@@ -246,3 +246,30 @@ Antes de dar una unidad por terminada:
 | Trade-off… | Compromiso… |
 | Edge case… | Caso límite… |
 | Boilerplate… | Código repetitivo… |
+
+## 12. Capa educativa interactiva
+
+La capa interactiva es material adicional, no texto oficial. Debe identificarse como
+«Edición interactiva · material adicional» y no alterar la secuencia del capítulo clásico.
+
+- **Sin encabezados HTML `<h1>`…`<h6>`.** Usa elementos con `role="heading"` y
+  `aria-level`; los IDs de ancla del libro clásico no deben cambiar.
+- **Idioma:** todo el texto visible en español internacional, con «tú».
+- **Cuestionarios:**
+  - cada pregunta debe tener un propósito formativo y un contexto verificable;
+  - exactamente una opción correcta;
+  - feedback específico para cada opción, explicando el error conceptual;
+  - explicación general que conecte con la regla de Rust;
+  - enlace al apartado del libro que permite repasar;
+  - nunca limitarse a «Correcto»/«Incorrecto».
+- **Visualizaciones:** deben distinguir el modelo pedagógico de la implementación real del
+  compilador, tener al menos dos pasos y una descripción textual equivalente.
+- **Código:** se conserva en inglés y se escapa correctamente en HTML (`&`, `<`, `>`).
+- **Progreso:** solo `localStorage`; sin cuentas, telemetría ni servicios externos. Debe
+  existir una acción de restablecimiento y un aviso de que completar no equivale a dominar.
+- **Accesibilidad:** controles nativos, `<fieldset>`/`<legend>`, `aria-live` para el
+  feedback, foco visible, teclado, contraste y `prefers-reduced-motion`.
+- **Modo clásico:** oculto por defecto; el lector decide activarlo. La lectura clásica debe
+  funcionar sin JavaScript.
+- **Nuevas actividades:** añadirlas a `interactive/` y al manifiesto, y ejecutar
+  `python3 scripts/check_interactive.py` y `npm run test:interactive`.

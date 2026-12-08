@@ -20,7 +20,7 @@ use pulldown_cmark_to_cmark::cmark;
 /// Spits out Markdown like this:
 ///
 /// ```markdown
-/// <section class="note" aria-role="note">
+/// <section class="note" role="note">
 ///
 /// This is a note.
 ///
@@ -75,7 +75,7 @@ pub fn rewrite(text: &str) -> String {
                         SoftBreak,
                         SoftBreak,
                         Html(
-                            r#"<section class="note" aria-role="note">"#.into(),
+                            r#"<section class="note" role="note">"#.into(),
                         ),
                         SoftBreak,
                         SoftBreak,
@@ -97,7 +97,7 @@ pub fn rewrite(text: &str) -> String {
                 events.extend([
                     SoftBreak,
                     SoftBreak,
-                    Html(r#"<section class="note" aria-role="note">"#.into()),
+                    Html(r#"<section class="note" role="note">"#.into()),
                     SoftBreak,
                     SoftBreak,
                     heading,

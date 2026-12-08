@@ -41,5 +41,6 @@ python3 scripts/check_anchors.py book
 cargo test --manifest-path packages/mdbook-trpl/Cargo.toml --quiet
 python3 scripts/audit_book.py
 python3 scripts/audit_terminology.py
+python3 scripts/check_interactive.py book
 
 echo "Verificación completada."

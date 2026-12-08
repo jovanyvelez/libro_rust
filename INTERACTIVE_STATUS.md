@@ -1,0 +1,58 @@
+# Estado de la edición interactiva
+
+**Actualizado:** 2026-12-08
+
+## Piloto
+
+| Unidad | Capa | Cuestionarios | Visualizaciones | Estado |
+|---|---|---:|---:|---|
+| `ch04-00-understanding-ownership.md` | Introducción al modo y al piloto | 0 | 0 | Implementado |
+| `ch04-01-what-is-ownership.md` | Pila/montículo, movimiento y copia | 3 | 1 | Implementado |
+| `ch04-02-references-and-borrowing.md` | Permisos, conflictos y referencias colgantes | 2 | 1 | Implementado |
+| `ch04-03-slices.md` | Vistas, préstamos y límites UTF-8 | 2 | 1 | Implementado |
+
+## Funcionalidades implementadas
+
+- [x] Modo interactivo opcional, persistente y desactivable.
+- [x] Capa adicional inyectada solo en los cuatro capítulos del piloto.
+- [x] Edición clásica intacta y funcional sin JavaScript.
+- [x] 7 cuestionarios con feedback específico por opción.
+- [x] 3 visualizaciones estáticas con pasos y descripción textual.
+- [x] Progreso local de capítulos y actividades.
+- [x] Exportación y restablecimiento del progreso.
+- [x] Enlace para continuar en la última sección visitada.
+- [x] Pruebas Playwright de interacción, persistencia, teclado, móvil, modo clásico y
+      ausencia de peticiones externas de la capa.
+- [x] Auditoría axe de las cuatro páginas del piloto sin violaciones detectables.
+- [x] Validación automatizada de preguntas, respuestas correctas, feedback y enlaces.
+
+## Pendiente
+
+- [ ] Revisión editorial independiente de los textos interactivos por una persona distinta
+      de quien los redactó.
+- [ ] Validación con estudiantes reales.
+- [ ] Pruebas con lector de pantalla real (NVDA, JAWS o VoiceOver).
+- [ ] Traducción de nuevas preguntas si se incorporan desde Brown.
+- [ ] Evaluación de notas personales.
+- [ ] Expansión a otros capítulos.
+- [ ] Integración o descarte definitivo de Aquascope.
+- [ ] Revisión del impacto en el tamaño del sitio tras la expansión.
+
+## Decisiones vigentes
+
+- No se usa `mdbook-quiz` en el piloto; ver `BROWN_ANALYSIS.md`.
+- No se usa Aquascope en el piloto; las visualizaciones son estáticas y propias.
+- No hay telemetría, cuentas ni servicios externos.
+- El modo clásico es el estado predeterminado.
+- Las URLs existentes no cambian.
+
+## Métricas
+
+- Cuestionarios: **7**.
+- Visualizaciones: **3**.
+- Capítulos con capa: **4**.
+- Pruebas Playwright: **17** (más las pruebas estructurales y de accesibilidad).
+- Incremento de HTML del capítulo más grande: **~14 KB** sin comprimir.
+- Peticiones externas atribuibles a la capa: **0**.
+- Peticiones externas de la edición base que se conservan: el playground de Rust de los
+  ejemplos clásicos, ya existente antes de esta evolución.

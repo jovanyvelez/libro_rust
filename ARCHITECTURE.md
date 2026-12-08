@@ -1,0 +1,109 @@
+# Arquitectura de la edición interactiva
+
+## 1. Decisión principal
+
+Se mantiene **una sola fuente Markdown** y **una sola edición clásica** en `src/`. La capa
+interactiva se inyecta durante la construcción mediante un preprocesador local de mdBook y
+permanece oculta por defecto. El lector puede activarla sin cambiar de URL y sin perder su
+posición de lectura.
+
+```text
+src/*.md  ──►  mdBook  ──►  libro clásico
+                    │
+                    └── + interactive/*.html (preprocesador local)
+                              └── capa opcional, oculta por defecto
+```
+
+La variante estrictamente clásica se obtiene con:
+
+```bash
+TRPL_INTERACTIVE=0 mdbook build -d book-classic
+```
+
+## 2. Componentes
+
+| Componente | Responsabilidad |
+|---|---|
+| `src/` | Texto clásico y ejemplos oficiales. No se contamina con contenido interactivo. |
+| `interactive/manifest.json` | Mapa capítulo → archivos de la capa; metadatos del piloto. |
+| `interactive/*.html` | Actividades, explicaciones y visualizaciones adicionales. |
+| `scripts/mdbook_interactive.py` | Preprocesador que añade la capa al capítulo correspondiente. |
+| `theme/interactive.css` | Estilos de la capa, quizzes, visualizaciones y panel de progreso. |
+| `theme/interactive.js` | Activación del modo, quizzes, visualizaciones y progreso local. |
+| `theme/a11y.js` | Correcciones de accesibilidad del tema base (barra lateral y código desplazable). |
+| `scripts/check_interactive.py` | Validación de manifiesto, preguntas, opciones, respuestas y enlaces. |
+| `tests/` | Pruebas Playwright de comportamiento, persistencia, teclado y accesibilidad. |
+
+## 3. Flujo de una página
+
+1. mdBook carga el capítulo clásico.
+2. `mdbook-trpl-note` y `mdbook-trpl-listing` procesan el contenido original.
+3. `mdbook-interactive` añade al final del capítulo el HTML de `interactive/` si el capítulo
+   aparece en el manifiesto.
+4. El HTML entra con `.interactive-only`, que CSS oculta por defecto.
+5. En el navegador, `theme/interactive.js` detecta si hay capa interactiva. Si existe:
+   - añade el botón **Interactivo**;
+   - añade el panel **Tu progreso** en la barra lateral;
+   - restaura la preferencia de modo desde `localStorage`;
+   - inicializa quizzes, visualizaciones y botones de finalización.
+6. Si el lector nunca activa el modo, la experiencia es la clásica. Si JavaScript está
+   desactivado, la capa sigue oculta y la lectura clásica funciona.
+
+## 4. Por qué no se duplicó el libro
+
+Alternativas evaluadas:
+
+| Alternativa | Ventajas | Problemas | Resultado |
+|---|---|---|---|
+| Duplicar `src/` en `src-interactive/` | Separación total. | Duplica mantenimiento, traducciones y sincronización. | Descartada. |
+| Rama o repositorio separado | Aislamiento. | Duplica publicación y enlaces. | Descartada. |
+| Preprocesador que inyecta una capa oculta | Una fuente, URLs estables, modo opcional, sin duplicar texto. | El HTML adicional viaja en cuatro páginas del piloto. | **Elegida.** |
+| Sustituir el sitio por una SPA | Interactividad total. | Rompe la naturaleza de libro, la accesibilidad y la sincronización. | Descartada. |
+| Integrar mdbook-quiz/Aquascope | Funcionalidades ya hechas. | UI inglesa, dependencias pesadas, toolchain nightly y menor control del feedback. | Descartadas para el piloto; ver `BROWN_ANALYSIS.md`. |
+
+## 5. Contrato del contenido interactivo
+
+- No se añaden encabezados `<h1>`…`<h6>`; se usan elementos con `role="heading"` para no
+  alterar los IDs de ancla del libro clásico.
+- Cada capítulo de la capa declara `data-chapter-id` y `aria-labelledby`.
+- Cada quiz declara `data-quiz-id`, `data-explanation`, un `<legend>` y exactamente una
+  opción `data-correct="true"`.
+- Cada opción tiene `data-feedback`; el feedback no se limita a «correcto/incorrecto».
+- Cada visualización tiene al menos dos pasos, botones accesibles y una descripción textual
+  en `.trpl-viz-fallback`.
+- El preprocesador falla si un archivo del manifiesto no existe, para detectar drift tras
+  una actualización upstream.
+
+## 6. Estado y privacidad
+
+- Clave de modo: `trpl-es-interactive-v1`.
+- Clave de progreso: `trpl-es-progress-v1`.
+- Datos guardados: capítulos completados, quizzes correctos, intentos, última ruta y fecha.
+- No se envía nada a un servidor. No hay cuentas ni telemetría.
+- El lector puede exportar el JSON o restablecerlo.
+- Completar una sección no se presenta como evidencia de dominio.
+
+## 7. Rendimiento
+
+- CSS adicional: ~8 KB.
+- JavaScript adicional: ~15 KB, sin dependencias.
+- El HTML adicional solo se inyecta en los cuatro capítulos del piloto.
+- Incremento medido en el capítulo más grande del piloto: ~14 KB sin comprimir.
+- Los componentes no cargan fuentes, frameworks ni servicios remotos.
+- El JavaScript se ejecuta en todas las páginas, pero termina inmediatamente si no hay
+  capa interactiva.
+- `theme/a11y.js` añade foco a los bloques de código desplazables y operabilidad por teclado
+  al control de la barra lateral; no introduce dependencias.
+
+## 8. Alternativas futuras
+
+- **Precálculo de Aquascope:** generar HTML/SVG estático durante la construcción con una
+  toolchain fijada y publicar solo el resultado. Requiere validar la licencia, la
+  reproducibilidad y el tamaño. No se adopta en el piloto.
+- **mdbook-quiz localizado:** se podría forkear el frontend y sustituir sus cadenas, pero
+  el coste de mantenimiento y el feedback por distractor siguen siendo superiores a la
+  solución actual.
+- **Notas personales:** se evaluarán después del piloto; requieren un diseño de privacidad
+  y accesibilidad específico. No se implementan todavía.
+- **Exportación/importación completa:** la exportación ya existe; la importación se
+  pospone para no introducir validaciones de archivos y riesgos de datos innecesarios.

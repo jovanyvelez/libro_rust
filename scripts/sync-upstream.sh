@@ -1,12 +1,19 @@
 #!/usr/bin/env bash
-# Sincroniza el espejo `main` con el repositorio oficial y lo fusiona en `es`.
+# Prepara una rama de sincronización con rust-lang/book.
+# No publica ni hace push. Resuelve los conflictos manualmente.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-git fetch origin
-git switch main
-git merge --ff-only origin/main
-git switch es
-git merge main
+if ! git remote get-url upstream >/dev/null 2>&1; then
+  git remote add upstream https://github.com/rust-lang/book.git
+fi
 
-echo "Sincronización completada. Resuelve los conflictos y ejecuta ./scripts/verify.sh."
+git fetch upstream
+branch="sync/upstream-$(date +%Y-%m-%d)"
+git switch -c "$branch"
+git merge upstream/main
+
+echo "Rama $branch preparada. Resuelve conflictos, actualiza reference/src y ejecuta:"
+echo "  ./scripts/verify.sh"
+echo "  ./scripts/build-classic.sh"
+echo "  npm run test:interactive"

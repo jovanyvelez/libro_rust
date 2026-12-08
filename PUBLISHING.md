@@ -16,8 +16,11 @@ El flujo:
 3. Ejecuta `mdbook build` con mdBook 0.5.1 y Rust 1.99.
 4. Comprueba enlaces internos y anclas.
 
-La integración continua de `.github/workflows/es.yml` reproduce este proceso y
-publica el resultado como artefacto `libro-es`.
+La integración continua de `.github/workflows/es.yml` reproduce este proceso, valida la capa
+interactiva, construye la variante clásica y publica el artefacto de Pages.
+
+La edición publicada en `book/` incluye la capa interactiva **oculta por defecto**. La
+variante estrictamente clásica se genera en `book-classic/` con `./scripts/build-classic.sh`.
 
 ## GitHub Pages
 
@@ -60,6 +63,10 @@ estático. Mantén la estructura de archivos y las rutas relativas.
       equivalentes en español.
 - [ ] Se revisaron las notas de la edición en español.
 - [ ] La licencia y la atribución están presentes en el sitio.
+- [ ] `npm run test:interactive` pasa.
+- [ ] `python3 scripts/check_interactive.py book` pasa.
+- [ ] La variante clásica compila sin la capa interactiva.
+- [ ] La capa no introduce peticiones externas ni telemetría.
 
 ## Limitaciones conocidas de mdBook
 
