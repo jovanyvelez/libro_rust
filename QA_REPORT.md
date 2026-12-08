@@ -164,7 +164,7 @@ que había quedado tras la interrupción; al cerrarlo, la misma batería complet
 | Fidelidad y navegación | 114 unidades en el seguimiento; 357 enlaces internos y 111 páginas con anclas verificadas. No se editaron los capítulos clásicos ni los listados. Los añadidos editoriales están en la página «Acerca de esta edición» y en el glosario generado. |
 | Cobertura | Revisión heurística por capítulo en `PEDAGOGY.md`. Propiedad, tiempos de vida y una prueba de mutabilidad: 11 cuestionarios, 3 diagramas, una tabla comparativa y 2 ejercicios con pistas. Los demás capítulos aprovechan los ejemplos y proyectos clásicos. |
 | Diagnósticos y práctica | 18 comprobaciones con `rustc` 1.99.1 dentro de la batería Python: 10 fragmentos de actividades y 8 diagnósticos, con código y mensaje original verificados. `mdbook test` también pasó. |
-| Pruebas de navegador | 31 pruebas Playwright superadas en Chromium. Sin infracciones detectadas por axe en las seis páginas con actividades y en el paso auditado del diagrama oscuro. Incluye sesión nueva sin progreso heredado, exportación y restablecimiento. |
+| Pruebas de navegador | 32 pruebas Playwright superadas en Chromium. Sin infracciones detectadas por axe en las seis páginas con actividades y en el paso auditado del diagrama oscuro. Incluye sesión nueva sin progreso heredado, exportación y restablecimiento. |
 | Glosario y portada | Búsqueda en Chromium con `ownership` y `propiedad`; enlace directo al diagrama desde la portada, sin scripts interactivos en la portada. `GLOSSARY.md` sigue siendo la fuente única. |
 | Banco de Brown | Primer lote de 3 preguntas adaptadas (respuesta corta, Tracing y opción única), con los tres tipos y trazabilidad en `BROWN_QUIZ_INVENTORY.md`; quedan 219 preguntas de la revisión `88250e0`. |
 | Recursos y privacidad | 6218 referencias locales a recursos HTML (imágenes, scripts, hojas de estilo e iframes) comprobadas en el artefacto, sin archivos faltantes. Las actividades no ejecutan código en el navegador. La edición base conserva su integración previa con el Playground. |
@@ -191,7 +191,8 @@ cargan en la portada ni en las páginas sin actividades. Las pruebas de navegado
 oscuro en pantalla estrecha y los controles mediante teclado. Las regresiones nuevas
 detectaron contraste insuficiente en el diagrama oscuro y un solapamiento del índice con
 los botones de progreso. Se corrigieron los colores y el panel quedó dentro de la zona
-desplazable del índice. No se probó con estudiantes,
+desplazable del índice. También se corrigió una carrera del script de mdBook que
+podía producir un `TypeError` intermitente al cargar los metadatos del playground. No se probó con estudiantes,
 lectores de pantalla ni dispositivos físicos, y no se declara conformidad WCAG completa.
 
 La consulta al libro oficial y a la introducción de Brown respondió HTTP 200;

@@ -23,6 +23,13 @@ test('la portada lleva a la actividad situada entre las explicaciones clásicas'
   await expect(exercise.getByText('El clon conserva el texto inicial', { exact: false })).toBeVisible();
 });
 
+test('las fichas de diagnóstico tienen títulos editoriales y mensajes originales', async ({ page }) => {
+  await page.goto('/acerca-de-esta-edicion.html#diagnosticos-rust');
+  await expect(page.locator('#diagnostico-e0382')).toHaveText('E0382: valor usado después de moverlo');
+  await expect(page.locator('#diagnostico-e0382 + p code')).toContainText('error[E0382]: borrow of moved value: `s`');
+  await expect(page.locator('#diagnostico-e0106')).toHaveText('E0106: falta especificar un tiempo de vida');
+});
+
 test('se puede consultar el glosario desde la búsqueda en ambos idiomas', async ({ page }) => {
   await page.goto('/');
   await page.locator('#mdbook-search-toggle').click();

@@ -47,11 +47,11 @@ La validación se ejecutó en el entorno de desarrollo con Rust 1.99.1, mdBook 0
 | Playwright: accesibilidad y estructura | 4 pruebas correctas |
 | Playwright: páginas con capa | 6 pruebas correctas |
 | Playwright: sin JavaScript | 1 prueba correcta |
-| Playwright: portada, búsqueda, aislamiento e impresión | 6 pruebas correctas |
+| Playwright: portada, búsqueda, aislamiento e impresión | 7 pruebas correctas |
 | Python: salida generada y fragmentos Rust | 8 pruebas correctas (18 casos Rust) |
 | axe-core sobre las seis páginas con capa | 0 violaciones detectadas |
 
-Total: **31 pruebas de navegador** correctas, más **8 pruebas Python**.
+Total: **32 pruebas de navegador** correctas, más **8 pruebas Python**.
 
 La revisión técnica corrigió las afirmaciones sobre ubicación y copia física de `String`.
 Los diagramas se identifican como modelos pedagógicos. Las respuestas correctas ocupan

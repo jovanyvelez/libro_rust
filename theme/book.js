@@ -73,9 +73,15 @@ function playground_text(playground, hidden = true) {
     // used crates vs ones available on https://play.rust-lang.org
     function update_play_button(pre_block, playground_crates) {
         const play_button = pre_block.querySelector('.play-button');
+        const code_block = pre_block.querySelector('code');
+
+        // La respuesta de metadatos puede llegar antes de que el botón se cree.
+        if (!play_button || !code_block) {
+            return;
+        }
 
         // skip if code is `no_run`
-        if (pre_block.querySelector('code').classList.contains('no_run')) {
+        if (code_block.classList.contains('no_run')) {
             play_button.classList.add('hidden');
             return;
         }

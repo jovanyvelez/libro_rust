@@ -1,5 +1,6 @@
 """Contrasta los fragmentos reales de los cuestionarios con rustc."""
 
+import html
 import json
 import re
 import subprocess
@@ -59,8 +60,8 @@ class RustPilotTests(unittest.TestCase):
         self.assertEqual(set(snippets), set(cases))
         diagnostics = (ROOT / "src" / "acerca-de-esta-edicion.md").read_text(encoding="utf-8")
         messages = {
-            code: message.strip()
-            for code, _, message in re.findall(r"^### (E\d+): (`{2,3})(.+)\2 \{#", diagnostics, re.M)
+            code: html.unescape(message).strip()
+            for code, message in re.findall(r"<code>error\[(E\d+)\]: (.*?)</code>", diagnostics, re.S)
         }
         diagnostic_snippets = dict(re.findall(r"^```rust,compile_fail,(E\d+),noplayground\n(.*?)^```", diagnostics, re.M | re.S))
         self.assertEqual(set(diagnostic_snippets), {"E0382", "E0499", "E0502", "E0597", "E0308", "E0277", "E0596", "E0106"})

@@ -24,7 +24,7 @@ Comprobaciones principales ya superadas:
 
 - `./scripts/build.sh` sin advertencias de HTML.
 - 357 enlaces internos y 111 páginas con las anclas originales conservadas.
-- 31 pruebas de navegador y 8 pruebas Python; 18 casos contrastados con `rustc`.
+- 32 pruebas de navegador y 8 pruebas Python; 18 casos contrastados con `rustc`.
 - Estructura, bloques de código y directivas verificados en las 114 unidades.
 - Ejemplos de código compilados y ejecutados con `mdbook test`.
 - Búsqueda comprobada con palabras acentuadas, `ñ`, términos en inglés y equivalentes en español.

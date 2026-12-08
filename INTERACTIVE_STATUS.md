@@ -66,7 +66,7 @@
 - Visualizaciones: **3**.
 - Capítulos con capa: **3** (seis páginas).
 - Fichas de diagnóstico: **8**, en el artículo «Acerca de esta edición».
-- Pruebas Playwright: **31**; pruebas Python: **8**; casos Rust: **18**.
+- Pruebas Playwright: **32**; pruebas Python: **8**; casos Rust: **18**.
 - La portada no carga los recursos interactivos; solo enlaza al modo activo.
 - Primer lote de Brown: 3 preguntas con los tres tipos, trazabilidad en `BROWN_QUIZ_INVENTORY.md`.
 - Resultados de pruebas y mediciones: `QA_REPORT.md`.

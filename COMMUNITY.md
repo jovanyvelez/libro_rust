@@ -25,7 +25,7 @@ para propiedad, préstamos, slices y tiempos de vida.
   muestreo.
 - 357 enlaces internos y 111 páginas con anclas originales.
 - `mdbook test` correcto.
-- 31 pruebas de navegador para la capa interactiva.
+- 32 pruebas de navegador para la capa interactiva.
 - axe-core sin violaciones en las seis páginas con actividades.
 - CI reproducible en GitHub Actions.
 - Glosario, guía de estilo, estrategia de sincronización y registro de decisiones.

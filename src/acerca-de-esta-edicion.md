@@ -81,7 +81,9 @@ notas que relacionan esa expresión con otras líneas. Estas fichas conservan el
 principal en inglés; Rust puede añadir notas y sugerencias según el contexto.
 Cada fragmento marcado como `compile_fail` ilustra un error deliberado.
 
-### E0382: ``borrow of moved value: `s` `` {#diagnostico-e0382}
+### E0382: valor usado después de moverlo {#diagnostico-e0382}
+
+**Mensaje del compilador:** <code>error[E0382]: borrow of moved value: &#96;s&#96;</code>
 
 ```rust,compile_fail,E0382,noplayground
 let s = String::from("hola");
@@ -94,7 +96,9 @@ movimiento. Usa `destino` si solo necesitas un propietario. Si necesitas dos cad
 independientes, puedes clonar antes de mover; si solo quieres observar, toma prestado.
 [Movimiento](ch04-01-what-is-ownership.html#variables-and-data-interacting-with-move) · [E0382 oficial](https://doc.rust-lang.org/error_codes/E0382.html)
 
-### E0499: ``cannot borrow `s` as mutable more than once at a time`` {#diagnostico-e0499}
+### E0499: dos préstamos mutables a la vez {#diagnostico-e0499}
+
+**Mensaje del compilador:** <code>error[E0499]: cannot borrow &#96;s&#96; as mutable more than once at a time</code>
 
 ```rust,compile_fail,E0499,noplayground
 let mut s = String::new();
@@ -109,7 +113,9 @@ Los dos préstamos exclusivos se solapan porque `a` vuelve a usarse después de 
 operaciones.
 [Referencias mutables](ch04-02-references-and-borrowing.html#mutable-references) · [E0499 oficial](https://doc.rust-lang.org/error_codes/E0499.html)
 
-### E0502: ``cannot borrow `s` as mutable because it is also borrowed as immutable`` {#diagnostico-e0502}
+### E0502: préstamo mutable con lecturas activas {#diagnostico-e0502}
+
+**Mensaje del compilador:** <code>error[E0502]: cannot borrow &#96;s&#96; as mutable because it is also borrowed as immutable</code>
 
 ```rust,compile_fail,E0502,noplayground
 let mut s = String::from("hola");
@@ -123,7 +129,9 @@ primero si quieres observar el contenido anterior. Si necesitas conservarlo desp
 de vaciar `s`, crea una copia propia del contenido antes de modificarlo.
 [Referencias mutables](ch04-02-references-and-borrowing.html#mutable-references) · [E0502 oficial](https://doc.rust-lang.org/error_codes/E0502.html)
 
-### E0597: ``` `s` does not live long enough ``` {#diagnostico-e0597}
+### E0597: una referencia sobrevive al valor {#diagnostico-e0597}
+
+**Mensaje del compilador:** <code>error[E0597]: &#96;s&#96; does not live long enough</code>
 
 ```rust,compile_fail,E0597,noplayground
 let vista;
@@ -139,7 +147,9 @@ dentro del bloque, declara el propietario en el bloque exterior o mueve el valor
 enlace exterior si necesitas conservarlo.
 [Tiempos de vida](ch10-03-lifetime-syntax.html) · [E0597 oficial](https://doc.rust-lang.org/error_codes/E0597.html)
 
-### E0308: ``mismatched types`` {#diagnostico-e0308}
+### E0308: tipos incompatibles {#diagnostico-e0308}
+
+**Mensaje del compilador:** <code>error[E0308]: mismatched types</code>
 
 ```rust,compile_fail,E0308,noplayground
 let cantidad: u32 = "42";
@@ -149,7 +159,9 @@ La anotación exige `u32`, pero el literal es `&str`. Usa `42` si el dato es un
 número conocido; si recibes texto, emplea `parse::<u32>()` y maneja su `Result`.
 [Tipos de datos](ch03-02-data-types.html) · [E0308 oficial](https://doc.rust-lang.org/error_codes/E0308.html)
 
-### E0277: `` `Vec<{integer}>` doesn't implement `std::fmt::Display` `` {#diagnostico-e0277}
+### E0277: falta una implementación de trait {#diagnostico-e0277}
+
+**Mensaje del compilador:** <code>error[E0277]: &#96;Vec&lt;{integer}&gt;&#96; doesn't implement &#96;std::fmt::Display&#96;</code>
 
 ```rust,compile_fail,E0277,noplayground
 fn imprime<T: std::fmt::Display>(valor: T) {
@@ -163,7 +175,9 @@ para depuración, define una función que acepte `Debug` y use `{:?}`. Si la sal
 para lectores, decide un formato y transforma los elementos en ese texto.
 [Traits](ch10-02-traits.html) · [E0277 oficial](https://doc.rust-lang.org/error_codes/E0277.html)
 
-### E0596: ``cannot borrow `s` as mutable, as it is not declared as mutable`` {#diagnostico-e0596}
+### E0596: modificación de un enlace no mutable {#diagnostico-e0596}
+
+**Mensaje del compilador:** <code>error[E0596]: cannot borrow &#96;s&#96; as mutable, as it is not declared as mutable</code>
 
 ```rust,compile_fail,E0596,noplayground
 let s = String::from("hola");
@@ -175,7 +189,9 @@ s.push('!');
 cadena. Declarar mutable un enlace a `&String` no vuelve mutable el valor prestado.
 [Variables y mutabilidad](ch03-01-variables-and-mutability.html) · [E0596 oficial](https://doc.rust-lang.org/error_codes/E0596.html)
 
-### E0106: ``missing lifetime specifier`` {#diagnostico-e0106}
+### E0106: falta especificar un tiempo de vida {#diagnostico-e0106}
+
+**Mensaje del compilador:** <code>error[E0106]: missing lifetime specifier</code>
 
 ```rust,compile_fail,E0106,noplayground
 fn saludo() -> &str {
