@@ -262,7 +262,7 @@ valores de tipos de tamaño dinámico detrás de algún tipo de puntero.
 Podemos combinar `str` con todo tipo de punteros: por ejemplo, `Box<str>` o
 `Rc<str>`. De hecho, ya has visto esto antes, pero con un tipo de tamaño
 dinámico diferente: los objetos trait. Cada trait da lugar a un tipo de tamaño
-dinámico al que podemos referirnos usando el nombre del trait. En la sección
+dinámico al que podemos referirnos por el nombre del trait. En la sección
 [«Usar objetos trait para abstraer comportamiento
 compartido»][using-trait-objects-to-abstract-over-shared-behavior]<!--
 ignore --> del capítulo 18, mencionamos que para usar traits como objetos trait,
