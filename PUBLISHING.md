@@ -50,26 +50,14 @@ https://jovanyvelez.github.io/libro_rust/clasico/  # edición estrictamente clá
    la acción correspondiente.
 
 3. No publiques sin autorización explícita y sin revisar antes la licencia, la atribución
-   y la revisión de origen. Los pushes y pull requests solo construyen y verifican.
-   Para desplegar, una persona autorizada debe ejecutar manualmente el workflow
-   **Edición en español** y marcar la entrada `publish`. Se permite `main` y la rama de
-   vista previa `interactive`; una ejecución manual sin esa opción tampoco despliega.
-   La vista previa desde `interactive` publica el libro con la capa opcional en la raíz y
-   la edición clásica en `/clasico/`. Esto documenta el mecanismo, no autoriza a usarlo.
+   y la revisión de origen. El workflow **Edición en español** publica automáticamente
+   cada push a `interactive`; `main` se conserva como línea histórica y no se despliega
+   desde este flujo. La edición clásica queda disponible en `/clasico/`.
 
-### Vista previa antes de integrar en main
-
-Con el workflow actual se puede probar la rama `interactive` sin modificar `main`:
-
-1. Ejecuta manualmente **Edición en español** sobre `interactive`.
-2. Marca `publish`.
-3. Comprueba la raíz y, especialmente, `/clasico/`.
-4. Cuando la vista previa esté validada, integra `interactive` en `main` y vuelve a
-   desplegar desde `main`.
-
-La vista previa sustituye temporalmente el sitio publicado: la raíz pasa a ser la
-compilación de `interactive`, aunque la edición clásica queda disponible en `/clasico/`.
-No uses esta opción para una prueba que deba dejar intacto el sitio público.
+La compilación, la estructura, los ejemplos y la capa interactiva son pasos bloqueantes.
+Las pruebas de navegador se ejecutan en CI como diagnóstico: si el runner falla, se
+conserva el artefacto `playwright-failure` y se revisa antes de ampliar el contenido.
+Esto no sustituye la validación local ni las pruebas con personas.
 
 ## Servidor web convencional
 

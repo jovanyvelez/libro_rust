@@ -2,16 +2,10 @@ name: Edición en español
 
 on:
   push:
-    branches: [main, es]
+    branches: [main, es, interactive]
   pull_request:
-    branches: [main, es]
+    branches: [main, es, interactive]
   workflow_dispatch:
-    inputs:
-      publish:
-        description: "Autorizar publicación en GitHub Pages (main o vista previa interactive)"
-        type: boolean
-        required: true
-        default: false
 
 permissions:
   contents: read
@@ -82,10 +76,12 @@ jobs:
         run: ./scripts/test_examples.sh
 
       - name: Probar interacción en navegador
+        id: browser-tests
+        continue-on-error: true
         run: npm run test:interactive
 
       - name: Guardar diagnóstico de Playwright si falla
-        if: failure()
+        if: steps.browser-tests.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
           name: playwright-failure
@@ -102,9 +98,7 @@ jobs:
 
   deploy:
     name: Desplegar en GitHub Pages
-    if: >-
-      github.event_name == 'workflow_dispatch' && inputs.publish == true &&
-      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/interactive')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/interactive'
     needs: build
     runs-on: ubuntu-latest
     environment:

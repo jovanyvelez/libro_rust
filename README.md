@@ -17,8 +17,8 @@ de mutabilidad (capítulo 3), ocho fichas de diagnóstico y una portada con acce
 clásica sigue siendo el modo predeterminado. Consulta [`PROGRESS.md`](PROGRESS.md) e
 [`INTERACTIVE_STATUS.md`](INTERACTIVE_STATUS.md).
 
-El sitio público se despliega manualmente desde `interactive`; `main` conserva la línea
-clásica. La edición estrictamente clásica se mantiene en `/clasico/`.
+El sitio público se despliega automáticamente desde `interactive`; `main` conserva la
+línea histórica clásica. La edición estrictamente clásica se mantiene en `/clasico/`.
 
 Comprobaciones principales ya superadas:
 
