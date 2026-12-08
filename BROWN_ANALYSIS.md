@@ -83,3 +83,18 @@ DOI `10.1145/3622841`. Es evidencia del proyecto de Brown, no de nuestra adaptac
 
 La evaluación es una revisión técnica y heurística, no un estudio con estudiantes. No se
 atribuyen a nuestra adaptación resultados de aprendizaje de Brown.
+
+
+## 8. Inventario del banco de cuestionarios
+
+La revisión `88250e0` de la edición experimental contiene **93 archivos TOML y 222
+preguntas**: 141 de opción múltiple (39 con varias respuestas), 64 de *tracing* y 17 de
+respuesta corta. Ocupan 22 527 palabras de enunciados, respuestas y contexto. El
+inventario verificable, con hashes y marcadores, está en
+[`BROWN_QUIZ_INVENTORY.md`](BROWN_QUIZ_INVENTORY.md) y
+[`data/brown-quiz-inventory.json`](data/brown-quiz-inventory.json).
+
+La licencia dual MIT/Apache-2.0 permite la adaptación, pero la integración completa
+requiere extender el motor actual, traducir y validar el contenido y resolver las
+diferencias de secuencia. **No se incorporó el banco en esta pasada**; no se presenta una
+copia parcial como cobertura total.

@@ -1,0 +1,2799 @@
+{
+  "source": {
+    "repository": "https://github.com/cognitive-engineering-lab/rust-book",
+    "revision": "88250e0392cef0622f318e35469108d68694c1f7",
+    "commit_date": "2026-05-04T19:23:44-04:00",
+    "quiz_files": 93,
+    "markers": 93
+  },
+  "licenses": {
+    "LICENSE-MIT": "0621878e61f0d0fda054bcbe02df75192c28bde1ecc8289cbd86aeba2dd72720",
+    "LICENSE-APACHE": "0f2763086f981043fb18879abfa15e75ecfc188219ef9eba4483f45ce7438e1c"
+  },
+  "license_note": "El repositorio fuente usa la licencia dual MIT/Apache-2.0 del libro original. Se debe conservar el aviso y atribuir al Cognitive Engineering Lab.",
+  "totals": {
+    "files": 93,
+    "questions": 222,
+    "multi_select": 39,
+    "aquascope": 7,
+    "brown_permission_syntax": 1,
+    "words": 22527,
+    "by_type": {
+      "MultipleChoice": 141,
+      "ShortAnswer": 17,
+      "Tracing": 64
+    }
+  },
+  "current_engine": {
+    "supported": [
+      "MultipleChoice de una sola respuesta"
+    ],
+    "unsupported": [
+      "MultipleChoice con varias respuestas",
+      "Tracing",
+      "ShortAnswer"
+    ],
+    "source": "interactive.js y el esquema de `interactive/manifest.json`"
+  },
+  "chapters": {
+    "async-01-futures-and-syntax": {
+      "files": 1,
+      "questions": 2
+    },
+    "async-02-concurrency-with-async": {
+      "files": 1,
+      "questions": 3
+    },
+    "async-03-more-futures": {
+      "files": 1,
+      "questions": 3
+    },
+    "async-04-streams": {
+      "files": 1,
+      "questions": 2
+    },
+    "async-05-traits-for-async": {
+      "files": 1,
+      "questions": 2
+    },
+    "ch01": {
+      "files": 3,
+      "questions": 4
+    },
+    "ch03": {
+      "files": 9,
+      "questions": 20
+    },
+    "ch04": {
+      "files": 9,
+      "questions": 31
+    },
+    "ch05": {
+      "files": 4,
+      "questions": 10
+    },
+    "ch06": {
+      "files": 4,
+      "questions": 14
+    },
+    "ch07": {
+      "files": 6,
+      "questions": 11
+    },
+    "ch08": {
+      "files": 6,
+      "questions": 17
+    },
+    "ch09": {
+      "files": 4,
+      "questions": 6
+    },
+    "ch10": {
+      "files": 6,
+      "questions": 18
+    },
+    "ch11": {
+      "files": 3,
+      "questions": 5
+    },
+    "ch13": {
+      "files": 3,
+      "questions": 9
+    },
+    "ch14": {
+      "files": 4,
+      "questions": 7
+    },
+    "ch15": {
+      "files": 6,
+      "questions": 11
+    },
+    "ch16": {
+      "files": 4,
+      "questions": 7
+    },
+    "ch17": {
+      "files": 8,
+      "questions": 19
+    },
+    "ch18": {
+      "files": 3,
+      "questions": 7
+    },
+    "ch19": {
+      "files": 5,
+      "questions": 13
+    },
+    "example-quiz": {
+      "files": 1,
+      "questions": 1
+    }
+  },
+  "placements": [
+    {
+      "quiz": "ch01-01-installation.toml",
+      "source_chapter": "ch01-01-installation.md",
+      "heading": "Working Offline with This Book",
+      "line": 173
+    },
+    {
+      "quiz": "ch01-02-hello-world.toml",
+      "source_chapter": "ch01-02-hello-world.md",
+      "heading": "Compilation and Execution",
+      "line": 212
+    },
+    {
+      "quiz": "ch01-03-hello-cargo.toml",
+      "source_chapter": "ch01-03-hello-cargo.md",
+      "heading": "Leveraging Cargo’s Conventions",
+      "line": 242
+    },
+    {
+      "quiz": "ch03-01-variables-and-mutability-sec1-variables.toml",
+      "source_chapter": "ch03-01-variables-and-mutability.md",
+      "heading": "Variables and Mutability",
+      "line": 74
+    },
+    {
+      "quiz": "ch03-01-variables-and-mutability-sec2-constants.toml",
+      "source_chapter": "ch03-01-variables-and-mutability.md",
+      "heading": "Declaring Constants",
+      "line": 126
+    },
+    {
+      "quiz": "ch03-01-variables-and-mutability-sec3-shadowing.toml",
+      "source_chapter": "ch03-01-variables-and-mutability.md",
+      "heading": "Shadowing",
+      "line": 193
+    },
+    {
+      "quiz": "ch03-02-data-types-sec1-scalar.toml",
+      "source_chapter": "ch03-02-data-types.md",
+      "heading": "The Character Type",
+      "line": 201
+    },
+    {
+      "quiz": "ch03-02-data-types-sec2-compound.toml",
+      "source_chapter": "ch03-02-data-types.md",
+      "heading": "Invalid Array Element Access",
+      "line": 395
+    },
+    {
+      "quiz": "ch03-03-functions-sec1-parameters.toml",
+      "source_chapter": "ch03-03-how-functions-work.md",
+      "heading": "Parameters",
+      "line": 101
+    },
+    {
+      "quiz": "ch03-03-functions-sec2-expressions.toml",
+      "source_chapter": "ch03-03-how-functions-work.md",
+      "heading": "Functions with Return Values",
+      "line": 256
+    },
+    {
+      "quiz": "ch03-05-control-flow-sec1-if.toml",
+      "source_chapter": "ch03-05-control-flow.md",
+      "heading": "Using `if` in a `let` Statement",
+      "line": 170
+    },
+    {
+      "quiz": "ch03-05-control-flow-sec2-loops.toml",
+      "source_chapter": "ch03-05-control-flow.md",
+      "heading": "Looping Through a Collection with `for`",
+      "line": 388
+    },
+    {
+      "quiz": "ch04-01-ownership-sec1-stackheap.toml",
+      "source_chapter": "ch04-01-what-is-ownership.md",
+      "heading": "}",
+      "line": 174
+    },
+    {
+      "quiz": "ch04-01-ownership-sec2-moves.toml",
+      "source_chapter": "ch04-01-what-is-ownership.md",
+      "heading": "Cloning Avoids Moves",
+      "line": 324
+    },
+    {
+      "quiz": "ch04-02-references-sec1-basics.toml",
+      "source_chapter": "ch04-02-references-and-borrowing.md",
+      "heading": "}",
+      "line": 124
+    },
+    {
+      "quiz": "ch04-02-references-sec2-perms.toml",
+      "source_chapter": "ch04-02-references-and-borrowing.md",
+      "heading": "}",
+      "line": 364
+    },
+    {
+      "quiz": "ch04-02-references-sec3-safety.toml",
+      "source_chapter": "ch04-02-references-and-borrowing.md",
+      "heading": "}",
+      "line": 446
+    },
+    {
+      "quiz": "ch04-03-fixing-ownership-errors-sec1-idioms.toml",
+      "source_chapter": "ch04-03-fixing-ownership-errors.md",
+      "heading": "}",
+      "line": 145
+    },
+    {
+      "quiz": "ch04-03-fixing-ownership-errors-sec2-safety.toml",
+      "source_chapter": "ch04-03-fixing-ownership-errors.md",
+      "heading": "}",
+      "line": 449
+    },
+    {
+      "quiz": "ch04-04-slices.toml",
+      "source_chapter": "ch04-04-slices.md",
+      "heading": "Other Slices",
+      "line": 360
+    },
+    {
+      "quiz": "ch04-05-ownership-recap.toml",
+      "source_chapter": "ch04-05-ownership-recap.md",
+      "heading": "The Rest of Ownership",
+      "line": 272
+    },
+    {
+      "quiz": "ch05-01-structs.toml",
+      "source_chapter": "ch05-01-defining-structs.md",
+      "heading": "}",
+      "line": 398
+    },
+    {
+      "quiz": "ch05-02-example-structs.toml",
+      "source_chapter": "ch05-02-example-structs.md",
+      "heading": "Adding Functionality with Derived Traits",
+      "line": 247
+    },
+    {
+      "quiz": "ch05-03-method-syntax-sec1.toml",
+      "source_chapter": "ch05-03-method-syntax.md",
+      "heading": "}",
+      "line": 289
+    },
+    {
+      "quiz": "ch05-03-method-syntax-sec2.toml",
+      "source_chapter": "ch05-03-method-syntax.md",
+      "heading": "Summary",
+      "line": 662
+    },
+    {
+      "quiz": "ch06-01-defining-an-enum.toml",
+      "source_chapter": "ch06-01-defining-an-enum.md",
+      "heading": "}",
+      "line": 368
+    },
+    {
+      "quiz": "ch06-02-match.toml",
+      "source_chapter": "ch06-02-match.md",
+      "heading": "}",
+      "line": 321
+    },
+    {
+      "quiz": "ch06-03-if-let.toml",
+      "source_chapter": "ch06-03-if-let.md",
+      "heading": "Staying on the “Happy Path” with `let...else`",
+      "line": 132
+    },
+    {
+      "quiz": "ch06-04-inventory.toml",
+      "source_chapter": "ch06-04-inventory.md",
+      "heading": "The Quiz",
+      "line": 40
+    },
+    {
+      "quiz": "ch07-01-packages-and-crates.toml",
+      "source_chapter": "ch07-01-packages-and-crates.md",
+      "heading": "Packages and Crates",
+      "line": 70
+    },
+    {
+      "quiz": "ch07-02-modules.toml",
+      "source_chapter": "ch07-02-defining-modules-to-control-scope-and-privacy.md",
+      "heading": "Grouping Related Code in Modules",
+      "line": 182
+    },
+    {
+      "quiz": "ch07-03-paths-sec1.toml",
+      "source_chapter": "ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md",
+      "heading": "Exposing Paths with the `pub` Keyword",
+      "line": 200
+    },
+    {
+      "quiz": "ch07-03-paths-sec2.toml",
+      "source_chapter": "ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md",
+      "heading": "Making Structs and Enums Public",
+      "line": 293
+    },
+    {
+      "quiz": "ch07-04-use.toml",
+      "source_chapter": "ch07-04-bringing-paths-into-scope-with-the-use-keyword.md",
+      "heading": "Importing Items with the Glob Operator",
+      "line": 312
+    },
+    {
+      "quiz": "ch07-05-files.toml",
+      "source_chapter": "ch07-05-separating-modules-into-different-files.md",
+      "heading": "Separating Modules into Different Files",
+      "line": 117
+    },
+    {
+      "quiz": "ch08-01-vec-sec1.toml",
+      "source_chapter": "ch08-01-vectors.md",
+      "heading": "Iterating Over the Values in a Vector",
+      "line": 189
+    },
+    {
+      "quiz": "ch08-01-vec-sec2.toml",
+      "source_chapter": "ch08-01-vectors.md",
+      "heading": "Dropping a Vector Drops Its Elements",
+      "line": 324
+    },
+    {
+      "quiz": "ch08-02-string-sec1.toml",
+      "source_chapter": "ch08-02-strings.md",
+      "heading": "Concatenating with `+` or `format!`",
+      "line": 237
+    },
+    {
+      "quiz": "ch08-02-string-sec2.toml",
+      "source_chapter": "ch08-02-strings.md",
+      "heading": "Handling the Complexities of Strings",
+      "line": 455
+    },
+    {
+      "quiz": "ch08-03-hashmap.toml",
+      "source_chapter": "ch08-03-hash-maps.md",
+      "heading": "Hashing Functions",
+      "line": 225
+    },
+    {
+      "quiz": "ch08-04-inventory.toml",
+      "source_chapter": "ch08-04-inventory.md",
+      "heading": "Ownership Inventory #2",
+      "line": 5
+    },
+    {
+      "quiz": "ch09-01-panic.toml",
+      "source_chapter": "ch09-01-unrecoverable-errors-with-panic.md",
+      "heading": "Unrecoverable Errors with `panic!`",
+      "line": 170
+    },
+    {
+      "quiz": "ch09-02-recoverable-errors-sec1.toml",
+      "source_chapter": "ch09-02-recoverable-errors-with-result.md",
+      "heading": "Matching on Different Errors",
+      "line": 163
+    },
+    {
+      "quiz": "ch09-02-recoverable-errors-sec2.toml",
+      "source_chapter": "ch09-02-recoverable-errors-with-result.md",
+      "heading": "Where to Use the `?` Operator",
+      "line": 546
+    },
+    {
+      "quiz": "ch09-03-panic-or-not.toml",
+      "source_chapter": "ch09-03-to-panic-or-not-to-panic.md",
+      "heading": "Custom Types for Validation",
+      "line": 221
+    },
+    {
+      "quiz": "ch10-01-generics.toml",
+      "source_chapter": "ch10-01-syntax.md",
+      "heading": "Performance of Code Using Generics",
+      "line": 326
+    },
+    {
+      "quiz": "ch10-02-traits-sec1.toml",
+      "source_chapter": "ch10-02-traits.md",
+      "heading": "Using Default Implementations",
+      "line": 197
+    },
+    {
+      "quiz": "ch10-02-traits-sec2.toml",
+      "source_chapter": "ch10-02-traits.md",
+      "heading": "Using Trait Bounds to Conditionally Implement Methods",
+      "line": 405
+    },
+    {
+      "quiz": "ch10-03-lifetimes-sec1.toml",
+      "source_chapter": "ch10-03-lifetime-syntax.md",
+      "heading": "In Function Signatures",
+      "line": 324
+    },
+    {
+      "quiz": "ch10-03-lifetimes-sec2.toml",
+      "source_chapter": "ch10-03-lifetime-syntax.md",
+      "heading": "Generic Type Parameters, Trait Bounds, and Lifetimes",
+      "line": 634
+    },
+    {
+      "quiz": "ch10-04-inventory.toml",
+      "source_chapter": "ch10-04-inventory.md",
+      "heading": "Ownership Inventory #3",
+      "line": 5
+    },
+    {
+      "quiz": "ch11-01-writing-tests.toml",
+      "source_chapter": "ch11-01-writing-tests.md",
+      "heading": "Using `Result<T, E>` in Tests",
+      "line": 549
+    },
+    {
+      "quiz": "ch11-02-running-tests.toml",
+      "source_chapter": "ch11-02-running-tests.md",
+      "heading": "Ignoring Tests Unless Specifically Requested",
+      "line": 190
+    },
+    {
+      "quiz": "ch11-03-test-organization.toml",
+      "source_chapter": "ch11-03-test-organization.md",
+      "heading": "Summary",
+      "line": 264
+    },
+    {
+      "quiz": "ch13-01-closures-sec1.toml",
+      "source_chapter": "ch13-01-closures.md",
+      "heading": "Inferring and Annotating Closure Types",
+      "line": 176
+    },
+    {
+      "quiz": "ch13-01-closures-sec2.toml",
+      "source_chapter": "ch13-01-closures.md",
+      "heading": "Moving Captured Values Out of Closures",
+      "line": 430
+    },
+    {
+      "quiz": "ch13-02-iterators.toml",
+      "source_chapter": "ch13-02-iterators.md",
+      "heading": "Closures That Capture Their Environment",
+      "line": 231
+    },
+    {
+      "quiz": "ch14-01-release-profiles.toml",
+      "source_chapter": "ch14-01-release-profiles.md",
+      "heading": "Customizing Builds with Release Profiles",
+      "line": 77
+    },
+    {
+      "quiz": "ch14-02-publishing-to-crates-io-sec1.toml",
+      "source_chapter": "ch14-02-publishing-to-crates-io.md",
+      "heading": "Contained Item Comments",
+      "line": 148
+    },
+    {
+      "quiz": "ch14-02-publishing-to-crates-io-sec2.toml",
+      "source_chapter": "ch14-02-publishing-to-crates-io.md",
+      "heading": "Deprecating Versions from Crates.io",
+      "line": 482
+    },
+    {
+      "quiz": "ch14-03-cargo-workspaces.toml",
+      "source_chapter": "ch14-03-cargo-workspaces.md",
+      "heading": "Adding a Test to a Workspace",
+      "line": 398
+    },
+    {
+      "quiz": "ch15-01-box.toml",
+      "source_chapter": "ch15-01-box.md",
+      "heading": "Getting a Recursive Type with a Known Size",
+      "line": 263
+    },
+    {
+      "quiz": "ch15-02-deref.toml",
+      "source_chapter": "ch15-02-deref.md",
+      "heading": "Handling Deref Coercion with Mutable References",
+      "line": 311
+    },
+    {
+      "quiz": "ch15-03-drop.toml",
+      "source_chapter": "ch15-03-drop.md",
+      "heading": "Running Code on Cleanup with the `Drop` Trait",
+      "line": 148
+    },
+    {
+      "quiz": "ch15-04-rc.toml",
+      "source_chapter": "ch15-04-rc.md",
+      "heading": "Cloning to Increase the Reference Count",
+      "line": 176
+    },
+    {
+      "quiz": "ch15-05-interior-mutability.toml",
+      "source_chapter": "ch15-05-interior-mutability.md",
+      "heading": "Allowing Multiple Owners of Mutable Data",
+      "line": 360
+    },
+    {
+      "quiz": "ch15-06-reference-cycles.toml",
+      "source_chapter": "ch15-06-reference-cycles.md",
+      "heading": "Summary",
+      "line": 323
+    },
+    {
+      "quiz": "ch16-01-threads.toml",
+      "source_chapter": "ch16-01-threads.md",
+      "heading": "Using `move` Closures with Threads",
+      "line": 284
+    },
+    {
+      "quiz": "ch16-02-message-passing.toml",
+      "source_chapter": "ch16-02-message-passing.md",
+      "heading": "Creating Multiple Producers",
+      "line": 269
+    },
+    {
+      "quiz": "ch16-03-shared-state.toml",
+      "source_chapter": "ch16-03-shared-state.md",
+      "heading": "Comparing `RefCell<T>`/`Rc<T>` and `Mutex<T>`/`Arc<T>`",
+      "line": 255
+    },
+    {
+      "quiz": "ch16-04-extensible-concurrency-send-and-sync.toml",
+      "source_chapter": "ch16-04-extensible-concurrency-sync-and-send.md",
+      "heading": "Summary",
+      "line": 105
+    },
+    {
+      "quiz": "async-01-futures-and-syntax.toml",
+      "source_chapter": "ch17-01-futures-and-syntax.md",
+      "heading": "Racing Two URLs Against Each Other Concurrently",
+      "line": 396
+    },
+    {
+      "quiz": "async-02-concurrency-with-async.toml",
+      "source_chapter": "ch17-02-concurrency-with-async.md",
+      "heading": "Joining a Number of Futures with the `join!` Macro",
+      "line": 416
+    },
+    {
+      "quiz": "async-03-more-futures.toml",
+      "source_chapter": "ch17-03-more-futures.md",
+      "heading": "Building Our Own Async Abstractions",
+      "line": 249
+    },
+    {
+      "quiz": "async-04-streams.toml",
+      "source_chapter": "ch17-04-streams.md",
+      "heading": "Streams: Futures in Sequence",
+      "line": 111
+    },
+    {
+      "quiz": "async-05-traits-for-async.toml",
+      "source_chapter": "ch17-05-traits-for-async.md",
+      "heading": "The `Stream` Trait",
+      "line": 535
+    },
+    {
+      "quiz": "ch17-01-what-is-oo.toml",
+      "source_chapter": "ch18-01-what-is-oo.md",
+      "heading": "Inheritance as a Type System and as Code Sharing",
+      "line": 151
+    },
+    {
+      "quiz": "ch17-02-trait-objects.toml",
+      "source_chapter": "ch18-02-trait-objects.md",
+      "heading": "Performing Dynamic Dispatch",
+      "line": 342
+    },
+    {
+      "quiz": "ch17-03-oo-design-patterns.toml",
+      "source_chapter": "ch18-03-oo-design-patterns.md",
+      "heading": "Summary",
+      "line": 545
+    },
+    {
+      "quiz": "ch17-04-inventory.toml",
+      "source_chapter": "ch18-04-inventory.md",
+      "heading": "Ownership Inventory #4",
+      "line": 5
+    },
+    {
+      "quiz": "ch17-05-design-challenge-references.toml",
+      "source_chapter": "ch18-05-design-challenge.md",
+      "heading": "References",
+      "line": 74
+    },
+    {
+      "quiz": "ch17-05-design-challenge-trait-trees.toml",
+      "source_chapter": "ch18-05-design-challenge.md",
+      "heading": "Trait Trees",
+      "line": 85
+    },
+    {
+      "quiz": "ch17-05-design-challenge-dispatch.toml",
+      "source_chapter": "ch18-05-design-challenge.md",
+      "heading": "Dispatch",
+      "line": 94
+    },
+    {
+      "quiz": "ch17-05-design-challenge-intermediates.toml",
+      "source_chapter": "ch18-05-design-challenge.md",
+      "heading": "Intermediates",
+      "line": 104
+    },
+    {
+      "quiz": "ch18-01-all-the-places-for-patterns.toml",
+      "source_chapter": "ch19-01-all-the-places-for-patterns.md",
+      "heading": "Function Parameters",
+      "line": 266
+    },
+    {
+      "quiz": "ch18-02-refutability.toml",
+      "source_chapter": "ch19-02-refutability.md",
+      "heading": "Refutability: Whether a Pattern Might Fail to Match",
+      "line": 99
+    },
+    {
+      "quiz": "ch18-03-pattern-syntax.toml",
+      "source_chapter": "ch19-03-pattern-syntax.md",
+      "heading": "Using `@` Bindings",
+      "line": 629
+    },
+    {
+      "quiz": "ch19-01-unsafe-rust.toml",
+      "source_chapter": "ch20-01-unsafe-rust.md",
+      "heading": "Using Unsafe Code Correctly",
+      "line": 562
+    },
+    {
+      "quiz": "ch19-03-advanced-traits.toml",
+      "source_chapter": "ch20-02-advanced-traits.md",
+      "heading": "Implementing External Traits with the Newtype Pattern",
+      "line": 478
+    },
+    {
+      "quiz": "ch19-04-advanced-types.toml",
+      "source_chapter": "ch20-03-advanced-types.md",
+      "heading": "Dynamically Sized Types and the `Sized` Trait",
+      "line": 299
+    },
+    {
+      "quiz": "ch19-05-advanced-functions-and-closures.toml",
+      "source_chapter": "ch20-04-advanced-functions-and-closures.md",
+      "heading": "Returning Closures",
+      "line": 174
+    },
+    {
+      "quiz": "ch19-06-macros.toml",
+      "source_chapter": "ch20-05-macros.md",
+      "heading": "[proc_macro]",
+      "line": 512
+    },
+    {
+      "quiz": "example-quiz.toml",
+      "source_chapter": "experiment-intro.md",
+      "heading": "Interactive Mechanics",
+      "line": 18
+    }
+  ],
+  "files": [
+    {
+      "file": "async-01-futures-and-syntax.toml",
+      "sha256": "87cc0d5993a66c9af5c80d7eb1b116ab0185152e35e1a929df9fb00b6e71e69f",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 233,
+      "source_chapters": [
+        "ch17-01-futures-and-syntax.md"
+      ],
+      "our_source": [
+        "ch17-01-futures-and-syntax.md"
+      ],
+      "question_ids": [
+        "de2a5023-dd5c-412e-8425-c8ed638f18f0",
+        "9c000322-464b-4d34-9e30-55591f9283d2"
+      ]
+    },
+    {
+      "file": "async-02-concurrency-with-async.toml",
+      "sha256": "300541d12fe9cb8029a0d3d64a34b128764aba86d4ef7a93c59d50fde1eb54d5",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 3
+      },
+      "multi_select": 2,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 333,
+      "source_chapters": [
+        "ch17-02-concurrency-with-async.md"
+      ],
+      "our_source": [
+        "ch17-02-concurrency-with-async.md"
+      ],
+      "question_ids": [
+        "8f62c158-525a-43a2-aa6a-0cc106cada10",
+        "4b28f13e-9781-4d29-b886-7639fa527f36",
+        "e23b7c48-3780-44e7-8ea4-df35032548a1"
+      ]
+    },
+    {
+      "file": "async-03-more-futures.toml",
+      "sha256": "e92ace0608f7ac5da70ae2e21501ab3aa840a4904e3734db69707f91e538e232",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 3
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 332,
+      "source_chapters": [
+        "ch17-03-more-futures.md"
+      ],
+      "our_source": [
+        "ch17-03-more-futures.md"
+      ],
+      "question_ids": [
+        "68680e2e-7a9f-4cee-8080-70e57fe5a2b3",
+        "b42a9c5b-bfe7-4d6f-967a-f8ff2a6faa0d",
+        "7da21e95-8e03-412b-8c4d-90ccfc8c6802"
+      ]
+    },
+    {
+      "file": "async-04-streams.toml",
+      "sha256": "4c3932652a6979e573857070c708de729642d62fab66d37abca84af6019cac8b",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 2
+      },
+      "multi_select": 1,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 110,
+      "source_chapters": [
+        "ch17-04-streams.md"
+      ],
+      "our_source": [
+        "ch17-04-streams.md"
+      ],
+      "question_ids": [
+        "f94a87f0-a4d6-4cd6-bcee-dfcc606f8ec2",
+        "84452eff-13df-4fcb-91ea-1f504d5bfaf0"
+      ]
+    },
+    {
+      "file": "async-05-traits-for-async.toml",
+      "sha256": "4c48a8f828087de0271df8169a310e4c9ee9a2d4f10a6176475723061c2bba16",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 261,
+      "source_chapters": [
+        "ch17-05-traits-for-async.md"
+      ],
+      "our_source": [
+        "ch17-05-traits-for-async.md"
+      ],
+      "question_ids": [
+        "c4d90f3c-7286-4272-921c-241b266e9f91",
+        "bc8b4acb-d111-4fec-b89a-e5d1bc77c8f2"
+      ]
+    },
+    {
+      "file": "ch01-01-installation.toml",
+      "sha256": "e0e3213a78e2674daa082bc575557822e25d0a329fdd285dfa7fdcb121fcae6f",
+      "questions": 1,
+      "types": {
+        "ShortAnswer": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 32,
+      "source_chapters": [
+        "ch01-01-installation.md"
+      ],
+      "our_source": [
+        "ch01-01-installation.md"
+      ],
+      "question_ids": [
+        "6286342a-84c1-47c5-bfd2-f34b51df813c"
+      ]
+    },
+    {
+      "file": "ch01-02-hello-world.toml",
+      "sha256": "9fa4f1f60dc493e6642ffbd5e60d10b9c41a201f74c2ebd8c02b7df747d626db",
+      "questions": 2,
+      "types": {
+        "ShortAnswer": 1,
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 117,
+      "source_chapters": [
+        "ch01-02-hello-world.md"
+      ],
+      "our_source": [
+        "ch01-02-hello-world.md"
+      ],
+      "question_ids": [
+        "87c3b09e-84d3-49d7-8680-0b2d068a7fc5",
+        "0d78d302-eb3d-4ac7-a1ac-f2d661810744"
+      ]
+    },
+    {
+      "file": "ch01-03-hello-cargo.toml",
+      "sha256": "0aa4fedbad503b8fa774e977653307fbd5c699d4e3984efef77bd0c7648dee00",
+      "questions": 1,
+      "types": {
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 80,
+      "source_chapters": [
+        "ch01-03-hello-cargo.md"
+      ],
+      "our_source": [
+        "ch01-03-hello-cargo.md"
+      ],
+      "question_ids": [
+        "c1b7cc2e-b5fb-4b67-b0bb-600d82931f08"
+      ]
+    },
+    {
+      "file": "ch03-01-variables-and-mutability-sec1-variables.toml",
+      "sha256": "a812bfc4b3d0da31790a1f61cb9ef53a4efd8fde1dca5bba889d18310bfb7e0a",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 1,
+        "ShortAnswer": 1,
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 119,
+      "source_chapters": [
+        "ch03-01-variables-and-mutability.md"
+      ],
+      "our_source": [
+        "ch03-01-variables-and-mutability.md"
+      ],
+      "question_ids": [
+        "8bd8d8bc-e61e-48c7-ba78-0c89339e5995",
+        "dcf53c67-b3c9-4c54-8da0-90749cc669e8",
+        "77f9f143-45a6-4f08-bd87-72bc50c00693"
+      ]
+    },
+    {
+      "file": "ch03-01-variables-and-mutability-sec2-constants.toml",
+      "sha256": "954dc0ea6703e5975729a158e29329dc9497c78d673dc7ea1b7fe6b1a68567b2",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 106,
+      "source_chapters": [
+        "ch03-01-variables-and-mutability.md"
+      ],
+      "our_source": [
+        "ch03-01-variables-and-mutability.md"
+      ],
+      "question_ids": [
+        "a48e524e-852c-400c-ae68-5c76a6761596",
+        "d209784f-cc52-4451-8049-ad204e89d587"
+      ]
+    },
+    {
+      "file": "ch03-01-variables-and-mutability-sec3-shadowing.toml",
+      "sha256": "ce9dffb4661c406ff72d9ba0dc225f5efdb4e76311c3e0d276e1c4581d8e4374",
+      "questions": 2,
+      "types": {
+        "Tracing": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 75,
+      "source_chapters": [
+        "ch03-01-variables-and-mutability.md"
+      ],
+      "our_source": [
+        "ch03-01-variables-and-mutability.md"
+      ],
+      "question_ids": [
+        "dca33d34-6294-43f4-9267-fd62d7dce993",
+        "15b9d091-3b09-49fe-a472-ba6c0f69e4e0"
+      ]
+    },
+    {
+      "file": "ch03-02-data-types-sec1-scalar.toml",
+      "sha256": "a0a8b3dbf51d3496d6aafa8ffbde83947a513623a76a4d5d74a4ff8a33f87373",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 2,
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 103,
+      "source_chapters": [
+        "ch03-02-data-types.md"
+      ],
+      "our_source": [
+        "ch03-02-data-types.md"
+      ],
+      "question_ids": [
+        "e582f00a-2f28-46e4-ae1b-77fd223cca4f",
+        "3a92246b-a43c-4658-980b-335d7632ddcb",
+        "9bcac1a1-d2df-4a51-b399-7fd8a6042cc2"
+      ]
+    },
+    {
+      "file": "ch03-02-data-types-sec2-compound.toml",
+      "sha256": "f7324c3c90cf715745cb569efc5c8b5b887df2c91374c68dee6f5cce3bdf5cd9",
+      "questions": 2,
+      "types": {
+        "Tracing": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 114,
+      "source_chapters": [
+        "ch03-02-data-types.md"
+      ],
+      "our_source": [
+        "ch03-02-data-types.md"
+      ],
+      "question_ids": [
+        "30212501-00d5-4ef6-838f-3df5112ee7ed",
+        "4e632a23-24cc-4c29-8935-cf6b62c3764b"
+      ]
+    },
+    {
+      "file": "ch03-03-functions-sec1-parameters.toml",
+      "sha256": "656335ed31d8ade68dc13c882a6a431cf0b536aef954d85e5d3814c47edf75c7",
+      "questions": 2,
+      "types": {
+        "ShortAnswer": 1,
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 30,
+      "source_chapters": [
+        "ch03-03-how-functions-work.md"
+      ],
+      "our_source": [
+        "ch03-03-how-functions-work.md"
+      ],
+      "question_ids": [
+        "8e2d2cd0-48d4-4901-a8c5-c994fb318014",
+        "bbcac2a0-dec8-4b3b-88fd-37880e804259"
+      ]
+    },
+    {
+      "file": "ch03-03-functions-sec2-expressions.toml",
+      "sha256": "025f9f1dafeed27f956366c87699f293cedc65a7dde13c5c25a8b700d1716769",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 80,
+      "source_chapters": [
+        "ch03-03-how-functions-work.md"
+      ],
+      "our_source": [
+        "ch03-03-how-functions-work.md"
+      ],
+      "question_ids": [
+        "e816708d-b0eb-4506-8c33-6ea0df69f14f",
+        "42671602-ada3-4943-aa73-28aebcfe5011"
+      ]
+    },
+    {
+      "file": "ch03-05-control-flow-sec1-if.toml",
+      "sha256": "3cd2a59af3bdaf77a421bd1589a5c65b3891410cda7625b969e4f47fce45a426",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 155,
+      "source_chapters": [
+        "ch03-05-control-flow.md"
+      ],
+      "our_source": [
+        "ch03-05-control-flow.md"
+      ],
+      "question_ids": [
+        "5ae11501-25d9-4b94-8e88-aa1c2122779f",
+        "4e07358c-b318-49cb-8210-fbed7ed50e23"
+      ]
+    },
+    {
+      "file": "ch03-05-control-flow-sec2-loops.toml",
+      "sha256": "e759559960216d70fd904318ee3a177347f092a30a943367e109e4465d5fae57",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 119,
+      "source_chapters": [
+        "ch03-05-control-flow.md"
+      ],
+      "our_source": [
+        "ch03-05-control-flow.md"
+      ],
+      "question_ids": [
+        "c5b27431-c318-4243-9621-cadacb737f5a",
+        "46a52842-d4eb-4dc9-8885-f31a2f2f59b4"
+      ]
+    },
+    {
+      "file": "ch04-01-ownership-sec1-stackheap.toml",
+      "sha256": "2fbd6ca9fe7d747fa99235a1a35a197311ef3451644bcb1a81914160a272ac2b",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "ShortAnswer": 1
+      },
+      "multi_select": 0,
+      "aquascope": 1,
+      "brown_permission_syntax": 0,
+      "words": 213,
+      "source_chapters": [
+        "ch04-01-what-is-ownership.md"
+      ],
+      "our_source": [
+        "ch04-01-what-is-ownership.md"
+      ],
+      "question_ids": [
+        "5d774a01-8604-4386-8d81-498496ccd96c",
+        "4c953b2d-65bf-4dab-bbbb-14c9b15a690e"
+      ]
+    },
+    {
+      "file": "ch04-01-ownership-sec2-moves.toml",
+      "sha256": "7458ec69793b4741d38bdf20987668d6d11a364913c4e3f0f98feda7279ba312",
+      "questions": 4,
+      "types": {
+        "MultipleChoice": 2,
+        "Tracing": 2
+      },
+      "multi_select": 1,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 433,
+      "source_chapters": [
+        "ch04-01-what-is-ownership.md"
+      ],
+      "our_source": [
+        "ch04-01-what-is-ownership.md"
+      ],
+      "question_ids": [
+        "889ca9ac-0f4b-4abf-82c4-be9cd4d4f7ad",
+        "94425a4e-043e-47f8-9fba-c5b09fb60aa3",
+        "c00e3638-861b-4f9e-a55c-bfb67af79280",
+        "f7d67c11-60bb-4d92-8cc2-8ce82cf4c974"
+      ]
+    },
+    {
+      "file": "ch04-02-references-sec1-basics.toml",
+      "sha256": "5ae285a3b1469e8a169b99e6bec7ca48930a1762c3078db09423027c16e83394",
+      "questions": 2,
+      "types": {
+        "ShortAnswer": 1,
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 2,
+      "brown_permission_syntax": 0,
+      "words": 223,
+      "source_chapters": [
+        "ch04-02-references-and-borrowing.md"
+      ],
+      "our_source": [
+        "ch04-02-references-and-borrowing.md"
+      ],
+      "question_ids": [
+        "0b8dbb4f-7c56-4b6e-8358-95c7b46f90c3",
+        "7cf19153-3647-4afc-953a-f9392ddb96fb"
+      ]
+    },
+    {
+      "file": "ch04-02-references-sec2-perms.toml",
+      "sha256": "a227a310352e932c411760ef2adf72732f763fbe63d8fcf1ee84466918116d94",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 3
+      },
+      "multi_select": 1,
+      "aquascope": 3,
+      "brown_permission_syntax": 0,
+      "words": 377,
+      "source_chapters": [
+        "ch04-02-references-and-borrowing.md"
+      ],
+      "our_source": [
+        "ch04-02-references-and-borrowing.md"
+      ],
+      "question_ids": [
+        "2e273ac2-6f06-4c19-a831-1d44eed89323",
+        "b431f43e-9a6f-4715-ae88-8896fca6ff3b",
+        "652e596c-7cc9-42e6-a7f8-701879cd9a2b"
+      ]
+    },
+    {
+      "file": "ch04-02-references-sec3-safety.toml",
+      "sha256": "93807acd8c5d0b45234329745097033eb69b31ec456e624383d10391507710db",
+      "questions": 3,
+      "types": {
+        "Tracing": 2,
+        "MultipleChoice": 1
+      },
+      "multi_select": 1,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 412,
+      "source_chapters": [
+        "ch04-02-references-and-borrowing.md"
+      ],
+      "our_source": [
+        "ch04-02-references-and-borrowing.md"
+      ],
+      "question_ids": [
+        "5080616f-6f4c-43f7-aa3a-8b23f2798937",
+        "e9846c5d-1254-4420-9986-dae4af86b9af",
+        "80f6bcd6-b74a-4da3-a014-d423c82ce405"
+      ]
+    },
+    {
+      "file": "ch04-03-fixing-ownership-errors-sec1-idioms.toml",
+      "sha256": "f65814ce5d8dd83ec976c388dad13a2fc9da7ee76ca5295e3f21a9724f5e8430",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 3
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 545,
+      "source_chapters": [
+        "ch04-03-fixing-ownership-errors.md"
+      ],
+      "our_source": [],
+      "question_ids": [
+        "8c9f9173-c5ba-4914-9cfa-e3432f8414e1",
+        "e6bc84ef-069c-4d1d-99ec-69b13492569c",
+        "8020e4a2-f0b4-4eae-90ac-a87712d9d00b"
+      ]
+    },
+    {
+      "file": "ch04-03-fixing-ownership-errors-sec2-safety.toml",
+      "sha256": "d2ee33de748d8c4b4351a0c0e6e7755293169440b298d12dc128071273896e87",
+      "questions": 5,
+      "types": {
+        "MultipleChoice": 4,
+        "Tracing": 1
+      },
+      "multi_select": 1,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 667,
+      "source_chapters": [
+        "ch04-03-fixing-ownership-errors.md"
+      ],
+      "our_source": [],
+      "question_ids": [
+        "cbe8ef63-4f7e-45fd-b11f-e6eba40587b0",
+        "512e1ec0-cd7b-4a90-949b-d7b08b4009a8",
+        "1e31e163-5bd4-4385-b222-33c19058bf6a",
+        "4df75888-2cd5-4259-8629-46a307429fd0",
+        "1f48fda5-afc6-440b-a9aa-53dc8d54efaa"
+      ]
+    },
+    {
+      "file": "ch04-04-slices.toml",
+      "sha256": "c4f5d63a9823777eb772648b72f9f2584c265b30c708933c792755a6982b9d38",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 244,
+      "source_chapters": [
+        "ch04-04-slices.md"
+      ],
+      "our_source": [],
+      "question_ids": [
+        "7fbda6e4-dca7-458e-ab52-fab03181f90b",
+        "adcfc154-03bd-470a-bacb-b3cad97cfc7f"
+      ]
+    },
+    {
+      "file": "ch04-05-ownership-recap.toml",
+      "sha256": "09070b810e8c1156583f0eeb9d7239f511b25a5c3ff8b06450769cc9f5bc7640",
+      "questions": 7,
+      "types": {
+        "MultipleChoice": 7
+      },
+      "multi_select": 1,
+      "aquascope": 1,
+      "brown_permission_syntax": 1,
+      "words": 929,
+      "source_chapters": [
+        "ch04-05-ownership-recap.md"
+      ],
+      "our_source": [],
+      "question_ids": [
+        "1ec0098c-c5dc-46de-a889-b6659c0af757",
+        "f8ca5ab2-0e5d-4c0d-bca2-99e6763ba9c5",
+        "868a4edf-16f0-4191-8aed-835c812b8b25",
+        "ba32e57a-e5f2-42e4-8cfd-eb265990c690",
+        "3a5f5de5-23a9-49fb-bdb4-acc9c3fbb4a6",
+        "208e0e38-a706-4d96-9809-f0e12f574136",
+        "dcfd54f8-7fe6-4483-aefd-ea95ba5b5eb0"
+      ]
+    },
+    {
+      "file": "ch05-01-structs.toml",
+      "sha256": "da36e5758d64c23e816a2301482557d9975218d5c8d15cb9d0107491eb4d1bcd",
+      "questions": 2,
+      "types": {
+        "Tracing": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 132,
+      "source_chapters": [
+        "ch05-01-defining-structs.md"
+      ],
+      "our_source": [
+        "ch05-01-defining-structs.md"
+      ],
+      "question_ids": [
+        "bba8893d-f59f-492a-b639-ea04a5c8093b",
+        "77ef68d6-ee7f-4642-8817-73b846c46b2b"
+      ]
+    },
+    {
+      "file": "ch05-02-example-structs.toml",
+      "sha256": "563902fad7ceb3efa0b6ddff0f968e086f23b58944a98dc78cf4979245ef0ceb",
+      "questions": 2,
+      "types": {
+        "Tracing": 1,
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 138,
+      "source_chapters": [
+        "ch05-02-example-structs.md"
+      ],
+      "our_source": [
+        "ch05-02-example-structs.md"
+      ],
+      "question_ids": [
+        "f0ec64fa-262f-4819-8379-acad7aaf8be2",
+        "9ce4156e-4112-4101-a2c7-51758ceca639"
+      ]
+    },
+    {
+      "file": "ch05-03-method-syntax-sec1.toml",
+      "sha256": "35daebcbda9e3cc6a3bb7d6c8338d733edb68a07b4c0fb22914451c947510358",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 94,
+      "source_chapters": [
+        "ch05-03-method-syntax.md"
+      ],
+      "our_source": [
+        "ch05-03-method-syntax.md"
+      ],
+      "question_ids": [
+        "ae4e06f6-5fdc-43d9-929c-85eba3559a82",
+        "a506f97d-2b51-4517-bc4d-f69764093c71"
+      ]
+    },
+    {
+      "file": "ch05-03-method-syntax-sec2.toml",
+      "sha256": "7c9ad388304aed67c776bb0e9927109a22852ffd3848ed4ed93082305e061c29",
+      "questions": 4,
+      "types": {
+        "MultipleChoice": 2,
+        "Tracing": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 335,
+      "source_chapters": [
+        "ch05-03-method-syntax.md"
+      ],
+      "our_source": [
+        "ch05-03-method-syntax.md"
+      ],
+      "question_ids": [
+        "97781ca8-ad58-449c-9769-e20b9d2e42a6",
+        "35a75881-eb08-486c-92b3-413ab512138a",
+        "03a0a1ec-8ce6-40f2-b8b7-6dd5402aeb7d",
+        "be7be598-8a31-4c1a-9171-4ff90f512430"
+      ]
+    },
+    {
+      "file": "ch06-01-defining-an-enum.toml",
+      "sha256": "1c54e409836c54adfde149ab77b2df2fdab1815af8759ef09343fbe45e4bc3ca",
+      "questions": 2,
+      "types": {
+        "Tracing": 1,
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 211,
+      "source_chapters": [
+        "ch06-01-defining-an-enum.md"
+      ],
+      "our_source": [
+        "ch06-01-defining-an-enum.md"
+      ],
+      "question_ids": [
+        "770f09d3-110d-4505-b41a-2af422198d59",
+        "6226be11-31c3-4cac-b97c-515514a70af2"
+      ]
+    },
+    {
+      "file": "ch06-02-match.toml",
+      "sha256": "8f815aa21269863a405bd5dc5984801a9e66a053c18e256f2459b5768e70faa4",
+      "questions": 4,
+      "types": {
+        "Tracing": 2,
+        "MultipleChoice": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 343,
+      "source_chapters": [
+        "ch06-02-match.md"
+      ],
+      "our_source": [
+        "ch06-02-match.md"
+      ],
+      "question_ids": [
+        "5b6e4016-c089-4cb3-96a7-ca9f88694488",
+        "f7c361e0-733a-4d48-9809-736e3c1e2b67",
+        "1e4f082c-ffa4-4d33-8726-2dbcd72e1aa2",
+        "6e012d34-5c59-443e-85d9-385f0d7dee13"
+      ]
+    },
+    {
+      "file": "ch06-03-if-let.toml",
+      "sha256": "a406d771cb590a26db54d009dfcd611e084c0c19743f937316b48935c31fd1b1",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 122,
+      "source_chapters": [
+        "ch06-03-if-let.md"
+      ],
+      "our_source": [
+        "ch06-03-if-let.md"
+      ],
+      "question_ids": [
+        "b2e05b2a-1f98-4498-9a9b-e1e358adf476",
+        "fe17286b-67ed-43a7-a1df-10afee7921cc"
+      ]
+    },
+    {
+      "file": "ch06-04-inventory.toml",
+      "sha256": "81e2db1b9a50abcbd67e513e0aa9d6c9f96c6e45333255766963f3aa018c8701",
+      "questions": 6,
+      "types": {
+        "MultipleChoice": 6
+      },
+      "multi_select": 2,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 1192,
+      "source_chapters": [
+        "ch06-04-inventory.md"
+      ],
+      "our_source": [],
+      "question_ids": [
+        "6e5e193e-579d-4a46-aae4-d35336b77b68",
+        "44a2eb01-b49a-497b-a9d2-207814d1db1e",
+        "815ae4cd-0f23-4da5-9dc2-0e81c664cc28",
+        "1f4e5c06-ecdf-481d-9cae-8a25dafe9cfd",
+        "989670b2-b038-47c4-9975-a93d6ee193e5",
+        "3a8d5bb8-a204-43e6-b50a-d17c803dbe37"
+      ]
+    },
+    {
+      "file": "ch07-01-packages-and-crates.toml",
+      "sha256": "3f93754da7495b58278aad1bc7e48ec43e9537be469defbca340de50672c6e3b",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "ShortAnswer": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 144,
+      "source_chapters": [
+        "ch07-01-packages-and-crates.md"
+      ],
+      "our_source": [
+        "ch07-01-packages-and-crates.md"
+      ],
+      "question_ids": [
+        "904a0808-22d1-45e5-9611-cf143babbc41",
+        "d45c7cbe-6089-40b9-843c-fbb9ff48ca49"
+      ]
+    },
+    {
+      "file": "ch07-02-modules.toml",
+      "sha256": "ff17ddf990c7937797ac14d0d980bf7ebbd146cbc2e51075198e428ed855a5f3",
+      "questions": 1,
+      "types": {
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 73,
+      "source_chapters": [
+        "ch07-02-defining-modules-to-control-scope-and-privacy.md"
+      ],
+      "our_source": [
+        "ch07-02-defining-modules-to-control-scope-and-privacy.md"
+      ],
+      "question_ids": [
+        "23c95879-aae2-4121-bf89-21278f7b6ec6"
+      ]
+    },
+    {
+      "file": "ch07-03-paths-sec1.toml",
+      "sha256": "6e5b0ff41741b164d16b30134e21f8646b39d46963446b5bb746095f32fb8e4a",
+      "questions": 3,
+      "types": {
+        "ShortAnswer": 1,
+        "Tracing": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 119,
+      "source_chapters": [
+        "ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md"
+      ],
+      "our_source": [
+        "ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md"
+      ],
+      "question_ids": [
+        "4e18f340-e336-43c5-9a95-79dec1f49945",
+        "256d0ce2-da89-4b44-94da-177634fc633a",
+        "5e78e2e4-81dc-42b2-8527-f08b5117982f"
+      ]
+    },
+    {
+      "file": "ch07-03-paths-sec2.toml",
+      "sha256": "f587b4d8a9294a8df6bd2119564411a31a8eb338a1a03b1d6763f413c4ef5658",
+      "questions": 2,
+      "types": {
+        "Tracing": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 192,
+      "source_chapters": [
+        "ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md"
+      ],
+      "our_source": [
+        "ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md"
+      ],
+      "question_ids": [
+        "8ef2f170-71d9-4f17-a688-b99d8c8072a8",
+        "153b12b3-4fbc-449c-99a6-7a2cd469df0f"
+      ]
+    },
+    {
+      "file": "ch07-04-use.toml",
+      "sha256": "bda44b5c727fdbc556e529eabda7285f49a9082bc46a52e88459afb38f3f31d0",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "ShortAnswer": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 207,
+      "source_chapters": [
+        "ch07-04-bringing-paths-into-scope-with-the-use-keyword.md"
+      ],
+      "our_source": [
+        "ch07-04-bringing-paths-into-scope-with-the-use-keyword.md"
+      ],
+      "question_ids": [
+        "a162c2c8-aadf-4963-a997-02a1035f2459",
+        "eccc2099-9880-4628-8474-f1d55e2a4a4a"
+      ]
+    },
+    {
+      "file": "ch07-05-files.toml",
+      "sha256": "7ccd09aaedbc6a3534e7f21f7c39256aa67c114459cc7f6fc89f9cdaf7328b7f",
+      "questions": 1,
+      "types": {
+        "ShortAnswer": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 111,
+      "source_chapters": [
+        "ch07-05-separating-modules-into-different-files.md"
+      ],
+      "our_source": [
+        "ch07-05-separating-modules-into-different-files.md"
+      ],
+      "question_ids": [
+        "6a94bc90-6cc5-4a47-838c-596d3747b7e4"
+      ]
+    },
+    {
+      "file": "ch08-01-vec-sec1.toml",
+      "sha256": "e911e3eed27f4959a9b10e74b4c23493ac215d08cce1418698f40279ec737645",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 1,
+        "Tracing": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 203,
+      "source_chapters": [
+        "ch08-01-vectors.md"
+      ],
+      "our_source": [
+        "ch08-01-vectors.md"
+      ],
+      "question_ids": [
+        "1665d1ef-961f-4451-a988-ec46121531f9",
+        "789dfffc-7556-443d-98ab-5d0a4db5c162",
+        "66270f68-3ad6-4e79-8c73-c04d2daf9792"
+      ]
+    },
+    {
+      "file": "ch08-01-vec-sec2.toml",
+      "sha256": "7c29e6b547a5e7eda75a26a79388771bf0e5f95e56defaa79443af1d0d35647a",
+      "questions": 2,
+      "types": {
+        "Tracing": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 126,
+      "source_chapters": [
+        "ch08-01-vectors.md"
+      ],
+      "our_source": [
+        "ch08-01-vectors.md"
+      ],
+      "question_ids": [
+        "5af7c045-95dc-4bd0-9318-7204732e3ed5",
+        "e8da8773-8df2-4279-8c27-b7e9eda1dddd"
+      ]
+    },
+    {
+      "file": "ch08-02-string-sec1.toml",
+      "sha256": "ab7022d5fd53c9dc39a38e2453a743b77ae4a04f86adc5d2760e2c94a1cdaffd",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "ShortAnswer": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 135,
+      "source_chapters": [
+        "ch08-02-strings.md"
+      ],
+      "our_source": [
+        "ch08-02-strings.md"
+      ],
+      "question_ids": [
+        "79942534-f414-41e6-944f-96d57905632c",
+        "f1ab2171-96f0-4380-b16d-9055a9a00415"
+      ]
+    },
+    {
+      "file": "ch08-02-string-sec2.toml",
+      "sha256": "bae06f0e144074b48b0afa4010916f01edd1e9c6d8729d812b133e32b54f2566",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 229,
+      "source_chapters": [
+        "ch08-02-strings.md"
+      ],
+      "our_source": [
+        "ch08-02-strings.md"
+      ],
+      "question_ids": [
+        "da6daf92-5b2c-4f8d-97de-6905dbc77936",
+        "9366278e-a3f5-4759-ac72-e3c7d248da44"
+      ]
+    },
+    {
+      "file": "ch08-03-hashmap.toml",
+      "sha256": "62d94d135c1ec50f76189d125fc71a9a12d83eb2d5f3cb1658ae31622ee50e5e",
+      "questions": 2,
+      "types": {
+        "Tracing": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 118,
+      "source_chapters": [
+        "ch08-03-hash-maps.md"
+      ],
+      "our_source": [
+        "ch08-03-hash-maps.md"
+      ],
+      "question_ids": [
+        "f76aba3c-2e95-428a-9366-93b03264a8b6",
+        "6028c7f5-b373-475f-ba43-553773c7b3b7"
+      ]
+    },
+    {
+      "file": "ch08-04-inventory.toml",
+      "sha256": "52fd99aa333fc0aab62e1bd1c17564ebae5b93ace5d6c1afdf91edb907dc86d5",
+      "questions": 6,
+      "types": {
+        "MultipleChoice": 6
+      },
+      "multi_select": 2,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 1351,
+      "source_chapters": [
+        "ch08-04-inventory.md"
+      ],
+      "our_source": [],
+      "question_ids": [
+        "867e5d29-c1eb-44b3-99e3-bb2325b74e44",
+        "dd1bd092-ef8d-4293-a4d6-6a59b5887e98",
+        "c7e7e1e1-2788-4dd9-9c18-436bc95b405f",
+        "fb0e3080-7cc8-4338-948e-fae693d137c8",
+        "4c703871-3cc3-483f-beb5-876bdbcd223b",
+        "380fc77f-190d-4386-9e0e-f9360bbbfd98"
+      ]
+    },
+    {
+      "file": "ch09-01-panic.toml",
+      "sha256": "0078588714e18f7777dd95f3d16db0b595537120c109870d55af9c7480cfe128",
+      "questions": 2,
+      "types": {
+        "ShortAnswer": 1,
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 112,
+      "source_chapters": [
+        "ch09-01-unrecoverable-errors-with-panic.md"
+      ],
+      "our_source": [
+        "ch09-01-unrecoverable-errors-with-panic.md"
+      ],
+      "question_ids": [
+        "18bf21e1-4e1a-4e98-861d-c7032710a8ad",
+        "23cabd75-88f5-4ff8-8bf5-4bd4d1a9e64a"
+      ]
+    },
+    {
+      "file": "ch09-02-recoverable-errors-sec1.toml",
+      "sha256": "443a9d6adf008ea279c06982697cc35cefc8aa7bcd0bd4e01fa22a305b8a7899",
+      "questions": 1,
+      "types": {
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 85,
+      "source_chapters": [
+        "ch09-02-recoverable-errors-with-result.md"
+      ],
+      "our_source": [
+        "ch09-02-recoverable-errors-with-result.md"
+      ],
+      "question_ids": [
+        "8f9e0e79-f4a7-4056-b35e-f7ae65b78888"
+      ]
+    },
+    {
+      "file": "ch09-02-recoverable-errors-sec2.toml",
+      "sha256": "14b3cea07036cb5c065464c9be61e9c1e53c289caaa64fb141510b03438166a9",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 151,
+      "source_chapters": [
+        "ch09-02-recoverable-errors-with-result.md"
+      ],
+      "our_source": [
+        "ch09-02-recoverable-errors-with-result.md"
+      ],
+      "question_ids": [
+        "91fb1ec6-fb11-4b6f-88df-dbc921a4108f",
+        "0ea46358-f560-4d3e-85d2-a1806eb7c797"
+      ]
+    },
+    {
+      "file": "ch09-03-panic-or-not.toml",
+      "sha256": "7d56a3818ae83505668896d11e8d11a55c6b5fef7093157661791b1fd81974fb",
+      "questions": 1,
+      "types": {
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 141,
+      "source_chapters": [
+        "ch09-03-to-panic-or-not-to-panic.md"
+      ],
+      "our_source": [
+        "ch09-03-to-panic-or-not-to-panic.md"
+      ],
+      "question_ids": [
+        "31c55174-3fdf-4a21-959c-bb4056def264"
+      ]
+    },
+    {
+      "file": "ch10-01-generics.toml",
+      "sha256": "0e2523a2e8b1740b9ace542ea4b98161c4e5e8433b43e1bc9b2765f899e5880d",
+      "questions": 3,
+      "types": {
+        "ShortAnswer": 1,
+        "Tracing": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 274,
+      "source_chapters": [
+        "ch10-01-syntax.md"
+      ],
+      "our_source": [
+        "ch10-01-syntax.md"
+      ],
+      "question_ids": [
+        "0aad53ff-89d7-4d14-8e3d-c17809220252",
+        "40ae0cfe-3567-4d05-b0d9-54d612a2d654",
+        "694bb2d0-f2e6-4b0b-a3e7-2d9f9e8b3d09"
+      ]
+    },
+    {
+      "file": "ch10-02-traits-sec1.toml",
+      "sha256": "e8c0fce575d381f94c9e9703ad96b5949468789d7593088bd735b50e4b6fe2e5",
+      "questions": 2,
+      "types": {
+        "Tracing": 1,
+        "MultipleChoice": 1
+      },
+      "multi_select": 1,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 162,
+      "source_chapters": [
+        "ch10-02-traits.md"
+      ],
+      "our_source": [
+        "ch10-02-traits.md"
+      ],
+      "question_ids": [
+        "c4adb1a8-ca6a-43c1-ae34-54302f674ece",
+        "783f2485-e5b9-483b-8368-064366c77285"
+      ]
+    },
+    {
+      "file": "ch10-02-traits-sec2.toml",
+      "sha256": "043d6b8e9bfce4dcc4b74dc3358d1327260d439d01f366ddbfd921f67070d91c",
+      "questions": 2,
+      "types": {
+        "Tracing": 1,
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 138,
+      "source_chapters": [
+        "ch10-02-traits.md"
+      ],
+      "our_source": [
+        "ch10-02-traits.md"
+      ],
+      "question_ids": [
+        "a2a1546b-27bf-47d2-a1bc-86d777573f40",
+        "8b35f91c-ced2-4b8f-bf1c-90550f2b744b"
+      ]
+    },
+    {
+      "file": "ch10-03-lifetimes-sec1.toml",
+      "sha256": "345f542e5abea679ffcda4137de07dc0358279ce0639d9c87201bcc545ab6bd7",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 135,
+      "source_chapters": [
+        "ch10-03-lifetime-syntax.md"
+      ],
+      "our_source": [
+        "ch10-03-lifetime-syntax.md"
+      ],
+      "question_ids": [
+        "8b7f93c3-efb0-44e2-a0ca-b45e35620b30",
+        "77cf924a-ece1-4119-a762-f5f03536b4e1"
+      ]
+    },
+    {
+      "file": "ch10-03-lifetimes-sec2.toml",
+      "sha256": "cb6138f1288081719d1503229c0bbf516c54625be61a6538ef775e9aecfd5360",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 3
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 300,
+      "source_chapters": [
+        "ch10-03-lifetime-syntax.md"
+      ],
+      "our_source": [
+        "ch10-03-lifetime-syntax.md"
+      ],
+      "question_ids": [
+        "a91417cd-cd6d-416b-b72d-4af6b3fb2fd6",
+        "e521409a-6cbd-48f5-bee0-7fa7f17cc562",
+        "d03748df-8dcf-4ec8-bd30-341927544665"
+      ]
+    },
+    {
+      "file": "ch10-04-inventory.toml",
+      "sha256": "36180fe40caa45e9a5b790c4292e581f6890f48c670cbcd9307d0aa9000e1152",
+      "questions": 6,
+      "types": {
+        "MultipleChoice": 6
+      },
+      "multi_select": 2,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 1351,
+      "source_chapters": [
+        "ch10-04-inventory.md"
+      ],
+      "our_source": [],
+      "question_ids": [
+        "9ff33b87-38e2-471b-8ca4-9c31a6431376",
+        "3ee8d846-d282-4de1-8e83-5ca0bc44fc13",
+        "d070eb9e-4527-453a-8c9b-698739a3dd6a",
+        "95979d75-5823-4059-a1cf-7e0eba69b41a",
+        "dcb42a15-d9b7-437d-95ec-f000b64ce277",
+        "aa93c497-9864-4799-b69b-7de42c158f2a"
+      ]
+    },
+    {
+      "file": "ch11-01-writing-tests.toml",
+      "sha256": "8a51e0d98069c765a443244b7d97065fc82444978d43cdfd23f4babba697ab1e",
+      "questions": 2,
+      "types": {
+        "ShortAnswer": 1,
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 138,
+      "source_chapters": [
+        "ch11-01-writing-tests.md"
+      ],
+      "our_source": [
+        "ch11-01-writing-tests.md"
+      ],
+      "question_ids": [
+        "7a7bb518-b06e-4756-9510-6a8d0d1c84fa",
+        "cd77485f-723a-4978-8da6-c4ca3df44c44"
+      ]
+    },
+    {
+      "file": "ch11-02-running-tests.toml",
+      "sha256": "a9b7e024208578761d5964eb8ae5054b4ca9ec9378b2022f5f0086b5d143ed2d",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "ShortAnswer": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 144,
+      "source_chapters": [
+        "ch11-02-running-tests.md"
+      ],
+      "our_source": [
+        "ch11-02-running-tests.md"
+      ],
+      "question_ids": [
+        "affe428d-0a8e-430b-9567-99e6b7563c0f",
+        "19e292f4-4bc4-4868-a58a-edf62c3e3b2a"
+      ]
+    },
+    {
+      "file": "ch11-03-test-organization.toml",
+      "sha256": "035a92c4f7076363776450a414af925593c58590001d3597976974c348dc9710",
+      "questions": 1,
+      "types": {
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 73,
+      "source_chapters": [
+        "ch11-03-test-organization.md"
+      ],
+      "our_source": [
+        "ch11-03-test-organization.md"
+      ],
+      "question_ids": [
+        "3da96b29-d975-4cd8-a8eb-b1a6bd9b5c0a"
+      ]
+    },
+    {
+      "file": "ch13-01-closures-sec1.toml",
+      "sha256": "36b91d2c52cf4b3693f19e79c890deb51caca4401b4417c2e4aa66e588fe52e1",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 235,
+      "source_chapters": [
+        "ch13-01-closures.md"
+      ],
+      "our_source": [
+        "ch13-01-closures.md"
+      ],
+      "question_ids": [
+        "e6cbd582-9692-4045-a984-8770a12e1b95",
+        "f844d1c2-3f63-4cdb-b16e-6e818e996e0d"
+      ]
+    },
+    {
+      "file": "ch13-01-closures-sec2.toml",
+      "sha256": "201bc87acf7f1d4fdcf750ff59f0046cc6951f5bb6c1eb2eb349784a905b5485",
+      "questions": 4,
+      "types": {
+        "Tracing": 2,
+        "MultipleChoice": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 253,
+      "source_chapters": [
+        "ch13-01-closures.md"
+      ],
+      "our_source": [
+        "ch13-01-closures.md"
+      ],
+      "question_ids": [
+        "a055fa7c-89e2-467e-8458-62cbf3ffb8bf",
+        "266d3cb3-de76-4b91-bd13-c3d6cb9e7fd7",
+        "0f298680-d870-47a1-962c-1c668f75cb68",
+        "65f574b1-b418-4abe-852e-8b14d88368a7"
+      ]
+    },
+    {
+      "file": "ch13-02-iterators.toml",
+      "sha256": "f233f67fa23f48febecba3ae41501964f34a1c260d3dec85079dc7a0c13c0d40",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 2,
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 381,
+      "source_chapters": [
+        "ch13-02-iterators.md"
+      ],
+      "our_source": [
+        "ch13-02-iterators.md"
+      ],
+      "question_ids": [
+        "d50dd9fb-f84c-4748-9e45-cd3dc8d5fb47",
+        "19eac65e-44ad-4349-9632-47bdbb519d46",
+        "ff652580-b487-4379-bd70-652f5803321d"
+      ]
+    },
+    {
+      "file": "ch14-01-release-profiles.toml",
+      "sha256": "718c69bfa44acb9c3869bd5c30fda642efc054895e47f1b80974499855803c76",
+      "questions": 1,
+      "types": {
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 50,
+      "source_chapters": [
+        "ch14-01-release-profiles.md"
+      ],
+      "our_source": [
+        "ch14-01-release-profiles.md"
+      ],
+      "question_ids": [
+        "c753bc38-0dc1-44d5-8b06-136fdbbc26d2"
+      ]
+    },
+    {
+      "file": "ch14-02-publishing-to-crates-io-sec1.toml",
+      "sha256": "8a15b36e9326ba438711b90ad1c62e607fa0939d23da7495997ea278bd53a52f",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 139,
+      "source_chapters": [
+        "ch14-02-publishing-to-crates-io.md"
+      ],
+      "our_source": [
+        "ch14-02-publishing-to-crates-io.md"
+      ],
+      "question_ids": [
+        "e2df0a8a-7bdd-40a3-9918-e4a856978cbb",
+        "cfb65011-0578-4032-8aaa-b346b091602b"
+      ]
+    },
+    {
+      "file": "ch14-02-publishing-to-crates-io-sec2.toml",
+      "sha256": "c9e10a9d84c79623f241d25742d1ae0f79285f95e6ecec39d9d2052327ff2d6a",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 197,
+      "source_chapters": [
+        "ch14-02-publishing-to-crates-io.md"
+      ],
+      "our_source": [
+        "ch14-02-publishing-to-crates-io.md"
+      ],
+      "question_ids": [
+        "7e4eeb62-55c2-443b-a8cc-fba060501245",
+        "84ac16a8-2460-4baf-8913-06da6e3603e6"
+      ]
+    },
+    {
+      "file": "ch14-03-cargo-workspaces.toml",
+      "sha256": "cce449ed56705d082fd3bdddf482a65ca37af2c98b3accaa8514e45d91cbe755",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "ShortAnswer": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 198,
+      "source_chapters": [
+        "ch14-03-cargo-workspaces.md"
+      ],
+      "our_source": [
+        "ch14-03-cargo-workspaces.md"
+      ],
+      "question_ids": [
+        "20846719-fe7b-48b8-abfd-9c5f1174472f",
+        "bc8a69b2-d9a8-4438-8657-391c3fda5ed9"
+      ]
+    },
+    {
+      "file": "ch15-01-box.toml",
+      "sha256": "38b660a5b1566f53d136545fa5de6c8eddd95f4c6ea8ab157ddf9effc3c69914",
+      "questions": 2,
+      "types": {
+        "Tracing": 1,
+        "ShortAnswer": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 116,
+      "source_chapters": [
+        "ch15-01-box.md"
+      ],
+      "our_source": [
+        "ch15-01-box.md"
+      ],
+      "question_ids": [
+        "6f3c2a68-24f7-439b-9fe0-426abd27e487",
+        "57595a80-c79f-4aae-a1d4-cdaf212d7c21"
+      ]
+    },
+    {
+      "file": "ch15-02-deref.toml",
+      "sha256": "23be8aa3859e92fc444ea2c2030f0f519af807b50cc256ff958a43f8c54a8bc5",
+      "questions": 1,
+      "types": {
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 73,
+      "source_chapters": [
+        "ch15-02-deref.md"
+      ],
+      "our_source": [
+        "ch15-02-deref.md"
+      ],
+      "question_ids": [
+        "f4971d37-55d5-48c5-9966-a28b54ed3bee"
+      ]
+    },
+    {
+      "file": "ch15-03-drop.toml",
+      "sha256": "a816457aa1ffebaa9aff3428aba4e9741b67cbff5be857321688c64ab5aa7f7a",
+      "questions": 2,
+      "types": {
+        "Tracing": 1,
+        "MultipleChoice": 1
+      },
+      "multi_select": 1,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 117,
+      "source_chapters": [
+        "ch15-03-drop.md"
+      ],
+      "our_source": [
+        "ch15-03-drop.md"
+      ],
+      "question_ids": [
+        "8282968d-b1d3-42b4-b128-f97b951db4c6",
+        "b9121273-1c1e-4e99-9cff-a23f845aaeeb"
+      ]
+    },
+    {
+      "file": "ch15-04-rc.toml",
+      "sha256": "450b15f4c146af86315b2866a313594d445a9d305fca7024c64223b2123f5e10",
+      "questions": 2,
+      "types": {
+        "Tracing": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 136,
+      "source_chapters": [
+        "ch15-04-rc.md"
+      ],
+      "our_source": [
+        "ch15-04-rc.md"
+      ],
+      "question_ids": [
+        "e127342d-7ad2-4730-b930-774411e1872d",
+        "3b43eb45-3400-4555-b605-9ae1cde7c80c"
+      ]
+    },
+    {
+      "file": "ch15-05-interior-mutability.toml",
+      "sha256": "8612cce780e4d6afe1642ecdfe44a49ce9c4037edb84f569eb7a3e3c3d069a1d",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 3
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 318,
+      "source_chapters": [
+        "ch15-05-interior-mutability.md"
+      ],
+      "our_source": [
+        "ch15-05-interior-mutability.md"
+      ],
+      "question_ids": [
+        "01904807-74c7-41ad-8d8b-cfb30e5ce10c",
+        "380cd865-76c5-419c-8961-af4c59d2ab71",
+        "d4ae1b8e-79a7-4485-828f-fb30cdeb29d5"
+      ]
+    },
+    {
+      "file": "ch15-06-reference-cycles.toml",
+      "sha256": "314fad0dacaa4dbb979784997cf3b0646e4548e919060575e8f746d6d8b91af1",
+      "questions": 1,
+      "types": {
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 66,
+      "source_chapters": [
+        "ch15-06-reference-cycles.md"
+      ],
+      "our_source": [
+        "ch15-06-reference-cycles.md"
+      ],
+      "question_ids": [
+        "e3a093e2-4809-4aa1-95b4-427833d8d23d"
+      ]
+    },
+    {
+      "file": "ch16-01-threads.toml",
+      "sha256": "29ec0459b39c17f8af3a5baae7b62efa8952f032d5a1fccde5fc999ba934b1b1",
+      "questions": 2,
+      "types": {
+        "Tracing": 1,
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 281,
+      "source_chapters": [
+        "ch16-01-threads.md"
+      ],
+      "our_source": [
+        "ch16-01-threads.md"
+      ],
+      "question_ids": [
+        "53cb3740-2962-4379-a25f-a65e72812a95",
+        "c2a84e6d-8143-4944-bf20-b00e49144ac9"
+      ]
+    },
+    {
+      "file": "ch16-02-message-passing.toml",
+      "sha256": "77b6e0f5169b49849ec3bca40f1fbe6a69ccfc68ab23d772f40a8c732842adc1",
+      "questions": 2,
+      "types": {
+        "Tracing": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 177,
+      "source_chapters": [
+        "ch16-02-message-passing.md"
+      ],
+      "our_source": [
+        "ch16-02-message-passing.md"
+      ],
+      "question_ids": [
+        "5b117680-87a5-4b18-abba-3415602477eb",
+        "94934f0f-4db9-48ee-b63e-198ad1a9ffc8"
+      ]
+    },
+    {
+      "file": "ch16-03-shared-state.toml",
+      "sha256": "d8bd26e47b1f8fb53f6c6bb14352f3b2e5c5099886450e3e340d12e73f6e5cb1",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 1,
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 186,
+      "source_chapters": [
+        "ch16-03-shared-state.md"
+      ],
+      "our_source": [
+        "ch16-03-shared-state.md"
+      ],
+      "question_ids": [
+        "ceb96826-6c98-40e1-bff4-0bb61f35679d",
+        "e5ac0c92-4694-4647-bd20-67825fe038b7"
+      ]
+    },
+    {
+      "file": "ch16-04-extensible-concurrency-send-and-sync.toml",
+      "sha256": "6ff53188ad044b0346f9650f610b53154a6e5df1f0cbe5a20a345050496d1243",
+      "questions": 1,
+      "types": {
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 103,
+      "source_chapters": [
+        "ch16-04-extensible-concurrency-sync-and-send.md"
+      ],
+      "our_source": [
+        "ch16-04-extensible-concurrency-sync-and-send.md"
+      ],
+      "question_ids": [
+        "43081862-aac8-4e18-9c55-1107ea4c7cc1"
+      ]
+    },
+    {
+      "file": "ch17-01-what-is-oo.toml",
+      "sha256": "fb4e756468d108aec3b14aad6cbaa69e79967939996cc2219d0cda3daf8f3efe",
+      "questions": 1,
+      "types": {
+        "MultipleChoice": 1
+      },
+      "multi_select": 1,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 36,
+      "source_chapters": [
+        "ch18-01-what-is-oo.md"
+      ],
+      "our_source": [
+        "ch18-01-what-is-oo.md"
+      ],
+      "question_ids": [
+        "a4680619-9533-4cbb-a785-7b73570168af"
+      ]
+    },
+    {
+      "file": "ch17-02-trait-objects.toml",
+      "sha256": "ce08ad8bc5e6fae0f5d3fe03847cc35a9d0164b1843a0345f756192669d64142",
+      "questions": 2,
+      "types": {
+        "Tracing": 1,
+        "MultipleChoice": 1
+      },
+      "multi_select": 1,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 158,
+      "source_chapters": [
+        "ch18-02-trait-objects.md"
+      ],
+      "our_source": [
+        "ch18-02-trait-objects.md"
+      ],
+      "question_ids": [
+        "5d60cfc4-6377-48e7-96e4-fe1de0b0904e",
+        "cce62358-5291-4eb3-84d6-fbc570873ee3"
+      ]
+    },
+    {
+      "file": "ch17-03-oo-design-patterns.toml",
+      "sha256": "3fd686b0b8a648376ff932e398c958835a806ccf3da486c71c3f67d7c00f44e9",
+      "questions": 1,
+      "types": {
+        "MultipleChoice": 1
+      },
+      "multi_select": 1,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 349,
+      "source_chapters": [
+        "ch18-03-oo-design-patterns.md"
+      ],
+      "our_source": [
+        "ch18-03-oo-design-patterns.md"
+      ],
+      "question_ids": [
+        "d19f9e83-d4c2-41d5-9fc7-81db5135eb1e"
+      ]
+    },
+    {
+      "file": "ch17-04-inventory.toml",
+      "sha256": "7dff27979ef9cd5deeca524bbb905113556c354aaaebc17d8a5c3320815c3dce",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 3
+      },
+      "multi_select": 1,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 598,
+      "source_chapters": [
+        "ch18-04-inventory.md"
+      ],
+      "our_source": [],
+      "question_ids": [
+        "2c6d6e2e-ad6e-4e98-bf88-8cada144ebee",
+        "36da4652-baeb-47a6-9ee1-1448b02cbe8e",
+        "2da21d0e-5722-4908-b528-dc87bbce1faf"
+      ]
+    },
+    {
+      "file": "ch17-05-design-challenge-dispatch.toml",
+      "sha256": "92642fc1eddb264ab24356f04cf33b1170f62b0d1118f9cf02773700d47c9381",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 3
+      },
+      "multi_select": 3,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 341,
+      "source_chapters": [
+        "ch18-05-design-challenge.md"
+      ],
+      "our_source": [],
+      "question_ids": [
+        "4a32bad8-fee7-45b5-80ef-775d059aab48",
+        "eaeafdad-ac3a-4d92-85eb-995991a81c2d",
+        "e0c4f766-b82a-496a-b669-ea9e0a367af7"
+      ]
+    },
+    {
+      "file": "ch17-05-design-challenge-intermediates.toml",
+      "sha256": "1b5dd8d2f3d50c94827cb2b58b302dbbcd836382bfdba24b282af06bce33fdb7",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 3
+      },
+      "multi_select": 3,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 262,
+      "source_chapters": [
+        "ch18-05-design-challenge.md"
+      ],
+      "our_source": [],
+      "question_ids": [
+        "66e036c9-91a0-4611-8110-967b5ed1a514",
+        "eaa95520-1b72-4f7d-a600-5444b6368785",
+        "2751731e-7d18-46a1-aaea-b5734bf51c80"
+      ]
+    },
+    {
+      "file": "ch17-05-design-challenge-references.toml",
+      "sha256": "7cb23a7c511cb562261499b0d349429a0b4d4773fe881e72d096e2dce31bc60d",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 3
+      },
+      "multi_select": 3,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 394,
+      "source_chapters": [
+        "ch18-05-design-challenge.md"
+      ],
+      "our_source": [],
+      "question_ids": [
+        "10ae140e-72a6-4594-802a-d656f33cd836",
+        "b69cde98-8ccd-4a89-aeeb-80a3338f9e68",
+        "48527488-ecfc-4f16-9824-76a3ac7183f4"
+      ]
+    },
+    {
+      "file": "ch17-05-design-challenge-trait-trees.toml",
+      "sha256": "bae57c74bedbedc3b050920127da859f3d5a37ed6449d17ca3827049426a8c90",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 3
+      },
+      "multi_select": 3,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 334,
+      "source_chapters": [
+        "ch18-05-design-challenge.md"
+      ],
+      "our_source": [],
+      "question_ids": [
+        "e529cabf-a14c-4f1b-865f-1f376b704df8",
+        "0fdd5ca0-835f-4999-8d24-37841cb0a1a7",
+        "fbed1c75-737c-49f5-8f11-66d25391079b"
+      ]
+    },
+    {
+      "file": "ch18-01-all-the-places-for-patterns.toml",
+      "sha256": "0f16454ec98ef6a1814afc7a0f8739d3f0164aa8558fdddb989bb31b43037ef6",
+      "questions": 1,
+      "types": {
+        "Tracing": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 67,
+      "source_chapters": [
+        "ch19-01-all-the-places-for-patterns.md"
+      ],
+      "our_source": [
+        "ch19-01-all-the-places-for-patterns.md"
+      ],
+      "question_ids": [
+        "214d5183-5a88-4f5e-a54b-09909bd50bf7"
+      ]
+    },
+    {
+      "file": "ch18-02-refutability.toml",
+      "sha256": "5f9006a6e1f67659b68df3b2b0b5c9cf5f54ef50afcadff29cdfade8192979fb",
+      "questions": 2,
+      "types": {
+        "MultipleChoice": 2
+      },
+      "multi_select": 1,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 172,
+      "source_chapters": [
+        "ch19-02-refutability.md"
+      ],
+      "our_source": [
+        "ch19-02-refutability.md"
+      ],
+      "question_ids": [
+        "35e59c95-3d83-4277-8d88-a1986f4086d7",
+        "3c29eb2d-cbe9-4a2c-99b8-aa5c6467c8b4"
+      ]
+    },
+    {
+      "file": "ch18-03-pattern-syntax.toml",
+      "sha256": "731965ad5e166da2c6cff83e124c9515ac4a3275490df975026666194e5bf112",
+      "questions": 4,
+      "types": {
+        "Tracing": 2,
+        "MultipleChoice": 2
+      },
+      "multi_select": 2,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 277,
+      "source_chapters": [
+        "ch19-03-pattern-syntax.md"
+      ],
+      "our_source": [
+        "ch19-03-pattern-syntax.md"
+      ],
+      "question_ids": [
+        "5dcd923f-13a4-4181-b252-4b580547249f",
+        "ac0045c7-981a-46cb-baeb-adaa533804ad",
+        "0b0d90c3-c81b-4b81-9e1b-f8bd58a22c6c",
+        "a7d38ffa-66b2-472a-90a5-b026b28ad3df"
+      ]
+    },
+    {
+      "file": "ch19-01-unsafe-rust.toml",
+      "sha256": "c4fcd6500874fba9ea4e42fd8870e35c9a10c8d545d245ec0356e4c2944b245b",
+      "questions": 3,
+      "types": {
+        "MultipleChoice": 2,
+        "Tracing": 1
+      },
+      "multi_select": 2,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 330,
+      "source_chapters": [
+        "ch20-01-unsafe-rust.md"
+      ],
+      "our_source": [
+        "ch20-01-unsafe-rust.md"
+      ],
+      "question_ids": [
+        "05a7959b-4fe7-4ee6-9c25-bfa9a4e72535",
+        "7d50567d-d73c-47d4-922f-480e8d1b7919",
+        "015941ed-d375-4070-a8dc-2f368584b302"
+      ]
+    },
+    {
+      "file": "ch19-03-advanced-traits.toml",
+      "sha256": "6819c5e40eb3932eb4ca36d832819aa42ded1f23942dfeac7cc0d873b4c4bda2",
+      "questions": 4,
+      "types": {
+        "MultipleChoice": 3,
+        "Tracing": 1
+      },
+      "multi_select": 1,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 515,
+      "source_chapters": [
+        "ch20-02-advanced-traits.md"
+      ],
+      "our_source": [
+        "ch20-02-advanced-traits.md"
+      ],
+      "question_ids": [
+        "7859b06e-72ba-4c07-a3e2-b4f8cb7fd903",
+        "d2c77d93-3887-40a2-b93a-501aa315d676",
+        "79db9ca4-693f-4e62-8b8d-356b51a63006",
+        "cb7e4d54-e95b-4153-99d6-e8f380e4f8b4"
+      ]
+    },
+    {
+      "file": "ch19-04-advanced-types.toml",
+      "sha256": "e71c898819b4d4b724975400531a5ab4260dbbb8879b898135daa489990f2c22",
+      "questions": 2,
+      "types": {
+        "Tracing": 2
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 104,
+      "source_chapters": [
+        "ch20-03-advanced-types.md"
+      ],
+      "our_source": [
+        "ch20-03-advanced-types.md"
+      ],
+      "question_ids": [
+        "d3d9197f-8baf-4ec5-9988-282c67636d3c",
+        "5c5cb765-a561-459f-8223-9e72e824c5da"
+      ]
+    },
+    {
+      "file": "ch19-05-advanced-functions-and-closures.toml",
+      "sha256": "6b04b8349ad90c4c2a76bb501d13dbc346a0c86b443b74c4148fe5308c18fa1a",
+      "questions": 1,
+      "types": {
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 65,
+      "source_chapters": [
+        "ch20-04-advanced-functions-and-closures.md"
+      ],
+      "our_source": [
+        "ch20-04-advanced-functions-and-closures.md"
+      ],
+      "question_ids": [
+        "f08ab588-1dca-438e-8108-a1b2410a4343"
+      ]
+    },
+    {
+      "file": "ch19-06-macros.toml",
+      "sha256": "ce2fb71a10983d1d61c3cda2958d52e4290bcfdb620101c71b471b6febff13d9",
+      "questions": 3,
+      "types": {
+        "Tracing": 1,
+        "MultipleChoice": 2
+      },
+      "multi_select": 1,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 255,
+      "source_chapters": [
+        "ch20-05-macros.md"
+      ],
+      "our_source": [
+        "ch20-05-macros.md"
+      ],
+      "question_ids": [
+        "8c80f9e8-2d95-43cc-9aa4-04d617dd8cb9",
+        "f4f664ef-4b0b-43ac-ba90-5051a4ef89fb",
+        "4c7dce03-99c6-41e3-8482-ccf4e30974ff"
+      ]
+    },
+    {
+      "file": "example-quiz.toml",
+      "sha256": "22271e49ac1d28283545ce93fa33ccd6b03fc116e6d47927e5535b0aa2410bf6",
+      "questions": 1,
+      "types": {
+        "MultipleChoice": 1
+      },
+      "multi_select": 0,
+      "aquascope": 0,
+      "brown_permission_syntax": 0,
+      "words": 23,
+      "source_chapters": [
+        "experiment-intro.md"
+      ],
+      "our_source": [],
+      "question_ids": [
+        "d172fc53-0220-4ff4-83c9-9c0a6834dd8e"
+      ]
+    }
+  ],
+  "integration": {
+    "status": "no_integrado",
+    "reason": "La adaptación completa requiere traducir 22527 palabras, extender el motor para tres tipos, resolver las posiciones de los 93 archivos y validar los programas contra Rust; no se ha presentado como integración parcial."
+  }
+}

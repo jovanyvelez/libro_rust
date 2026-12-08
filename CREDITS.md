@@ -54,3 +54,12 @@ atribuyen a esta adaptación resultados de investigación que no se hayan medido
 
 Rust y el logotipo de Rust son marcas del proyecto Rust. Los nombres de las herramientas
 pertenecen a sus respectivos proyectos. Esta edición no reclama titularidad sobre ellos.
+
+## Banco de cuestionarios de Brown
+
+El banco de cuestionarios de la edición experimental de Brown University
+(`quizzes/`, revisión `88250e0392cef0622f318e35469108d68694c1f7`) fue inventariado para
+evaluar su adaptación. Se distribuye, como el repositorio que lo contiene, bajo licencia
+dual MIT/Apache-2.0. **No se han copiado ni traducido preguntas en esta edición.** Si se
+incorporan en una fase posterior, se conservarán el aviso de copyright, la atribución al
+Cognitive Engineering Lab y la trazabilidad de cada archivo y modificación.

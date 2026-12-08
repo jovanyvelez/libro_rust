@@ -75,6 +75,7 @@ en el momento de iniciar el proyecto. `origin` apunta a la edición española; c
 ├── AGENTS.md                 # Contexto operativo para agentes
 ├── ARCHITECTURE.md           # Arquitectura clásica + interactiva
 ├── BROWN_ANALYSIS.md         # Evaluación de la edición de Brown
+├── BROWN_QUIZ_INVENTORY.md   # Inventario del banco de cuestionarios
 ├── PEDAGOGY.md               # Criterios pedagógicos
 ├── ROADMAP.md                # Plan de evolución
 ├── INTERACTIVE_STATUS.md     # Estado de la capa interactiva
