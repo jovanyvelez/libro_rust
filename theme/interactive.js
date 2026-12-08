@@ -192,11 +192,12 @@
 
     const panel = document.getElementById('trpl-progress-panel');
     if (panel) panel.hidden = !enabled;
+    if (enabled) recordVisit();
     updateProgress();
   }
 
   function recordVisit() {
-    if (!hasInteractiveLayer()) return;
+    if (!hasInteractiveLayer() || !modeEnabled()) return;
     state.lastPath = window.location.pathname + window.location.hash;
     state.lastTitle = pageTitle();
     saveState();
@@ -393,7 +394,6 @@
 
     addToggle();
     addProgressPanel();
-    recordVisit();
     initQuizzes();
     initVisualizations();
     initCompleteButtons();
@@ -405,6 +405,10 @@
       storageAvailable = false;
     }
     setMode(savedMode);
+    window.addEventListener('hashchange', function () {
+      recordVisit();
+      updateProgress();
+    });
   }
 
   if (document.readyState === 'loading') {

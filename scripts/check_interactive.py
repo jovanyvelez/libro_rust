@@ -8,6 +8,7 @@ Uso:
 from __future__ import annotations
 
 import json
+import argparse
 import re
 import sys
 from collections import Counter
@@ -111,9 +112,26 @@ def built_ids(book: Path) -> dict[str, set[str]]:
 
 
 def main() -> int:
-    book = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "book"
+    args = argparse.ArgumentParser(description=__doc__)
+    args.add_argument("--classic", action="store_true")
+    args.add_argument("book", nargs="?", type=Path, default=ROOT / "book")
+    options = args.parse_args()
+    book = options.book
     errors: list[str] = []
+    if not book.is_dir():
+        print(f"ERROR: no existe la salida HTML {book}")
+        return 1
+    built_ids_cache = built_ids(book)
+    if options.classic:
+        check_output(book, {}, errors)
+        if errors:
+            print("\n".join(f"ERROR: {error}" for error in errors))
+            return 1
+        print("OK: variante clásica sin suplementos ni recursos interactivos.")
+        return 0
     all_quizzes: list[str] = []
+    correct_positions: list[int] = []
+    expected: dict[str, list[LayerParser]] = {}
     all_viz: list[str] = []
     chapters_seen: set[str] = set()
 
@@ -128,6 +146,7 @@ def main() -> int:
                 continue
             parser = LayerParser()
             parser.feed(path.read_text(encoding="utf-8"))
+            expected.setdefault(page, []).append(parser)
             if not parser.sections:
                 errors.append(f"{relative}: no contiene una sección .trpl-layer")
             if parser.headings:
@@ -137,6 +156,10 @@ def main() -> int:
                 chapters_seen.add(chapter_id)
                 if not section.get("aria-labelledby"):
                     errors.append(f"{relative}: la capa no tiene aria-labelledby")
+                if not any("data-complete-chapter" in attrs and attrs["data-complete-chapter"] == chapter_id for _, attrs in parser.tags):
+                    errors.append(f"{relative}: falta el control de completar {chapter_id}")
+                if not any(attrs.get("id") == section.get("aria-labelledby") for _, attrs in parser.tags):
+                    errors.append(f"{relative}: aria-labelledby no tiene destino")
             for quiz in parser.quizzes:
                 quiz_id = quiz["id"]
                 all_quizzes.append(quiz_id)
@@ -152,6 +175,8 @@ def main() -> int:
                 correct = [i for i in quiz["inputs"] if i.get("data-correct") == "true"]
                 if len(correct) != 1:
                     errors.append(f"{quiz_id}: debe haber exactamente una respuesta correcta; hay {len(correct)}")
+                else:
+                    correct_positions.append(quiz["inputs"].index(correct[0]))
                 if len(quiz["inputs"]) < 2:
                     errors.append(f"{quiz_id}: debe tener al menos dos opciones")
                 for index, option in enumerate(quiz["inputs"], start=1):
@@ -165,6 +190,9 @@ def main() -> int:
                     errors.append(f"{viz['id']}: debe tener al menos dos pasos")
                 if not viz["prev"] or not viz["next"]:
                     errors.append(f"{viz['id']}: faltan controles anterior/siguiente")
+            fallbacks = sum("trpl-viz-fallback" in attrs.get("class", "").split() for _, attrs in parser.tags)
+            if fallbacks < len(parser.viz):
+                errors.append(f"{relative}: falta la descripción textual de una visualización")
             for href in parser.links:
                 parts = urlsplit(href)
                 if not parts.fragment:
@@ -200,6 +228,9 @@ def main() -> int:
 
     if all_viz and len(set(all_viz)) != len(all_viz):
         errors.append("Hay identificadores de visualización duplicados")
+    if len(correct_positions) > 1 and len(set(correct_positions)) == 1:
+        errors.append("Todas las respuestas correctas ocupan la misma posición")
+    check_output(book, expected, errors)
 
     if errors:
         for error in errors:
@@ -210,6 +241,49 @@ def main() -> int:
     return 0
 
 
+def check_output(book: Path, expected: dict[str, list[LayerParser]], errors: list[str]) -> None:
+    """Comprueba la salida real, no solo los fragmentos fuente."""
+    pages = {path.name: path for path in book.glob("*.html")}
+    if "print.html" not in pages:
+        errors.append("Falta print.html")
+    for name in expected.keys() - pages.keys():
+        errors.append(f"Falta la página del piloto {name}")
+    for name, path in pages.items():
+        parser = LayerParser()
+        parser.feed(path.read_text(encoding="utf-8"))
+        sources = expected.get(name, [])
+        for attr, key in (("sections", "data-chapter-id"), ("quizzes", "id"), ("viz", "id")):
+            actual = Counter(item[key] for item in getattr(parser, attr))
+            wanted = Counter(item[key] for source in sources for item in getattr(source, attr))
+            if actual != wanted:
+                errors.append(f"{name}: {attr} generados no coinciden con el contenido esperado")
+        for source in sources:
+            for quiz in source.quizzes:
+                generated = next((item for item in parser.quizzes if item["id"] == quiz["id"]), None)
+                if generated != quiz:
+                    errors.append(f"{name}: opciones o estructura alteradas en {quiz['id']}")
+            for viz in source.viz:
+                if viz not in parser.viz:
+                    errors.append(f"{name}: visualización incompleta {viz['id']}")
+            for tag, attrs in source.tags:
+                if "data-complete-chapter" in attrs and (tag, attrs) not in parser.tags:
+                    errors.append(f"{name}: falta el botón de completar")
+        assets = [
+            attrs.get("href", "") if tag == "link" else attrs.get("src", "")
+            for tag, attrs in parser.tags if tag in {"link", "script"}
+        ]
+        interactive_assets = [asset for asset in assets if re.search(r"(?:^|/)interactive(?:-[a-f0-9]+)?\.(css|js)$", asset)]
+        if bool(sources):
+            if len(interactive_assets) != 2:
+                errors.append(f"{name}: se esperan CSS y JS interactivos")
+            for asset in interactive_assets:
+                if not (book / asset).is_file():
+                    errors.append(f"{name}: recurso inexistente {asset}")
+        elif interactive_assets:
+            errors.append(f"{name}: carga recursos interactivos fuera del piloto")
+    if not expected and any((book / "theme").glob("interactive*")):
+        errors.append("La variante clásica conserva archivos de recursos interactivos")
+
+
 if __name__ == "__main__":
-    built_ids_cache = built_ids(ROOT / "book") if (ROOT / "book").exists() else {}
     raise SystemExit(main())

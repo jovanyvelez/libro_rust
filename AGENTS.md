@@ -52,6 +52,9 @@ git status --short
   los cuestionarios, las visualizaciones y el progreso local. `theme/a11y.js` contiene
   correcciones de accesibilidad del tema base.
 - `TRPL_INTERACTIVE=0` construye una variante estrictamente clásica.
+- Los scripts de construcción ejecutan `scripts/finalize_interactive.py` después de
+  mdBook: retiran los suplementos de impresión y las referencias a recursos interactivos
+  fuera del piloto. `mdbook build` aislado genera una salida intermedia, no publicable.
 - La edición por defecto (`book/`) conserva el texto clásico y añade la capa
   interactiva oculta; el lector decide activarla.
 - Las URLs públicas no cambian: no se crean páginas nuevas para el piloto.
@@ -70,6 +73,8 @@ npm ci                        # dependencias de las pruebas de navegador
 npx playwright install chromium
 npm run test:interactive      # pruebas de navegador, accesibilidad y modo clásico
 python3 scripts/check_interactive.py book
+python3 scripts/check_interactive.py --classic book-classic
+python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
 En local, para probar el sitio:

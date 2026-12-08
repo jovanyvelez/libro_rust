@@ -48,7 +48,7 @@ test.describe('capa interactiva', () => {
     await page.locator('#trpl-interactive-toggle').click();
 
     const quiz = page.locator('.trpl-quiz[data-quiz-id="ch04-01-stack-heap"]');
-    await quiz.locator('input[value="a"]').check();
+    await quiz.getByRole('radio', { name: 'En la pila están el puntero, la longitud y la capacidad; en el montículo están los bytes de «hola».', exact: true }).check();
     await quiz.locator('.trpl-quiz-check').click();
 
     await expect(quiz.locator('.trpl-quiz-feedback')).toContainText('Correcto');
@@ -66,7 +66,7 @@ test.describe('capa interactiva', () => {
     await page.locator('#trpl-interactive-toggle').click();
 
     const quiz = page.locator('.trpl-quiz[data-quiz-id="ch04-01-move"]');
-    await quiz.locator('input[value="b"]').check();
+    await quiz.getByRole('radio', { name: 'Compila y muestra «hola», porque s1 se copia.', exact: true }).check();
     await quiz.locator('.trpl-quiz-check').click();
 
     await expect(quiz.locator('.trpl-quiz-feedback')).toContainText('Aún no');
@@ -109,6 +109,28 @@ test.describe('capa interactiva', () => {
     await page.locator('#trpl-interactive-toggle').click();
     await page.goto('/ch04-02-references-and-borrowing.html');
     await expect(page.locator('#trpl-progress-continue')).toHaveAttribute('href', /ch04-02-references-and-borrowing\.html$/);
+  });
+
+  test('leer en modo clásico no crea ni sobrescribe el punto de reanudación', async ({ page }) => {
+    await clearAndOpen(page);
+    expect(await page.evaluate(() => localStorage.getItem('trpl-es-progress-v1'))).toBeNull();
+    await page.locator('#trpl-interactive-toggle').click();
+    const saved = await page.evaluate(() => localStorage.getItem('trpl-es-progress-v1'));
+    await page.locator('#trpl-interactive-toggle').click();
+    await page.goto('/ch04-02-references-and-borrowing.html');
+    expect(await page.evaluate(() => localStorage.getItem('trpl-es-progress-v1'))).toBe(saved);
+  });
+
+  test('el progreso recuerda las anclas solo con el modo activo', async ({ page }) => {
+    await clearAndOpen(page);
+    await page.locator('#trpl-interactive-toggle').click();
+    await page.evaluate(() => { location.hash = 'the-stack-and-the-heap'; });
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('trpl-es-progress-v1')).lastPath))
+      .toContain('#the-stack-and-the-heap');
+    await page.locator('#trpl-interactive-toggle').click();
+    const saved = await page.evaluate(() => localStorage.getItem('trpl-es-progress-v1'));
+    await page.evaluate(() => { location.hash = ''; });
+    expect(await page.evaluate(() => localStorage.getItem('trpl-es-progress-v1'))).toBe(saved);
   });
 
   test('en móvil no hay desbordamiento horizontal y el toggle es accesible', async ({ page }) => {

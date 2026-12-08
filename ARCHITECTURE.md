@@ -17,7 +17,7 @@ src/*.md  ──►  mdBook  ──►  libro clásico
 La variante estrictamente clásica se obtiene con:
 
 ```bash
-TRPL_INTERACTIVE=0 mdbook build -d book-classic
+./scripts/build-classic.sh
 ```
 
 ## 2. Componentes
@@ -28,9 +28,11 @@ TRPL_INTERACTIVE=0 mdbook build -d book-classic
 | `interactive/manifest.json` | Mapa capítulo → archivos de la capa; metadatos del piloto. |
 | `interactive/*.html` | Actividades, explicaciones y visualizaciones adicionales. |
 | `scripts/mdbook_interactive.py` | Preprocesador que añade la capa al capítulo correspondiente. |
+| `scripts/finalize_interactive.py` | Retira suplementos de `print.html`, referencias fuera del piloto y recursos de la variante estrictamente clásica. |
 | `theme/interactive.css` | Estilos de la capa, quizzes, visualizaciones y panel de progreso. |
 | `theme/interactive.js` | Activación del modo, quizzes, visualizaciones y progreso local. |
 | `theme/a11y.js` | Correcciones de accesibilidad del tema base (barra lateral y código desplazable). |
+| `theme/a11y.css` | Correcciones visuales de accesibilidad compartidas por ambas variantes. |
 | `scripts/check_interactive.py` | Validación de manifiesto, preguntas, opciones, respuestas y enlaces. |
 | `tests/` | Pruebas Playwright de comportamiento, persistencia, teclado y accesibilidad. |
 
@@ -40,7 +42,10 @@ TRPL_INTERACTIVE=0 mdbook build -d book-classic
 2. `mdbook-trpl-note` y `mdbook-trpl-listing` procesan el contenido original.
 3. `mdbook-interactive` añade al final del capítulo el HTML de `interactive/` si el capítulo
    aparece en el manifiesto.
-4. El HTML entra con `.interactive-only`, que CSS oculta por defecto.
+4. Los scripts de construcción ejecutan `finalize_interactive.py`: eliminan los bloques
+   delimitados por comentarios de `print.html` y las referencias a los recursos interactivos
+   en páginas sin capa. La variante clásica elimina también esos archivos generados.
+   El HTML del piloto entra con `.interactive-only`, que CSS oculta por defecto.
 5. En el navegador, `theme/interactive.js` detecta si hay capa interactiva. Si existe:
    - añade el botón **Interactivo**;
    - añade el panel **Tu progreso** en la barra lateral;
@@ -79,21 +84,29 @@ Alternativas evaluadas:
 - Clave de modo: `trpl-es-interactive-v1`.
 - Clave de progreso: `trpl-es-progress-v1`.
 - Datos guardados: capítulos completados, quizzes correctos, intentos, última ruta y fecha.
+- Solo se actualiza la última ruta (incluidas sus anclas) con el modo interactivo activo;
+  la lectura clásica no crea progreso ni sobrescribe el punto de reanudación.
 - No se envía nada a un servidor. No hay cuentas ni telemetría.
 - El lector puede exportar el JSON o restablecerlo.
 - Completar una sección no se presenta como evidencia de dominio.
 
 ## 7. Rendimiento
 
-- CSS adicional: ~8 KB.
-- JavaScript adicional: ~15 KB, sin dependencias.
+- CSS adicional: ~8,4 KB.
+- JavaScript adicional: ~15,5 KB, sin dependencias.
 - El HTML adicional solo se inyecta en los cuatro capítulos del piloto.
-- Incremento medido en el capítulo más grande del piloto: ~14 KB sin comprimir.
+- Incremento medido en `ch04-01` frente a la variante clásica actual: ~15,1 KB sin comprimir (15 121 B).
 - Los componentes no cargan fuentes, frameworks ni servicios remotos.
-- El JavaScript se ejecuta en todas las páginas, pero termina inmediatamente si no hay
-  capa interactiva.
+- Los recursos interactivos se cargan únicamente en las cuatro páginas del piloto.
+- `print.html` no contiene los suplementos ni carga sus recursos.
 - `theme/a11y.js` añade foco a los bloques de código desplazables y operabilidad por teclado
   al control de la barra lateral; no introduce dependencias.
+
+Usa `./scripts/build.sh`, `./scripts/verify.sh` o `./scripts/build-classic.sh` para obtener
+la salida final. `mdbook build` por sí solo produce una salida intermedia sin finalizar;
+no debe publicarse directamente. Después de `mdbook serve`, cada reconstrucción también
+requiere finalización; para probar la salida final se recomienda el servidor estático
+indicado en `AGENTS.md`.
 
 ## 8. Alternativas futuras
 

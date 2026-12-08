@@ -13,6 +13,10 @@ Sí se inspeccionaron el árbol, la configuración de mdBook, los preprocesadore
 cuestionarios, las extensiones JavaScript y las licencias. La limitación se registra en
 `COMPATIBILITY.md`.
 
+La base de Aquascope se describe en Crichton, Gray y Krishnamurthi, «A Grounded Conceptual
+Model for Ownership Types in Rust», *Proc. ACM Program. Lang.* 7 (OOPSLA2), 2023,
+DOI `10.1145/3622841`. Es evidencia del proyecto de Brown, no de nuestra adaptación.
+
 ## 2. Arquitectura observada
 
 - Es un fork de `rust-lang/book` con el texto del libro modificado en varios capítulos.

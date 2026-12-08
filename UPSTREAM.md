@@ -22,22 +22,30 @@
 
 ## Procedimiento
 
-1. Configura el remoto oficial si aún no existe y obtén la revisión nueva:
+1. El historial local no acredita ascendencia común con el libro oficial. **No uses
+   `git merge upstream/main`**: podría fallar por historiales no relacionados o reemplazar
+   traducciones por inglés. Obtén dos revisiones oficiales fijadas y compara su delta:
 
    ```bash
-   git remote add upstream https://github.com/rust-lang/book.git  # solo la primera vez
-   git fetch upstream
-   git switch -c sync/upstream-$(date +%Y-%m-%d)
-   git merge upstream/main
+   ./scripts/sync-upstream.sh SHA_COMPLETO_DE_LA_REVISION_NUEVA
+   # La base predeterminada es c976903459e37407cfa6964530ea3469957b3549.
+   # Para otra base: ./scripts/sync-upstream.sh SHA_NUEVO SHA_BASE
    ```
 
-   Resuelve los conflictos conservando la traducción y la estructura de anclas. No
-   sobrescribas `interactive/` con contenido upstream.
+   El script obtiene objetos del repositorio oficial por URL, sin depender de `origin`
+   (que apunta a la edición española), y muestra los archivos modificados. No crea ramas,
+   no hace merge, no aplica parches ni publica. Verifica el SHA nuevo en el repositorio
+   oficial antes de ejecutarlo.
+
+   Con el árbol de trabajo limpio, crea una rama local y examina
+   `git diff SHA_BASE SHA_NUEVO -- src listings packages theme book.toml`.
+   Aplica manualmente el delta, conservando la traducción y las anclas. No sobrescribas
+   `interactive/` con contenido upstream ni uses `--allow-unrelated-histories`.
 
 2. Copia la nueva fuente inglesa a `reference/src/` y regenera el HTML inglés si es
    necesario. Actualiza `data/heading-ids.json` con `scripts/extract_heading_ids.py` usando
    ese HTML.
-3. Fusiona los cambios en la rama de traducción.
+3. Traduce y revisa los cambios aplicados antes de integrar la rama local de sincronización.
 4. Ejecuta `python3 scripts/verify_unit.py` para cada unidad modificada.
 5. Regenera anclas y glosario:
 
@@ -60,8 +68,10 @@
 
 ## Detección de drift
 
-- Si upstream renombra un capítulo, `interactive/manifest.json` deja de encontrar el
-  destino y el preprocesador falla con un mensaje explícito.
+- El delta entre revisiones oficiales permite identificar cambios antes de actualizar la
+  copia de referencia; no es un detector automático de cambios remotos.
+- Si se elimina o renombra un destino del piloto, la validación del HTML generado falla
+  al no encontrar las capas y actividades esperadas.
 - `check_interactive.py` compara IDs de quizzes, capítulos y JS; si se añade o elimina una
   actividad sin actualizar el manifiesto, falla.
 - `verify_unit.py` detecta cambios de estructura, código, enlaces y notas en la traducción.

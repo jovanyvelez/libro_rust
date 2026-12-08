@@ -75,7 +75,12 @@ def main() -> int:
                         return 1
                     chunks.append(path.read_text(encoding="utf-8").rstrip())
                 if chunks:
-                    chapter["content"] = (chapter.get("content") or "").rstrip() + "\n\n" + "\n\n".join(chunks) + "\n"
+                    chapter["content"] = (
+                        (chapter.get("content") or "").rstrip()
+                        + "\n\n<!-- trpl-interactive:start -->\n"
+                        + "\n\n".join(chunks)
+                        + "\n<!-- trpl-interactive:end -->\n"
+                    )
             nested = chapter.get("sub_items", [])
             if nested:
                 result = process(nested)

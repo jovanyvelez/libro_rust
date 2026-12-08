@@ -155,9 +155,10 @@ Este archivo se genera con `python3 scripts/progress.py` a partir de `data/statu
 - Búsqueda verificada con palabras acentuadas, ñ, términos en inglés y equivalentes en español.
 - Piloto interactivo: 7 cuestionarios, 3 visualizaciones y progreso local en el capítulo 4.
 - check_interactive.py: manifiesto, preguntas, respuestas, feedback y enlaces válidos.
-- Playwright: 17 pruebas de interacción, accesibilidad, móvil, teclado y modo clásico.
+- Playwright: 22 pruebas de interacción, accesibilidad, móvil, teclado, modo clásico y aislamiento de recursos.
 - axe-core: 0 violaciones detectadas en las cuatro páginas del piloto con el modo activo.
-- La variante clásica se construye sin la capa interactiva y conserva las URLs.
+- La variante clásica y print.html no contienen suplementos ni recursos interactivos; se conservan las URLs.
+- Python: 7 pruebas de regresión del HTML generado y de fragmentos Rust (5 casos contrastados con rustc).
 
 ## Notas de la edición en español
 

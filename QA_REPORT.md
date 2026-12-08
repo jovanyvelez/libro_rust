@@ -42,17 +42,20 @@ incorporaron durante esta evolución para poder comparar.
 
 | Métrica | Antes | Después |
 |---|---:|---:|
-| `index.html` | 22 946 B | 23 078 B |
-| `ch04-01` | 58 655 B | 72 765 B |
-| `print.html` | 2 068 499 B | 2 109 385 B |
+| `index.html` | 22 946 B | 23 091 B |
+| `ch04-01` | 58 655 B | 73 911 B |
+| `print.html` | 2 068 499 B | 2 072 626 B |
 | CSS interactivo | — | 8 408 B |
-| JS interactivo | — | 15 264 B |
+| JS interactivo | — | 15 471 B |
 | Cuestionarios | — | 7 |
 | Visualizaciones | — | 3 |
 
-El incremento del capítulo principal del piloto es de **14 110 bytes** sin comprimir. El CSS
-y el JavaScript adicionales se cargan en todas las páginas, pero el JS termina de inmediato
-si no existe capa interactiva; el HTML adicional solo se inyecta en cuatro capítulos.
+Medición local del 2026-12-08 tras corregir la revisión. El incremento de `ch04-01`
+frente a la variante clásica actual (58 790 B) es de **15 121 bytes** sin comprimir.
+Frente a la línea base histórica también hay diferencias del tema y accesibilidad.
+El CSS y JS interactivos solo se referencian en las cuatro páginas del piloto.
+`print.html` no contiene los suplementos ni carga sus recursos. La variante clásica
+elimina también los archivos generados de esos recursos; conserva `a11y.css` y `a11y.js`.
 
 ## 3. Pruebas ejecutadas
 
@@ -70,12 +73,15 @@ python3 scripts/check_interactive.py book  OK: 7 quizzes, 3 visualizaciones
 - Anclas: **111 páginas**.
 - Unidades clásicas: **114**.
 - La variante clásica no contiene `.trpl-layer`.
+- `python3 scripts/check_interactive.py --classic book-classic`: correcto.
+- 7 pruebas Python: seis regresiones del HTML generado y una con cinco casos contrastados
+  contra rustc (E0382, E0502, E0106, copia de enteros y panic por límite UTF-8).
 
 ### Navegador
 
 ```text
 npm run test:interactive
-17 passed
+22 passed
 ```
 
 Cubre:
@@ -92,7 +98,13 @@ Cubre:
 - móvil sin desbordamiento horizontal;
 - ausencia de peticiones externas atribuibles a la capa;
 - funcionamiento sin JavaScript;
-- estructura accesible.
+- estructura accesible;
+- recursos ausentes fuera del piloto y en la variante estrictamente clásica;
+- impresión sin suplementos;
+- conservación de la reanudación durante la lectura clásica y seguimiento de anclas activo.
+
+Playwright reconstruye ambas variantes y arranca servidores propios en 18766 y 18767.
+No reutiliza servidores existentes; un puerto ocupado hace fallar la ejecución.
 
 ### Accesibilidad
 
@@ -131,6 +143,7 @@ interactiva.
 
 ## 6. Conclusión
 
-El piloto es estable, reproducible y no degrada la edición clásica. Supera las pruebas
-técnicas y de accesibilidad de la capa. No se declara validado pedagógicamente con
-estudiantes; esa validación es el siguiente paso antes de expandir la interactividad.
+El piloto supera las comprobaciones técnicas ejecutadas, incluidas las regresiones de
+aislamiento de recursos y salida clásica. Estas pruebas no demuestran ausencia de toda
+regresión ni validación pedagógica. La revisión editorial y las pruebas con personas
+siguen pendientes antes de expandir la interactividad.

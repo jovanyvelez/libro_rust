@@ -31,20 +31,27 @@ La validación se ejecutó en el entorno de desarrollo con Rust 1.99.1, mdBook 0
 
 | Comprobación | Resultado |
 |---|---|
-| `mdbook build` con capa interactiva | Correcto, sin advertencias de HTML |
+| `./scripts/build.sh` con capa interactiva y finalización | Correcto, sin advertencias de HTML |
 | `./scripts/build-classic.sh` | Correcto; variante sin capa |
 | Enlaces internos | 346 comprobados, 0 rotos |
 | Anclas originales | 111 páginas correctas |
 | Estructura clásica | 114 unidades correctas |
 | `mdbook test` | Todos los ejemplos pasan |
 | `check_interactive.py` | 7 quizzes y 3 visualizaciones válidos |
-| Playwright: interacción | 9 pruebas correctas |
+| Playwright: interacción y reanudación | 11 pruebas correctas |
 | Playwright: accesibilidad y estructura | 3 pruebas correctas |
 | Playwright: capítulos del piloto | 4 pruebas correctas |
 | Playwright: sin JavaScript | 1 prueba correcta |
+| Playwright: aislamiento de recursos, variante clásica e impresión | 3 pruebas correctas |
+| Python: salida generada y fragmentos Rust | 7 pruebas correctas (5 casos Rust) |
 | axe-core sobre las cuatro páginas del piloto | 0 violaciones detectadas |
 
-Total: **17 pruebas de navegador** correctas.
+Total: **22 pruebas de navegador** correctas, más **7 pruebas Python**.
+
+La revisión técnica corrigió las afirmaciones sobre ubicación y copia física de `String`.
+Los diagramas se identifican como modelos pedagógicos. Las respuestas correctas ocupan
+posiciones variadas; las pruebas seleccionan opciones por su texto, no por su posición.
+Esto no sustituye la revisión editorial independiente ni las pruebas con estudiantes.
 
 ### Accesibilidad corregida
 

@@ -16,6 +16,10 @@ interactivo opcional**: 7 cuestionarios, 3 visualizaciones y progreso local. La 
 clásica sigue siendo el modo predeterminado. Consulta [`PROGRESS.md`](PROGRESS.md) e
 [`INTERACTIVE_STATUS.md`](INTERACTIVE_STATUS.md).
 
+> **Estado de desarrollo:** esta evolución vive en la rama local `interactive`. No se ha
+> publicado ni se ha hecho push de estos cambios; la autorización de publicación debe ser
+> explícita.
+
 Comprobaciones principales ya superadas:
 
 - `mdbook build` sin advertencias de HTML.
@@ -24,7 +28,7 @@ Comprobaciones principales ya superadas:
 - Ejemplos de código compilados y ejecutados con `mdbook test`.
 - Búsqueda comprobada con palabras acentuadas, `ñ`, términos en inglés y equivalentes en español.
 - Auditoría terminológica sin incidencias y glosario del lector generado desde `GLOSSARY.md`.
-- Piloto interactivo validado con 7 cuestionarios, 3 visualizaciones y 17 pruebas de navegador.
+- Piloto interactivo comprobado con 7 cuestionarios, 3 visualizaciones y 22 pruebas de navegador.
 - La capa interactiva no realiza peticiones externas y pasa axe-core; la edición clásica funciona sin JavaScript.
 
 ## Fuente de verdad
@@ -116,12 +120,16 @@ El resultado queda en `book/`. La capa interactiva está oculta hasta que se act
 Para previsualizar el sitio:
 
 ```bash
-mdbook serve --open
+python3 -m http.server 8766 --bind 127.0.0.1 -d book
 ```
 
 `mdbook build` ejecuta los preprocesadores `mdbook-trpl-note` y `mdbook-trpl-listing`,
 que requieren compilar `packages/mdbook-trpl` con la toolchain fijada. La primera
 compilación tarda unos segundos; las siguientes reutilizan la caché.
+
+Usa los scripts para construir la salida final: además de mdBook, retiran los suplementos
+de impresión y los recursos interactivos fuera del piloto. `mdbook build` y `mdbook serve`
+por sí solos generan una salida intermedia sin esa finalización.
 
 ## Verificación
 
@@ -135,7 +143,7 @@ El script realiza, como mínimo:
 2. Inyecta las anclas originales en los encabezados traducidos.
 3. Comprueba la estructura de todas las unidades contra `reference/src` (si está
    disponible) o contra el mapa de anclas.
-4. Construye el sitio con mdBook.
+4. Construye el sitio con mdBook y finaliza el HTML (impresión y recursos).
 5. Comprueba enlaces internos, anclas y ausencia de textos sin traducir evidentes.
 
 Para una unidad concreta:

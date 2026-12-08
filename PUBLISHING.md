@@ -1,6 +1,6 @@
 # Publicación del sitio
 
-El sitio es completamente estático y se genera con `mdbook build` en el directorio
+El sitio es completamente estático y se genera con `./scripts/build.sh` en el directorio
 `book/`. No necesita servidor de aplicaciones ni frameworks adicionales.
 
 ## Construcción reproducible
@@ -14,7 +14,11 @@ El flujo:
 1. Genera `src/appendix-08-glosario.md` desde `GLOSSARY.md`.
 2. Inyecta las anclas originales en los encabezados.
 3. Ejecuta `mdbook build` con mdBook 0.5.1 y Rust 1.99.
-4. Comprueba enlaces internos y anclas.
+4. Finaliza el HTML: retira suplementos de impresión y recursos interactivos fuera del piloto.
+5. Comprueba enlaces internos y anclas.
+
+`mdbook build` solo produce una salida intermedia; no la publiques sin ejecutar
+`python3 scripts/finalize_interactive.py book`.
 
 La integración continua de `.github/workflows/es.yml` reproduce este proceso, valida la capa
 interactiva, construye la variante clásica y publica el artefacto de Pages.
@@ -38,9 +42,11 @@ variante estrictamente clásica se genera en `book-classic/` con `./scripts/buil
    `gh-pages`) o configura GitHub Pages para que use el artefacto generado por
    la acción correspondiente.
 
-3. No publiques desde este repositorio de trabajo a un servicio externo sin
-   revisar antes la licencia, la atribución y la revisión de origen. El flujo de
-   CI incluido solo genera el artefacto; no despliega.
+3. No publiques sin autorización explícita y sin revisar antes la licencia, la atribución
+   y la revisión de origen. Los pushes y pull requests solo construyen y verifican.
+   Para desplegar, una persona autorizada debe ejecutar manualmente el workflow
+   **Edición en español** sobre `main` y marcar la entrada `publish`. Una ejecución manual
+   sin esa opción tampoco despliega. Esto documenta el mecanismo, no autoriza a usarlo.
 
 ## Servidor web convencional
 

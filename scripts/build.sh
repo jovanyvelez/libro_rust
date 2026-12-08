@@ -11,6 +11,7 @@ command -v mdbook >/dev/null 2>&1 || {
 python3 scripts/build_glossary.py
 python3 scripts/heading_ids.py
 mdbook build
+python3 scripts/finalize_interactive.py book
 python3 scripts/check_links.py book
 python3 scripts/check_anchors.py book
 

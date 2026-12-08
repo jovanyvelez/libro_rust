@@ -18,7 +18,7 @@
 <p class="trpl-viz-title" role="heading" aria-level="3">Dos slices del mismo <code>String</code></p>
 <div class="trpl-viz-stage">
 <div class="trpl-viz-step" data-step="1" hidden>
-<p>El <code>String</code> posee los bytes de «hola mundo». La variable <code>s</code> guarda el puntero, la longitud y la capacidad.</p>
+<p>El <code>String</code> posee los bytes de «hola mundo». En el diagrama, <code>s</code> representa sus metadatos en la pila y su búfer en el montículo; es una abstracción pedagógica, no una garantía de ubicación física.</p>
 <pre><code class="language-rust">let s = String::from("hola mundo");</code></pre>
 <div class="trpl-memory">
 <div class="trpl-memory-column"><p class="trpl-memory-heading">Pila</p>
@@ -83,9 +83,9 @@ let p = &amp;s[0..1];
 println!("{}", p);</code></pre>
 <fieldset class="trpl-quiz-options" aria-describedby="trpl-q-utf8-prompt">
 <legend>Elige una respuesta</legend>
-<label class="trpl-option"><input type="radio" name="ch04-03-utf8-boundary" value="a" data-correct="true" data-feedback="El corte cae en medio de un carácter UTF-8. Rust no puede formar un &str válido y entra en panic."><span class="trpl-option-text">Entra en panic: el índice 1 no es un límite de carácter; «ñ» ocupa dos bytes.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-03-utf8-boundary" value="b" data-correct="false" data-feedback="El rango 0..1 solo incluye el primer byte, no los dos bytes del carácter «ñ»."><span class="trpl-option-text">Devuelve «ñ» completo.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-03-utf8-boundary" value="c" data-correct="false" data-feedback="No devuelve una cadena vacía: el problema es que el límite no coincide con un carácter completo."><span class="trpl-option-text">Devuelve una cadena vacía.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-03-utf8-boundary" value="a" data-correct="true" data-feedback="El corte cae en medio de un carácter UTF-8. Rust no puede formar un &str válido y entra en panic."><span class="trpl-option-text">Entra en panic: el índice 1 no es un límite de carácter; «ñ» ocupa dos bytes.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-03-utf8-boundary" value="d" data-correct="false" data-feedback="El código compila; el fallo ocurre en tiempo de ejecución al crear el slice."><span class="trpl-option-text">No compila por un error de tipos.</span></label>
 </fieldset>
 <div class="trpl-quiz-actions">
@@ -102,10 +102,10 @@ println!("{}", p);</code></pre>
 <p class="trpl-quiz-prompt" id="trpl-q-slice-borrow-prompt">Si <code>first_word</code> devuelve un <code>&amp;str</code> que apunta al interior de <code>s</code>, ¿qué impide que <code>s</code> se modifique y el slice quede apuntando a otra cosa?</p>
 <fieldset class="trpl-quiz-options" aria-describedby="trpl-q-slice-borrow-prompt">
 <legend>Elige una respuesta</legend>
-<label class="trpl-option"><input type="radio" name="ch04-03-slice-borrow" value="a" data-correct="true" data-feedback="El slice mantiene un préstamo sobre la cadena. Mientras se use, el borrow checker impide modificaciones incompatibles del propietario."><span class="trpl-option-text">El borrow checker: mientras el slice esté activo, <code>s</code> está prestado y no puede modificarse de forma incompatible.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-03-slice-borrow" value="b" data-correct="false" data-feedback="El slice no copia la palabra. Si la copiara, no tendría que preocuparse por la validez de la cadena original."><span class="trpl-option-text">Nada; el slice copia la palabra en una nueva asignación.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-03-slice-borrow" value="c" data-correct="false" data-feedback="Rust no usa un recolector de basura para esto. La seguridad se garantiza en tiempo de compilación mediante préstamos."><span class="trpl-option-text">El recolector de basura mantiene viva la cadena.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-03-slice-borrow" value="d" data-correct="false" data-feedback="El tipo usize solo representa la longitud o un índice; no controla la validez temporal de la referencia."><span class="trpl-option-text">El tipo <code>usize</code> bloquea la modificación.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-03-slice-borrow" value="a" data-correct="true" data-feedback="El slice mantiene un préstamo sobre la cadena. Mientras se use, el borrow checker impide modificaciones incompatibles del propietario."><span class="trpl-option-text">El borrow checker: mientras el slice esté activo, <code>s</code> está prestado y no puede modificarse de forma incompatible.</span></label>
 </fieldset>
 <div class="trpl-quiz-actions">
 <button type="button" class="trpl-quiz-check">Comprobar</button>

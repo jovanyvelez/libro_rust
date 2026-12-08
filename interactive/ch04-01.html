@@ -8,20 +8,21 @@
 
 <div class="trpl-activity">
 <p class="trpl-activity-kicker">Profundización</p>
-<p class="trpl-activity-title" role="heading" aria-level="3">La pila guarda la estructura; el montículo, los bytes</p>
-<p>Una variable de tipo <code>String</code> no contiene directamente el texto. En la pila se guardan tres datos de tamaño fijo: un puntero a los bytes, la longitud que se está usando y la capacidad reservada. Los bytes del texto viven en el montículo. Esta separación explica por qué mover un <code>String</code> es barato: se copian las tres palabras de la pila, no el texto completo.</p>
+<p class="trpl-activity-title" role="heading" aria-level="3">Un modelo para separar los metadatos y los bytes</p>
+<p>Un <code>String</code> contiene un puntero a su búfer, la longitud y la capacidad; los bytes del texto no forman parte de esa estructura. En el diagrama del libro representamos una variable local con esos tres datos en la pila y el búfer en el montículo.</p>
+<p>Es un modelo pedagógico, no una garantía de ubicación física: un <code>String</code> también puede formar parte de un valor alojado en el montículo, y el compilador puede mantener datos en registros o eliminar movimientos. Mover un <code>String</code> transfiere la propiedad sin clonar el texto; no exige copiar físicamente tres palabras de memoria. La capacidad de 4 que muestra el diagrama es ilustrativa, no una garantía de la asignación.</p>
 <p>Cuando el propietario sale del ámbito, Rust ejecuta <code>drop</code> y libera los bytes del montículo. Si dos variables pudieran poseer el mismo <code>String</code>, se liberaría dos veces. El movimiento evita esa doble liberación invalidando el enlace anterior.</p>
 </div>
 
-<div class="trpl-quiz" data-quiz-id="ch04-01-stack-heap" data-explanation="Un String se representa con un puntero, una longitud y una capacidad en la pila. Los bytes del texto están en el montículo. Mover el String copia esas tres palabras, pero no duplica el texto.">
+<div class="trpl-quiz" data-quiz-id="ch04-01-stack-heap" data-explanation="En este modelo de una variable local, los metadatos del String se dibujan en la pila y los bytes en el montículo. Mover el valor transfiere la propiedad sin clonar el texto; el diagrama no garantiza una copia física de los metadatos.">
 <p class="trpl-activity-kicker">Comprueba tu comprensión</p>
-<p class="trpl-quiz-prompt" id="trpl-q-stack-heap-prompt">En <code>let s = String::from("hola");</code>, ¿qué se guarda en la pila y qué se guarda en el montículo?</p>
+<p class="trpl-quiz-prompt" id="trpl-q-stack-heap-prompt">Según el modelo de variable local del diagrama, en <code>let s = String::from("hola");</code>, ¿qué representamos en la pila y qué en el montículo?</p>
 <fieldset class="trpl-quiz-options" aria-describedby="trpl-q-stack-heap-prompt">
 <legend>Elige una respuesta</legend>
-<label class="trpl-option"><input type="radio" name="ch04-01-stack-heap" value="a" data-correct="true" data-feedback="La pila contiene la estructura de tamaño fijo y el montículo contiene los bytes que pueden crecer."><span class="trpl-option-text">En la pila están el puntero, la longitud y la capacidad; en el montículo están los bytes de «hola».</span></label>
-<label class="trpl-option"><input type="radio" name="ch04-01-stack-heap" value="b" data-correct="false" data-feedback="La pila no puede contener texto de tamaño variable: solo datos de tamaño conocido y fijo."><span class="trpl-option-text">Todo el <code>String</code>, incluidos los bytes de «hola», vive en la pila.</span></label>
-<label class="trpl-option"><input type="radio" name="ch04-01-stack-heap" value="c" data-correct="false" data-feedback="La longitud y la capacidad son parte de la estructura fija que acompaña al puntero en la pila. En el montículo solo están los bytes del texto."><span class="trpl-option-text">En la pila solo vive el puntero; la longitud y la capacidad están en el montículo.</span></label>
-<label class="trpl-option"><input type="radio" name="ch04-01-stack-heap" value="d" data-correct="false" data-feedback="El valor del montículo contiene los bytes, no el puntero. El puntero es uno de los datos que viven en la pila."><span class="trpl-option-text">El <code>String</code> completo vive en el montículo, incluido el puntero.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-01-stack-heap" value="b" data-correct="false" data-feedback="Los bytes de este String están en un búfer del montículo, separado de sus metadatos. Esto no impide guardar otros tipos de datos, como un array de bytes de tamaño fijo, en la pila."><span class="trpl-option-text">Todo el <code>String</code>, incluidos los bytes de «hola», vive en la pila.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-01-stack-heap" value="a" data-correct="true" data-feedback="En este diagrama, la pila representa los metadatos de la variable local y el montículo representa el búfer. La ubicación física de un String no es una propiedad garantizada del tipo."><span class="trpl-option-text">En la pila están el puntero, la longitud y la capacidad; en el montículo están los bytes de «hola».</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-01-stack-heap" value="c" data-correct="false" data-feedback="En este diagrama, la longitud y la capacidad forman parte de los metadatos que se representan junto al puntero; no están en el búfer del montículo."><span class="trpl-option-text">En la pila solo vive el puntero; la longitud y la capacidad están en el montículo.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-01-stack-heap" value="d" data-correct="false" data-feedback="El búfer del montículo contiene los bytes, no el puntero. El puntero es uno de los metadatos que el diagrama sitúa junto a la variable local."><span class="trpl-option-text">El <code>String</code> completo vive en el montículo, incluido el puntero.</span></label>
 </fieldset>
 <div class="trpl-quiz-actions">
 <button type="button" class="trpl-quiz-check">Comprobar</button>
@@ -51,11 +52,11 @@
 <div class="trpl-memory-row"><span>[3]</span><span>a</span></div>
 </div>
 </div>
-<p class="trpl-memory-note">La pila y el montículo están separados. El puntero de la pila permite encontrar los bytes.</p>
+<p class="trpl-memory-note">El diagrama separa los metadatos y el búfer. El puntero permite encontrar los bytes; la ubicación de los metadatos es ilustrativa.</p>
 </div>
 
 <div class="trpl-viz-step" data-step="2" hidden>
-<p>Después de <code>let s2 = s1;</code>, se copian las tres palabras de la pila. El montículo no se duplica: <code>s2</code> apunta a los mismos bytes.</p>
+<p>Después de <code>let s2 = s1;</code>, la propiedad pasa a <code>s2</code>. El búfer no se duplica: <code>s2</code> posee los mismos bytes. El diagrama muestra el cambio de propietario, no instrucciones de copia que el compilador deba emitir.</p>
 <div class="trpl-memory">
 <div class="trpl-memory-column"><p class="trpl-memory-heading">Pila</p>
 <div class="trpl-memory-row is-invalid"><span>s1.ptr</span><span>invalidado</span></div>
@@ -83,7 +84,7 @@
   |          -- value moved here
   | println!("{}", s1);
   |                ^^ value borrowed here after move</code></pre>
-<p class="trpl-memory-note">Rust no copia el montículo de forma implícita. Para duplicar el contenido habría que llamar explícitamente a <code>clone</code>, con su coste.</p>
+<p class="trpl-memory-note">Mensaje simplificado con fines didácticos; el texto exacto del compilador puede variar según la versión. Rust no copia el montículo de forma implícita: para duplicar el contenido habría que llamar explícitamente a <code>clone</code>, con su coste.</p>
 </div>
 </div>
 <div class="trpl-viz-controls">
@@ -91,7 +92,7 @@
 <span class="trpl-viz-status" aria-live="polite">Paso 1 de 3</span>
 <button type="button" data-viz-next>Siguiente</button>
 </div>
-<p class="trpl-viz-fallback"><strong>Descripción textual:</strong> antes del movimiento, <code>s1</code> contiene puntero, longitud y capacidad en la pila y el texto en el montículo; después de <code>let s2 = s1;</code>, las tres palabras se copian a <code>s2</code>, el montículo no se duplica y <code>s1</code> queda invalidado. Usar <code>s1</code> produce el error E0382.</p>
+<p class="trpl-viz-fallback"><strong>Descripción textual:</strong> representamos los metadatos de <code>s1</code> en la pila y su búfer en el montículo. Después de <code>let s2 = s1;</code>, <code>s2</code> posee el mismo búfer, sin clonar el texto, y <code>s1</code> deja de ser utilizable. Su uso posterior produce E0382. La ubicación y la copia física de los metadatos no están garantizadas por este modelo.</p>
 </div>
 
 <div class="trpl-quiz" data-quiz-id="ch04-01-move" data-explanation="La asignación mueve la propiedad de s1 a s2. El texto del montículo no se copia y s1 deja de ser utilizable. El compilador detecta el uso posterior de s1 y emite E0382.">
@@ -102,9 +103,9 @@ let s2 = s1;
 println!("{}", s1);</code></pre>
 <fieldset class="trpl-quiz-options" aria-describedby="trpl-q-move-prompt">
 <legend>Elige una respuesta</legend>
-<label class="trpl-option"><input type="radio" name="ch04-01-move" value="a" data-correct="true" data-feedback="El movimiento invalida s1. Aunque los bytes sigan en el montículo, s1 ya no puede usarse como propietario."><span class="trpl-option-text">No compila: <code>s1</code> ya no es válido después del movimiento.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-01-move" value="b" data-correct="false" data-feedback="Un String no implementa Copy. Asignarlo mueve la propiedad; no se duplica el texto de forma implícita."><span class="trpl-option-text">Compila y muestra «hola», porque <code>s1</code> se copia.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-01-move" value="c" data-correct="false" data-feedback="La mutabilidad no es el problema: el error es usar una variable después de que su valor se haya movido."><span class="trpl-option-text">No compila porque falta <code>mut</code> en <code>s1</code>.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-01-move" value="a" data-correct="true" data-feedback="El movimiento invalida s1. Aunque los bytes sigan en el montículo, s1 ya no puede usarse como propietario."><span class="trpl-option-text">No compila: <code>s1</code> ya no es válido después del movimiento.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-01-move" value="d" data-correct="false" data-feedback="El programa ni siquiera llega a ejecutarse: el compilador rechaza el uso de s1 después del movimiento."><span class="trpl-option-text">Compila, pero imprime una cadena vacía.</span></label>
 </fieldset>
 <div class="trpl-quiz-actions">
@@ -122,7 +123,7 @@ println!("{}", s1);</code></pre>
 <p>Cuando <code>s1</code> se mueve a <code>s2</code>, los bytes del montículo siguen existiendo y siguen siendo accesibles a través de <code>s2</code>. Lo que cambia es quién tiene permiso para usarlos como propietario. El compilador invalida el nombre <code>s1</code>, no el dato. Esta distinción importa: el programa no entra en pánico ni libera la memoria en ese instante; simplemente se impide usar el enlace anterior.</p>
 </div>
 
-<div class="trpl-quiz" data-quiz-id="ch04-01-copy" data-explanation="Los enteros tienen un tamaño fijo conocido y implementan el trait Copy. Asignar un i32 copia el valor; no hay montículo que liberar y x sigue siendo válido.">
+<div class="trpl-quiz" data-quiz-id="ch04-01-copy" data-explanation="i32 implementa el trait Copy: asignar copia el valor y x sigue siendo válido. La razón es la implementación del trait, no el tamaño ni la ubicación del valor.">
 <p class="trpl-activity-kicker">Comprueba tu comprensión</p>
 <p class="trpl-quiz-prompt" id="trpl-q-copy-prompt">¿Por qué este programa compila y puede imprimir <code>5</code>?</p>
 <pre><code class="language-rust">let x = 5;
@@ -130,10 +131,10 @@ let y = x;
 println!("{}", x);</code></pre>
 <fieldset class="trpl-quiz-options" aria-describedby="trpl-q-copy-prompt">
 <legend>Elige una respuesta</legend>
-<label class="trpl-option"><input type="radio" name="ch04-01-copy" value="a" data-correct="true" data-feedback="El valor es pequeño, vive por completo en la pila y su tipo implementa Copy; asignarlo no mueve la propiedad de forma que invalide x."><span class="trpl-option-text">Porque <code>i32</code> implementa <code>Copy</code>; el valor se copia y <code>x</code> sigue siendo válido.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-01-copy" value="b" data-correct="false" data-feedback="El movimiento se aplica a tipos que no implementan Copy. Los enteros sí lo implementan, así que no se invalida x."><span class="trpl-option-text">No compila: <code>x</code> se movió a <code>y</code>.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-01-copy" value="c" data-correct="false" data-feedback="La inmutabilidad no decide si hay movimiento. Un entero inmutable se copia; un String inmutable se mueve."><span class="trpl-option-text">Porque <code>x</code> es inmutable.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-01-copy" value="d" data-correct="false" data-feedback="El compilador no inserta clone. Copy es una copia trivial de bits, no una llamada a un método."><span class="trpl-option-text">Porque el compilador inserta automáticamente una llamada a <code>clone</code>.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-01-copy" value="a" data-correct="true" data-feedback="i32 implementa Copy: la asignación copia el valor sin invalidar x. La ubicación física o el tamaño del valor no decide por sí solo si un tipo implementa Copy."><span class="trpl-option-text">Porque <code>i32</code> implementa <code>Copy</code>; el valor se copia y <code>x</code> sigue siendo válido.</span></label>
 </fieldset>
 <div class="trpl-quiz-actions">
 <button type="button" class="trpl-quiz-check">Comprobar</button>

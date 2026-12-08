@@ -99,3 +99,32 @@ secuencia oficial.
 **Decisión:** corregir de forma mínima y local: `role="note"`, rol de botón y teclado para la barra lateral, foco en bloques de código desplazables y altura mínima del enlace activo.
 
 **Consecuencias:** las cuatro páginas del piloto pasan axe; se reduce la deuda de accesibilidad sin tocar el contenido. No se declara conformidad WCAG completa.
+
+## ADR-011 — Finalización verificable de la salida HTML
+
+**Contexto:** mdBook registra los recursos adicionales globalmente y reúne el contenido
+procesado en `print.html`. Ocultar los suplementos con CSS no los elimina de ese documento.
+
+**Decisión:** los scripts de construcción y CI ejecutan `finalize_interactive.py` tras
+mdBook. El preprocesador delimita los suplementos con comentarios; la finalización los
+retira de impresión y elimina las referencias a recursos interactivos fuera del piloto.
+La variante estrictamente clásica elimina además esos recursos generados. Los estilos de
+accesibilidad se mantienen separados en `a11y.css`.
+
+**Consecuencias:** `mdbook build` aislado es una salida intermedia, no publicable.
+El validador inspecciona el directorio indicado y el HTML generado. Playwright reconstruye
+ambas variantes y usa servidores propios sin reutilización.
+
+## ADR-012 — Sincronización por delta y publicación explícita
+
+**Contexto:** el historial de traducción no acredita ascendencia común con upstream;
+la fusión automática no es una estrategia segura. Un push a `main` tampoco equivale a una
+autorización separada de publicación.
+
+**Decisión:** comparar dos SHA oficiales mediante `sync-upstream.sh` sin cambiar ramas ni
+fusionar. Aplicar manualmente el delta sobre la traducción. Pages solo despliega mediante
+`workflow_dispatch` en `main` con `publish=true`.
+
+**Consecuencias:** la sincronización requiere revisión humana y SHA explícitos.
+Los pushes y pull requests verifican, pero no despliegan. No se han ejecutado operaciones
+remotas de sincronización o publicación durante esta corrección.

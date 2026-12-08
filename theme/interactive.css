@@ -468,16 +468,3 @@ html.trpl-interactive .interactive-only {
     display: none !important;
   }
 }
-
-
-/* Mejoras de accesibilidad del tema base. */
-.sidebar a.active {
-  min-height: 24px;
-  display: flex;
-  align-items: center;
-}
-
-pre code[tabindex="0"]:focus-visible {
-  outline: 2px solid var(--trpl-focus);
-  outline-offset: 2px;
-}

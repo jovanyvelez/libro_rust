@@ -25,6 +25,13 @@
       ausencia de peticiones externas de la capa.
 - [x] Auditoría axe de las cuatro páginas del piloto sin violaciones detectables.
 - [x] Validación automatizada de preguntas, respuestas correctas, feedback y enlaces.
+- [x] Recursos interactivos limitados a las páginas del piloto; variante estrictamente
+      clásica e impresión sin suplementos ni referencias a esos recursos.
+- [x] Validación del HTML generado y 7 pruebas Python, incluidas predicciones contrastadas
+      con rustc para los cinco fragmentos de cuestionarios.
+- [x] Visitas clásicas sin modificación del progreso; anclas recordadas en modo activo.
+- [x] Modelo de memoria presentado como abstracción, y respuestas distribuidas entre las
+      cuatro posiciones.
 
 ## Pendiente
 
@@ -51,8 +58,9 @@
 - Cuestionarios: **7**.
 - Visualizaciones: **3**.
 - Capítulos con capa: **4**.
-- Pruebas Playwright: **17** (más las pruebas estructurales y de accesibilidad).
-- Incremento de HTML del capítulo más grande: **~14 KB** sin comprimir.
+- Pruebas Playwright: **22** (incluyen accesibilidad).
+- Pruebas Python: **7**, con cinco casos Rust dentro de una prueba.
+- Incremento de HTML de `ch04-01` frente a la variante clásica actual: **15 121 B**.
 - Peticiones externas atribuibles a la capa: **0**.
 - Peticiones externas de la edición base que se conservan: el playground de Rust de los
   ejemplos clásicos, ya existente antes de esta evolución.

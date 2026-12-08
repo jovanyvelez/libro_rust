@@ -141,8 +141,8 @@ println!("{}", r);</code></pre>
 }</code></pre>
 <fieldset class="trpl-quiz-options" aria-describedby="trpl-q-dangling-prompt">
 <legend>Elige una respuesta</legend>
-<label class="trpl-option"><input type="radio" name="ch04-02-dangling" value="a" data-correct="true" data-feedback="s se libera al final de dangle. La referencia devuelta quedaría colgante; el compilador rechaza la función porque no hay un tiempo de vida válido para el retorno."><span class="trpl-option-text">No compila: devuelve una referencia a un valor local que se libera al terminar la función.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-02-dangling" value="b" data-correct="false" data-feedback="Que el texto esté en el montículo no salva la referencia: el propietario local se libera y la referencia quedaría apuntando a memoria no válida."><span class="trpl-option-text">Compila porque el <code>String</code> está en el montículo.</span></label>
+<label class="trpl-option"><input type="radio" name="ch04-02-dangling" value="a" data-correct="true" data-feedback="s se libera al final de dangle. La referencia devuelta quedaría colgante; el compilador rechaza la función porque no hay un tiempo de vida válido para el retorno."><span class="trpl-option-text">No compila: devuelve una referencia a un valor local que se libera al terminar la función.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-02-dangling" value="c" data-correct="false" data-feedback="No se ejecuta ni devuelve vacío: es un error detectado en tiempo de compilación."><span class="trpl-option-text">Compila, pero devuelve una cadena vacía.</span></label>
 <label class="trpl-option"><input type="radio" name="ch04-02-dangling" value="d" data-correct="false" data-feedback="La mutabilidad no es la causa. El problema es la validez temporal de la referencia devuelta."><span class="trpl-option-text">No compila solo porque falta <code>mut</code>.</span></label>
 </fieldset>

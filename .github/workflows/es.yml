@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main, es]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Autorizar publicación en GitHub Pages (solo main)"
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -55,16 +61,8 @@ jobs:
           rustc -Vv
           mdbook --version
 
-      - name: Generar glosario y anclas
-        run: |
-          python3 scripts/build_glossary.py
-          python3 scripts/heading_ids.py
-
       - name: Construir el sitio
-        run: |
-          mdbook build
-          python3 scripts/check_links.py book
-          python3 scripts/check_anchors.py book
+        run: ./scripts/build.sh
 
       - name: Auditar terminología
         run: python3 scripts/audit_terminology.py
@@ -73,7 +71,9 @@ jobs:
         run: python3 scripts/audit_book.py
 
       - name: Validar capa interactiva
-        run: python3 scripts/check_interactive.py book
+        run: |
+          python3 scripts/check_interactive.py book
+          python3 -m unittest discover -s tests -p 'test_*.py'
 
       - name: Construir variante clásica
         run: ./scripts/build-classic.sh
@@ -97,7 +97,7 @@ jobs:
 
   deploy:
     name: Desplegar en GitHub Pages
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish == true
     needs: build
     runs-on: ubuntu-latest
     environment:
