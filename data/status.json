@@ -815,7 +815,7 @@
     "check_interactive.py: manifiesto, preguntas, respuestas, feedback y enlaces válidos.",
     "Playwright: 52 pruebas superadas; axe-core sin infracciones en las diez páginas con capa y en la portada. Consulta QA_REPORT.md.",
     "La variante clásica y print.html no contienen suplementos ni recursos interactivos; se conservan las URLs.",
-    "Python: 18 pruebas de regresión del sitio, la capa y los fragmentos Rust (36 casos contrastados con rustc).",
+    "Python: 19 pruebas de regresión del sitio, la capa y los fragmentos Rust (36 casos contrastados con rustc).",
     "La capa no incluye bloques playground ni ejecución externa de Rust; los bloques se comprueban en el HTML generado.",
     "Portada y selector de edición: botones sin navegación circular, capítulo y ancla conservados; metadatos, sitemap y Open Graph generados.",
     "Auditoría del código de los cuestionarios: sin comillas tipográficas, espacios invisibles ni guiones Unicode; código mostrado y copiado equivalente.",

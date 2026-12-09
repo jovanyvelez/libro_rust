@@ -50,6 +50,8 @@ Comprobaciones principales ya superadas:
 
 - `./scripts/build.sh` sin advertencias de HTML.
 - 372 enlaces internos y 111 páginas con las anclas originales conservadas.
+- Enlaces a la documentación oficial normalizados a `doc.rust-lang.org`; 30 destinos
+  únicos comprobados con HTTP 200.
 - Pruebas de navegador, Python y Rust; los detalles y la cifra vigente están en
   [`QA_REPORT.md`](QA_REPORT.md).
 - Estructura, bloques de código y directivas verificados en las 114 unidades.

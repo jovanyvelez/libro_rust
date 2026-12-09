@@ -188,6 +188,8 @@ remotos ni se publicó desde este entorno durante esta intervención**.
   TOML de origen, ni en `interactive/*.html`, ni en el HTML publicado. No hay una opción
   de tipografía inteligente en mdBook que las introduzca. Se añadieron guardas para
   detectar cualquier regresión futura.
+- Los enlaces a la documentación oficial se normalizan en la salida publicada: 30 destinos
+  únicos de `reference`, `std`, `nomicon` y `unstable-book` respondieron HTTP 200.
 - La anatomía de diagnósticos se comprueba contra la salida real de `rustc 1.99`:
   `E0308` con `expected`/`found`, `E0384` con un bloque `help` y una advertencia de
   variable sin usar. Los fragmentos del catálogo conservan sus 8 anclas públicas.
@@ -240,9 +242,11 @@ con una revisión oficial posterior.
   el CSS de la capa y `edition.js`, y la prueba de sesión nueva verifica que no hay
   progreso heredado.
 - **Comprobaciones ejecutadas:** `./scripts/verify.sh`, `./scripts/test_examples.sh`,
-  `npm run test:interactive` (52 pruebas) y 18 pruebas Python. Los resultados concretos
+  `npm run test:interactive` (52 pruebas) y 19 pruebas Python. Los resultados concretos
   son los de la tabla anterior.
-- **Defectos corregidos:** falta de una explicación del modelo de compilación antes de los
+- **Defectos corregidos:** enlace `../reference/const_eval.html` roto en GitHub Pages y
+  normalización de los demás enlaces `../std`, `../nomicon` y `../unstable-book` a
+  `doc.rust-lang.org`; falta de una explicación del modelo de compilación antes de los
   diagnósticos; guía de errores sin anatomía ni orden por prerrequisitos; enlace
   `[traducciones]` sin resolver; títulos de diagnóstico con marcas Markdown; carrera de
   metadatos del playground; contraste del enlace activo del índice en temas oscuros;

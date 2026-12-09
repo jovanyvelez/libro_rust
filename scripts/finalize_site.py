@@ -43,6 +43,12 @@ SWITCHER_RE = re.compile(
     re.S,
 )
 SIDEBAR_RE = re.compile(r'(<nav id="mdbook-sidebar"[^>]*>)', re.S)
+DOCS_LINK_RE = re.compile(r'href="\.\./(reference|std|nomicon|unstable-book)/([^"]+)"')
+
+
+def rewrite_docs_links(text: str) -> str:
+    """Los enlaces del libro oficial a ../std y ../reference no existen bajo /libro_rust/."""
+    return DOCS_LINK_RE.sub(r'href="https://doc.rust-lang.org/\1/\2"', text)
 
 
 def page_url(rel: str, classic: bool, index: bool) -> str:
@@ -157,18 +163,17 @@ def meta_block(
 
 def finalize_page(path: Path, book: Path) -> str | None:
     rel = path.relative_to(book).as_posix()
+    text = rewrite_docs_links(path.read_text(encoding="utf-8"))
     if rel in {"print.html", "404.html", "toc.html"} or rel.endswith("/print.html") or rel.endswith("/404.html"):
         if rel.endswith("404.html"):
-            text = path.read_text(encoding="utf-8")
             text = ROBOTS_RE.sub("", text)
             text = text.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
-            path.write_text(text, encoding="utf-8")
+        path.write_text(text, encoding="utf-8")
         return None
 
     classic = rel.startswith("clasico/")
     page_rel = rel[len("clasico/") :] if classic else rel
     index = page_rel == "index.html"
-    text = path.read_text(encoding="utf-8")
     match = TITLE_RE.search(text)
     raw_title = match.group(1) if match else "El lenguaje de programación Rust"
     title = page_title(raw_title, index)

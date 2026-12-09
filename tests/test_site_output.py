@@ -114,6 +114,14 @@ class SiteOutputTests(unittest.TestCase):
         self.assertIn("bytecode", page)
         self.assertIn("enlazador", page)
 
+    def test_official_documentation_links_are_absolute(self):
+        page = read("ch03-01-variables-and-mutability.html")
+        self.assertIn('href="https://doc.rust-lang.org/reference/const_eval.html"', page)
+        for html in BOOK.rglob("*.html"):
+            text = html.read_text(encoding="utf-8", errors="replace")
+            for section in ("reference", "std", "nomicon", "unstable-book"):
+                self.assertNotIn(f'href="../{section}/', text, str(html))
+
     def test_metadata_and_discovery_files(self):
         cover = read("index.html")
         self.assertIn("Edición comunitaria en español", cover)

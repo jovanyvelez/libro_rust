@@ -224,3 +224,23 @@ Los diagnósticos reproducidos se obtienen con `rustc 1.99` y se validan en las 
 a ella y se centra en el modelo mental. La edición clásica conserva el recurso como página
 adicional visible y marcada, con avisos estáticos pero sin actividades. La variante clásica no depende de
 JavaScript para leerlo. Las URLs y anclas anteriores siguen funcionando.
+
+## ADR-019 — Enlaces a la documentación oficial bajo GitHub Pages
+
+**Contexto:** el libro oficial enlaza a la referencia, la biblioteca estándar, el Nomicon
+y el unstable book con rutas relativas como `../reference/...` o `../std/...`. En
+`doc.rust-lang.org` funcionan porque el libro vive en `/book/`; en nuestro sitio, bajo
+`/libro_rust/`, se resuelven como `/libro_rust/reference/...` y devuelven 404. El enlace
+reportado fue la sección de evaluación de constantes del capítulo 3.1.
+
+**Decisión:** `finalize_site.py` normaliza en la salida publicada los enlaces a
+`reference`, `std`, `nomicon` y `unstable-book` hacia
+`https://doc.rust-lang.org/<sección>/...`. La ficha de `const_eval` se corrigió además en
+la fuente. La fuente conserva los enlaces del original para facilitar la comparación y la
+sincronización; la normalización es una adaptación de publicación y se aplica a las dos
+ediciones y a `print.html`.
+
+**Consecuencias:** los enlaces funcionan en GitHub Pages sin depender de rutas que no
+publicamos. `mdbook build` aislado sigue siendo una salida intermedia; la salida
+publicable exige `finalize_site.py`. La prueba del sitio comprueba que no queda ningún
+`href="../reference/`, `../std/`, `../nomicon/` o `../unstable-book/`.

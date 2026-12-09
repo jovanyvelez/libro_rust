@@ -113,6 +113,8 @@ estático. Mantén la estructura de archivos y las rutas relativas.
 - [ ] El recurso de compilación y los avisos del capítulo 1 se ven en ambas ediciones,
       pero no en `print.html`.
 - [ ] La guía de errores conserva `diagnosticos-rust` y las anclas `diagnostico-e####`.
+- [ ] No quedan enlaces `../reference`, `../std`, `../nomicon` ni `../unstable-book`
+      en el HTML publicado; los destinos de `doc.rust-lang.org` responden.
 - [ ] `book/sitemap.xml`, `book/robots.txt` y `book/og-cover.png` existen.
 - [ ] La capa no introduce peticiones externas ni telemetría.
 

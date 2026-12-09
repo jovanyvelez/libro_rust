@@ -61,8 +61,9 @@ git status --short
   intermedia, no publicable.
 - `scripts/finalize_site.py` se ejecuta después de copiar la variante clásica: añade
   metadatos por página, canónico, Open Graph, el selector de edición, `sitemap.xml`,
-  `robots.txt` y la imagen social. `theme/edition.js` conserva el ancla al cambiar de
-  edición; no toca `localStorage`.
+  `robots.txt`, la imagen social y la normalización de enlaces a la documentación
+  oficial. `theme/edition.js` conserva el ancla al cambiar de edición; no toca
+  `localStorage`.
 - La edición por defecto (`book/`) conserva el texto clásico y añade la capa
   interactiva oculta; el lector decide activarla. La portada nueva presenta las dos
   ediciones. `build-classic.sh` publica además una copia estrictamente clásica en
