@@ -32,8 +32,8 @@ test.describe('accesibilidad de la capa interactiva', () => {
     await page.reload();
     await page.locator('#trpl-interactive-toggle').click();
 
-    await expect(page.locator('.trpl-quiz fieldset legend')).toHaveCount(4);
-    await expect(page.locator('.trpl-quiz .trpl-quiz-feedback[role="status"]')).toHaveCount(4);
+    await expect(page.locator('.trpl-quiz fieldset legend')).toHaveCount(6);
+    await expect(page.locator('.trpl-quiz .trpl-quiz-feedback[role="status"]')).toHaveCount(6);
     await expect(page.locator('.trpl-viz .trpl-viz-fallback')).toHaveCount(1);
     await expect(page.locator('.trpl-viz [data-viz-prev]')).toHaveAttribute('disabled', '');
   });
@@ -53,10 +53,24 @@ test.describe('accesibilidad de la capa interactiva', () => {
   });
 });
 
+test('la portada y el selector de edición pasan axe en tema claro y oscuro', async ({ page }) => {
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('/');
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations, `violaciones en portada (${scheme})`).toEqual([]);
+  }
+});
+
 test('las páginas con actividades pasan axe con el modo activo', async ({ page }) => {
   test.setTimeout(90_000);
   const pages = [
     '/ch03-01-variables-and-mutability.html',
+    '/ch03-02-data-types.html',
+    '/ch03-03-how-functions-work.html',
+    '/ch03-05-control-flow.html',
     '/ch04-00-understanding-ownership.html',
     '/ch04-01-what-is-ownership.html',
     '/ch04-02-references-and-borrowing.html',

@@ -1,0 +1,66 @@
+/*
+ * Selector permanente entre la edición clásica y la interactiva.
+ * El marcado se inserta en el HTML final; este archivo solo completa el enlace
+ * con el ancla actual y mejora las etiquetas accesibles.
+ */
+
+.trpl-edition-switcher {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  right: 0;
+  left: 0;
+  box-sizing: border-box;
+  margin: 0.65rem 0.75rem 0.35rem;
+  padding: 0.55rem 0.6rem 0.5rem;
+  border: 1px solid var(--table-border-color);
+  border-radius: 7px;
+  background: var(--bg);
+  font-size: 0.8rem;
+}
+
+#mdbook-sidebar.has-edition-switcher .sidebar-scrollbox {
+  top: 5.6rem;
+}
+
+.trpl-edition-switcher-label {
+  margin: 0 0 0.35rem;
+  color: var(--sidebar-fg);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trpl-edition-switcher-links {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.trpl-edition-switcher a {
+  flex: 1;
+  padding: 0.3rem 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--sidebar-fg);
+  text-align: center;
+  text-decoration: none;
+}
+
+.trpl-edition-switcher a:hover {
+  border-color: var(--table-border-color);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.trpl-edition-switcher a[aria-current="page"] {
+  border-color: var(--table-border-color);
+  background: var(--quote-bg);
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.trpl-edition-switcher a:focus-visible {
+  outline: 2px solid var(--links);
+  outline-offset: 2px;
+}

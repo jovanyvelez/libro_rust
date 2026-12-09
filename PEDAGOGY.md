@@ -92,8 +92,8 @@ la dificultad de la tabla es una hipótesis editorial, no un resultado con estud
 |---|---|---|
 | 1. Primeros pasos | Distinguir `rustc` de Cargo y verificar la instalación. | Clásica: instalación y dos saludos verificables. |
 | 2. Adivinanzas | Separar entrada, conversión y decisiones de control. | Clásica: el proyecto incremental aporta práctica y errores reales. |
-| 3. Conceptos comunes | Diferenciar sombreado y mutabilidad; expresión y sentencia. | Clásica con apoyo del diagnóstico E0308; prueba breve de mutabilidad adaptada de Brown. |
-| 4. Propiedad | Rastrear qué enlace puede usarse después de mover, prestar o cortar el valor. | Actividades intercaladas, diagramas, comparación movimiento/clonación/copia, ejercicios y primer lote de Brown. |
+| 3. Conceptos comunes | Diferenciar sombreado y mutabilidad; expresión y sentencia; límites de tipos y control de flujo. | Cobertura completa de Brown (20/20) en variables, tipos, funciones y flujo de control; actividades intercaladas y diagnóstico E0308. |
+| 4. Propiedad | Rastrear qué enlace puede usarse después de mover, prestar o cortar el valor. | Actividades intercaladas, diagramas, comparación movimiento/clonación/copia, ejercicios y preguntas adaptadas de Brown. |
 | 5. Estructuras | Distinguir un método de una función asociada y razonar sobre `self`. | Clásica: el programa del rectángulo progresa de parámetros a métodos y deja variantes comparables. |
 | 6. Enumeraciones | Identificar qué variantes cubre cada brazo y qué información se descarta. | Clásica: `Option`, `match` y control de flujo conciso cubren exhaustividad; una práctica cruzada con el cap. 19 es opcional. |
 | 7. Módulos | Separar la visibilidad de la resolución de nombres. | Clásica: el ejemplo del restaurante permite cambiar rutas y comprobar accesos. |

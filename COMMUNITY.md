@@ -23,10 +23,11 @@ para propiedad, préstamos, slices y tiempos de vida.
 - Traducción de 114 unidades y 188 615 palabras.
 - 33 unidades con revisión independiente; el resto con verificación estructural y
   muestreo.
-- 357 enlaces internos y 111 páginas con anclas originales.
+- 359 enlaces internos y 111 páginas con anclas originales.
 - `mdbook test` correcto.
-- 32 pruebas de navegador para la capa interactiva.
-- axe-core sin violaciones en las seis páginas con actividades.
+- 38 cuestionarios, 3 visualizaciones y cobertura completa del capítulo 3 de Brown.
+- 48 pruebas de navegador para la capa interactiva, la portada y el selector de edición.
+- axe-core sin violaciones en las nueve páginas con actividades y en la portada.
 - CI reproducible en GitHub Actions.
 - Glosario, guía de estilo, estrategia de sincronización y registro de decisiones.
 - Licencia dual MIT/Apache-2.0 y atribuciones en `CREDITS.md`.

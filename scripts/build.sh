@@ -15,5 +15,6 @@ python3 scripts/finalize_interactive.py book
 python3 scripts/check_links.py book
 python3 scripts/check_anchors.py book
 ./scripts/build-classic.sh
+python3 scripts/finalize_site.py book
 
 echo "Sitio generado en $(pwd)/book"

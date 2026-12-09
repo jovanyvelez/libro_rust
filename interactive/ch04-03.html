@@ -1,12 +1,12 @@
 <section class="interactive-only trpl-layer" data-chapter-id="ch04-03" data-chapter-title="El tipo slice" aria-labelledby="trpl-ch04-03-title" role="region">
 
+<!-- trpl-before: string-literals-as-slices -->
 <div class="trpl-layer-header">
 <p class="trpl-overline">Edición interactiva · material adicional</p>
 <p class="trpl-layer-title" id="trpl-ch04-03-title" role="heading" aria-level="2">Slices: una vista, no una copia</p>
 <p class="trpl-layer-intro">Un slice permite referirse a una parte contigua de una colección sin copiarla. Para entenderlo, conviene separar tres cosas: los datos originales, la posición inicial y la longitud de la vista.</p>
 </div>
 
-<!-- trpl-before: string-literals-as-slices -->
 <div class="trpl-activity">
 <p class="trpl-activity-kicker">Profundización</p>
 <p class="trpl-activity-title" role="heading" aria-level="3">Puntero y longitud, sin propiedad</p>
@@ -126,6 +126,62 @@ println!("{}", word);</code></pre>
 
 <!-- /trpl-before -->
 
+<!-- trpl-before: other-slices -->
+<div class="trpl-quiz" data-quiz-id="brown-ch04-03-str-size" data-explanation="&String es un puntero de 8 bytes; &str es un puntero y una longitud, 16 bytes en una arquitectura de 64 bits. Por eso s3 ocupa más que s2." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch04-04-slices.toml:7fbda6e4-dca7-458e-ab52-fab03181f90b">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-str-size">En una arquitectura de 64 bits, considera <code>s2: &amp;String</code> y <code>s3: &amp;str</code> en este programa. ¿Qué afirmación sobre sus tamaños es correcta?</p>
+<pre><code class="language-rust noplayground">fn main() {
+    let s = String::from("hello");
+    let s2: &amp;String = &amp;s;
+    let s3: &amp;str = &amp;s[..];
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-str-size">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch04-03-str-size" value="a" data-correct="false" data-feedback="&String solo guarda un puntero; &str añade una longitud, así que no ocupan lo mismo."><span class="trpl-option-text"><code>s3</code> ocupa los mismos bytes que <code>s2</code>.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch04-03-str-size" value="b" data-correct="false" data-feedback="Un slice necesita más información que un puntero simple: además de la dirección, guarda la longitud."><span class="trpl-option-text"><code>s3</code> ocupa menos bytes que <code>s2</code>.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch04-03-str-size" value="c" data-correct="true" data-feedback="Un &str es un puntero grueso: dirección y longitud. En 64 bits son 16 bytes frente a los 8 de &String."><span class="trpl-option-text"><code>s3</code> ocupa más bytes que <code>s2</code>.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#string-slices">slices de cadena</a>.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="brown-ch04-03-as-bytes-mutate" data-quiz-type="tracing" data-expected-compile="false" data-expected-line="5" data-explanation="s.as_bytes() produce un préstamo inmutable que dura todo el bucle; push_str necesita un préstamo mutable. El error señala la línea 5." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch04-04-slices.toml:adcfc154-03bd-470a-bacb-b3cad97cfc7f">
+<p class="trpl-activity-kicker">Analiza la ejecución</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-as-bytes-mutate">¿Compila este programa? Si no compila, indica la línea del primer error.</p>
+<pre><code class="language-rust noplayground">fn main() {
+    let mut s = String::from("hello");
+    for &amp;item in s.as_bytes().iter() {
+        if item == b'l' {
+            s.push_str(" world");
+        }
+    }
+    println!("{s}");
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-as-bytes-mutate">
+<legend>¿Compila?</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch04-03-as-bytes-mutate" value="compila" data-correct="false" data-feedback="El bucle mantiene un préstamo inmutable de s mientras intenta modificarlo con push_str."><span class="trpl-option-text">Sí, compila.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch04-03-as-bytes-mutate" value="no-compila" data-correct="true" data-feedback="No se puede tomar &amp;mut s mientras el iterador de as_bytes conserva un préstamo inmutable. La línea 5 es la mutación."><span class="trpl-option-text">No compila.</span></label>
+</fieldset>
+<div class="trpl-tracing-compiles" hidden>
+<label>Salida estándar <textarea class="trpl-tracing-stdout" rows="2" placeholder="Escribe la salida exacta"></textarea></label>
+</div>
+<div class="trpl-tracing-error" hidden>
+<label>Línea del error <input class="trpl-tracing-line" type="number" min="1" inputmode="numeric"></label>
+</div>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#string-slices">slices de cadena</a> y <a href="ch04-02-references-and-borrowing.html#the-rules-of-references">reglas de las referencias</a>.</p>
+</div>
+<!-- /trpl-before -->
 <button type="button" class="trpl-complete" data-complete-chapter="ch04-03" aria-pressed="false">Marcar sección como completada</button>
 
 </section>

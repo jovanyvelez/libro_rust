@@ -19,6 +19,39 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 INTERACTIVE = ROOT / "interactive"
 MANIFEST = json.loads((INTERACTIVE / "manifest.json").read_text(encoding="utf-8"))
+INVENTORY = json.loads((ROOT / "data" / "brown-quiz-inventory.json").read_text(encoding="utf-8"))
+BROWN_REVISION = INVENTORY["source"]["revision"]
+BROWN_QUESTIONS = {
+    (item["file"], question_id)
+    for item in INVENTORY["files"]
+    for question_id in item["question_ids"]
+}
+BROWN_SOURCE = re.compile(
+    r"brown:cognitive-engineering-lab/rust-book@([0-9a-f]+):quizzes/([^:]+):([0-9a-f-]{36})"
+)
+FORBIDDEN_CODE = {
+    "\u201c": "comilla tipográfica de apertura",
+    "\u201d": "comilla tipográfica de cierre",
+    "\u2018": "apóstrofo tipográfico de apertura",
+    "\u2019": "apóstrofo tipográfico de cierre",
+    "\u2010": "guion Unicode",
+    "\u2011": "guion duro",
+    "\u2013": "guion medio",
+    "\u2014": "guion largo",
+    "\u2212": "signo menos Unicode",
+    "\u00a0": "espacio duro",
+    "\u202f": "espacio fino duro",
+    "\u200b": "espacio de ancho cero",
+    "\u200c": "no-joiner de ancho cero",
+    "\u200d": "joiner de ancho cero",
+    "\u200e": "marca de izquierda a derecha",
+    "\u200f": "marca de derecha a izquierda",
+    "\u2060": "word joiner",
+    "\u180e": "separador vocálico mongol",
+    "\u2028": "separador de línea",
+    "\u2029": "separador de párrafo",
+    "\ufeff": "marca de orden de bytes",
+}
 JS = (ROOT / "theme" / "interactive.js").read_text(encoding="utf-8")
 
 
@@ -33,6 +66,7 @@ class LayerParser(HTMLParser):
         self.headings: list[str] = []
         self.current_quiz: dict | None = None
         self.current_viz: dict | None = None
+        self.current_code: list[str] | None = None
         self.quiz_depth = 0
         self.viz_depth = 0
 
@@ -58,6 +92,8 @@ class LayerParser(HTMLParser):
                 "expected_compile": attrs.get("data-expected-compile", ""),
                 "expected_stdout": attrs.get("data-expected-stdout", ""),
                 "expected_line": attrs.get("data-expected-line", ""),
+                "source": attrs.get("data-source", ""),
+                "code": [],
             }
             self.quizzes.append(self.current_quiz)
             self.quiz_depth = 1
@@ -69,6 +105,8 @@ class LayerParser(HTMLParser):
             self.current_quiz["legends"] += 1
         if self.current_quiz is not None and "trpl-quiz-prompt" in classes:
             self.current_quiz["prompt"] = True
+        if tag == "code" and self.current_quiz is not None:
+            self.current_code = []
 
         if tag == "div" and "trpl-viz" in classes:
             self.current_viz = {"id": attrs.get("data-viz-id", ""), "steps": 0, "prev": False, "next": False}
@@ -83,7 +121,14 @@ class LayerParser(HTMLParser):
         if self.current_viz is not None and attrs.get("data-viz-next") is not None:
             self.current_viz["next"] = True
 
+    def handle_data(self, data: str) -> None:
+        if self.current_code is not None:
+            self.current_code.append(data)
+
     def handle_endtag(self, tag: str) -> None:
+        if tag == "code" and self.current_code is not None and self.current_quiz is not None:
+            self.current_quiz["code"].append("".join(self.current_code))
+            self.current_code = None
         if tag == "div" and self.current_quiz is not None:
             self.quiz_depth -= 1
             if self.quiz_depth <= 0:
@@ -145,6 +190,7 @@ def main() -> int:
     expected: dict[str, list[LayerParser]] = {}
     all_viz: list[str] = []
     chapters_seen: set[str] = set()
+    brown_sources: dict[tuple[str, str], str] = {}
 
     chapter_to_page = {}
     for source, files in MANIFEST["chapters"].items():
@@ -187,6 +233,12 @@ def main() -> int:
                     errors.append(f"{quiz_id}: explicación ausente o demasiado breve")
                 if quiz["legends"] != 1:
                     errors.append(f"{quiz_id}: debe tener exactamente un legend")
+                for code in quiz["code"]:
+                    if "\r" in code:
+                        errors.append(f"{quiz_id}: retorno de carro en un fragmento de código")
+                    for character, label in FORBIDDEN_CODE.items():
+                        if character in code:
+                            errors.append(f"{quiz_id}: {label} en un fragmento de código")
                 if quiz["type"] == "short":
                     text_inputs = [i for i in quiz["inputs"] if i.get("type") == "text"]
                     if len(text_inputs) != 1:
@@ -201,16 +253,44 @@ def main() -> int:
                     if quiz["expected_compile"] == "false" and not quiz["expected_line"]:
                         errors.append(f"{quiz_id}: Tracing no compilable no declara data-expected-line")
                 else:
+                    kinds = {option.get("type") for option in quiz["inputs"]}
                     correct = [i for i in quiz["inputs"] if i.get("data-correct") == "true"]
-                    if len(correct) != 1:
-                        errors.append(f"{quiz_id}: debe haber exactamente una respuesta correcta; hay {len(correct)}")
+                    if "checkbox" in kinds:
+                        if kinds != {"checkbox"}:
+                            errors.append(f"{quiz_id}: mezcla radios y casillas en una selección múltiple")
+                        if len(correct) < 2:
+                            errors.append(f"{quiz_id}: una selección múltiple necesita al menos dos respuestas correctas")
+                        if len(correct) == len(quiz["inputs"]):
+                            errors.append(f"{quiz_id}: una selección múltiple necesita al menos un distractor")
                     else:
-                        correct_positions.append(quiz["inputs"].index(correct[0]))
+                        if kinds != {"radio"}:
+                            errors.append(f"{quiz_id}: las opciones deben ser radios o casillas, no {sorted(str(k) for k in kinds)}")
+                        if len(correct) != 1:
+                            errors.append(f"{quiz_id}: debe haber exactamente una respuesta correcta; hay {len(correct)}")
+                        else:
+                            correct_positions.append(quiz["inputs"].index(correct[0]))
                     if len(quiz["inputs"]) < 2:
                         errors.append(f"{quiz_id}: debe tener al menos dos opciones")
                     for index, option in enumerate(quiz["inputs"], start=1):
                         if not option.get("data-feedback", "").strip():
                             errors.append(f"{quiz_id}: la opción {index} no tiene data-feedback")
+                if quiz["source"]:
+                    match = BROWN_SOURCE.fullmatch(quiz["source"])
+                    if not match:
+                        errors.append(f"{quiz_id}: data-source de Brown con formato inválido")
+                    else:
+                        revision, source_file, source_id = match.groups()
+                        if not BROWN_REVISION.startswith(revision):
+                            errors.append(f"{quiz_id}: revisión de Brown distinta de la inventariada")
+                        if (source_file, source_id) not in BROWN_QUESTIONS:
+                            errors.append(f"{quiz_id}: la pregunta de Brown no existe en el inventario")
+                        if (source_file, source_id) in brown_sources:
+                            errors.append(
+                                f"{quiz_id}: pregunta de Brown duplicada; ya está en {brown_sources[(source_file, source_id)]}"
+                            )
+                        brown_sources[(source_file, source_id)] = quiz_id
+                elif quiz_id.startswith("brown-"):
+                    errors.append(f"{quiz_id}: falta data-source de Brown")
             for viz in parser.viz:
                 all_viz.append(viz["id"])
                 if not viz["id"]:
@@ -309,7 +389,14 @@ def check_output(book: Path, expected: dict[str, list[LayerParser]], errors: lis
             for tag, attrs in parser.tags if tag in {"link", "script"}
         ]
         interactive_assets = [asset for asset in assets if re.search(r"(?:^|/)interactive(?:-[a-f0-9]+)?\.(css|js)$", asset)]
-        if bool(sources):
+        is_cover = 'class="trpl-cover"' in text
+        if is_cover:
+            if len(interactive_assets) != 1 or not interactive_assets[0].endswith(".css"):
+                errors.append(f"{name}: la portada debe cargar solo el CSS interactivo")
+            for asset in interactive_assets:
+                if not (book / asset).is_file():
+                    errors.append(f"{name}: recurso inexistente {asset}")
+        elif bool(sources):
             if len(interactive_assets) != 2:
                 errors.append(f"{name}: se esperan CSS y JS interactivos")
             for asset in interactive_assets:

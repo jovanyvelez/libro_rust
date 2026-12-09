@@ -40,7 +40,7 @@ class IdParser(HTMLParser):
 def page_for_source(path: Path, src_dir: Path) -> str:
     rel = path.relative_to(src_dir).as_posix()
     if rel == "title-page.md":
-        return "index.html"
+        return "title-page.html"
     if rel == "404.md":
         return "404.html"
     return rel.removesuffix(".md") + ".html"

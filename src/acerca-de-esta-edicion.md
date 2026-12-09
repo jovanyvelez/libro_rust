@@ -47,7 +47,7 @@ mediante atributos explícitos de encabezado (`{#...}`). El texto visible está 
 las anclas siguen siendo las del libro original. De este modo, los enlaces internos,
 las referencias cruzadas y los enlaces profundos externos siguen funcionando.
 
-## Licencia y atribución
+## Licencia y atribución {#licencia-y-atribucion}
 
 El libro original se distribuye bajo una licencia dual MIT/Apache-2.0. Esta adaptación se
 ofrece bajo los mismos términos. Los nombres de los autores originales, el repositorio de
@@ -63,12 +63,12 @@ registrarse en el glosario cuando afecten a una decisión terminológica.
 
 Una parte de esta edición incorpora una capa educativa opcional con cuestionarios, visualizaciones y seguimiento local del progreso. La capa se activa desde el botón **Interactivo** y no modifica el texto clásico ni las URLs existentes. Los datos de progreso se guardan únicamente en el navegador; no hay cuentas, telemetría ni servicios externos.
 
-La capa interactiva se centra en propiedad, préstamos, slices y un caso de tiempos de vida. Su diseño se inspira en ideas pedagógicas de la edición experimental de Rust de la Universidad de Brown, pero la implementación, los textos y las visualizaciones son propios de esta edición. El primer lote incluye tres preguntas adaptadas del banco de Brown, con atribución y trazabilidad en `CREDITS.md` y `BROWN_QUIZ_INVENTORY.md`; no existe afiliación con Brown University.
+La capa interactiva se centra en el capítulo 3 (variables, tipos, funciones y flujo de control), la propiedad, los préstamos, los slices y los tiempos de vida. Incluye 38 cuestionarios: 30 adaptados del banco de Brown y 8 propios. El capítulo 3 tiene cobertura completa (20 de 20 preguntas); los capítulos 4 y 10 tienen una selección editorial. El banco completo contiene 222 preguntas y la cobertura restante está documentada, pregunta a pregunta, en `BROWN_QUIZ_INVENTORY.md` y `data/brown-quiz-inventory.json`. Su diseño se inspira en ideas pedagógicas de la edición experimental de Rust de la Universidad de Brown, pero la implementación, los textos y las visualizaciones son propios de esta edición; no existe afiliación con Brown University.
 
-## Créditos y atribuciones
+## Créditos y atribuciones {#creditos-y-atribuciones}
 
 - Autores originales: Steve Klabnik, Carol Nichols y Chris Krycho, con contribuciones de la comunidad de Rust.
-- Edición experimental de Brown University: Cognitive Engineering Lab, autor del banco de cuestionarios del que se adaptaron tres preguntas.
+- Edición experimental de Brown University: Cognitive Engineering Lab, autor del banco de cuestionarios del que se adaptaron 30 preguntas, con atribución y trazabilidad por archivo e identificador.
 - Herramientas evaluadas: `mdbook-quiz` y Aquascope.
 - Traducción, adaptación y capa interactiva: comunidad de esta edición española.
 

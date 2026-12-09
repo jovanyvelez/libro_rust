@@ -2,21 +2,30 @@
 
 ## 1. Alcance
 
-Piloto original del capítulo 4, ampliado en la consolidación al capítulo 10:
+Piloto original del capítulo 4, ampliado en la consolidación al capítulo 3 completo y a
+los tiempos de vida:
 
-- `ch03-01-variables-and-mutability.md`: prueba breve de una respuesta corta.
+- `ch03-01-variables-and-mutability.md`: mutabilidad, constantes y sombreado (7).
+- `ch03-02-data-types.md`: límites, desbordamiento, arrays y tuplas (5).
+- `ch03-03-how-functions-work.md`: parámetros, bloques y expresiones (4).
+- `ch03-05-control-flow.md`: condiciones, etiquetas y bucles (4).
 - `ch04-00-understanding-ownership.md`: presentación del modo y del recorrido.
-- `ch04-01-what-is-ownership.md`: pila/montículo, movimiento, clonación y copia.
-- `ch04-02-references-and-borrowing.md`: permisos, conflictos y referencias colgantes.
-- `ch04-03-slices.md`: vistas, préstamos y límites UTF-8.
-- `ch10-03-lifetime-syntax.md`: tiempo de vida del retorno y préstamo de entrada.
+- `ch04-01-what-is-ownership.md`: pila/montículo, movimiento, clonación y copia (6).
+- `ch04-02-references-and-borrowing.md`: permisos, conflictos y referencias colgantes (3).
+- `ch04-03-slices.md`: vistas, préstamos y límites UTF-8 (4).
+- `ch10-03-lifetime-syntax.md`: tiempos de vida, firmas y elisión (5).
 
 La edición clásica no se modificó. La capa se inserta con el preprocesador local junto a
 los conceptos correspondientes y queda oculta hasta que el lector la activa.
 
 ## 2. Contenido implementado
 
-- 11 cuestionarios: 8 propios y 3 adaptados de Brown (opción única, respuesta corta y Tracing).
+- 38 cuestionarios: 8 propios y 30 adaptados de Brown.
+  - 15 Tracing con salida estándar o línea de error.
+  - 2 de respuesta corta.
+  - 20 de opción múltiple de una respuesta.
+  - 1 de opción múltiple con varias respuestas.
+- Cobertura completa del capítulo 3: 20/20 preguntas de Brown.
 - 3 visualizaciones por pasos:
   - movimiento de un `String` y sus metadatos;
   - lecturas compartidas frente a escritura exclusiva;
@@ -25,9 +34,9 @@ los conceptos correspondientes y queda oculta hasta que el lector la activa.
 - Comparación de movimiento, clonación y copia.
 - Dos ejercicios con pistas y solución explicada.
 - Ocho fichas de diagnóstico con mensajes originales de `rustc`.
-- Primer lote de Brown con los tres tipos de pregunta.
 - Panel de progreso local con exportación y restablecimiento.
 - Enlace para continuar en la última sección visitada.
+- Portada con las dos ediciones y selector permanente con conservación de capítulo y ancla.
 
 ## 3. Validación técnica
 
@@ -38,27 +47,24 @@ La validación se ejecutó en el entorno de desarrollo con Rust 1.99.1, mdBook 0
 |---|---|
 | `./scripts/build.sh` con capa interactiva y finalización | Correcto, sin advertencias de HTML |
 | `./scripts/build-classic.sh` | Correcto; variante sin capa |
-| Enlaces internos | 357 comprobados, 0 rotos |
+| Enlaces internos | 359 comprobados, 0 rotos |
 | Anclas originales | 111 páginas correctas |
 | Estructura clásica | 114 unidades correctas |
 | `mdbook test` | Todos los ejemplos pasan |
-| `check_interactive.py` | 11 quizzes y 3 visualizaciones válidos |
-| Playwright: interacción, progreso y reanudación | 14 pruebas correctas |
-| Playwright: accesibilidad y estructura | 4 pruebas correctas |
-| Playwright: páginas con capa | 6 pruebas correctas |
-| Playwright: sin JavaScript | 1 prueba correcta |
-| Playwright: portada, búsqueda, aislamiento e impresión | 7 pruebas correctas |
-| Python: salida generada y fragmentos Rust | 8 pruebas correctas (18 casos Rust) |
-| axe-core sobre las seis páginas con capa | 0 violaciones detectadas |
+| `check_interactive.py` | 38 quizzes y 3 visualizaciones válidos |
+| Playwright: interacción, progreso y reanudación | 48 pruebas correctas |
+| Python: sitio, capa y fragmentos Rust | 14 pruebas correctas (33 casos Rust) |
+| axe-core sobre las nueve páginas con capa y la portada | 0 violaciones detectadas |
 
-Total: **32 pruebas de navegador** correctas, más **8 pruebas Python**.
+Total: **48 pruebas de navegador** correctas, más **14 pruebas Python**.
 
 La revisión técnica corrigió las afirmaciones sobre ubicación y copia física de `String`.
 Los diagramas se identifican como modelos pedagógicos. Las respuestas correctas ocupan
 posiciones variadas; las pruebas seleccionan opciones por su texto, no por su posición.
 Los bloques Rust llevan `noplayground`; el validador rechaza un `pre.playground` generado
-dentro de la capa. El feedback muestra primero el error de la opción elegida y bloquea los
-radios hasta reintentar. Los cuestionarios se etiquetan como comprobación, no como
+dentro de la capa. El feedback muestra primero el error de la opción elegida y bloquea
+radios y casillas hasta reintentar. En la selección múltiple se explica cada elección y se
+enumera el conjunto correcto. Los cuestionarios se etiquetan como comprobación, no como
 predicción cuando el texto ya muestra el resultado. En la consolidación los bloques se
 intercalan, se añaden ejercicios sobre clonación y retorno por valor, y se contrasta
 `Clone` con el movimiento y `Copy`. Los resultados actualizados están en `QA_REPORT.md`.
@@ -72,8 +78,8 @@ La línea base detectó cuatro problemas del tema y del preprocesador de notas. 
 - bloques de código desplazables con foco y etiqueta accesible;
 - tamaño táctil mínimo del enlace activo de la barra lateral.
 
-Las seis páginas con capa pasan axe-core con el modo activo. No se declara conformidad
-WCAG completa: faltan pruebas con lectores de pantalla reales y revisión manual.
+Las nueve páginas con capa y la portada pasan axe-core con el modo activo. No se declara
+conformidad WCAG completa: faltan pruebas con lectores de pantalla reales y revisión manual.
 
 ## 4. Evaluación heurística
 
@@ -104,8 +110,8 @@ WCAG completa: faltan pruebas con lectores de pantalla reales y revisión manual
 - **Riesgos:** el manifiesto debe actualizarse si upstream renombra un capítulo; los quizzes
   deben revisarse si cambia el comportamiento del compilador; el HTML adicional se inyecta
   en cada construcción.
-- **Coste:** aceptable para cuatro capítulos; debe medirse antes de extenderlo a todo el
-  libro.
+- **Coste:** aceptable para tres capítulos y nueve páginas; debe medirse antes de
+  extenderlo a todo el libro.
 
 ## 5. Limitaciones
 
@@ -115,6 +121,8 @@ WCAG completa: faltan pruebas con lectores de pantalla reales y revisión manual
 - No se probó en dispositivos móviles físicos; solo con emulación de viewport.
 - No se midió el rendimiento en hardware modesto; solo tamaño y comportamiento local.
 - La edición de Brown no se construyó localmente por sus requisitos de toolchain nightly.
+- La cobertura de Brown es 30/222; las 142 preguntas pendientes y 49 exclusiones están
+  documentadas en `BROWN_QUIZ_INVENTORY.md`.
 - El feedback y los textos interactivos no han pasado una revisión editorial independiente
   completa en esta fase.
 

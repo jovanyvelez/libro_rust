@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 python3 scripts/build_glossary.py
 python3 scripts/heading_ids.py
 TRPL_INTERACTIVE=0 mdbook build -d book-classic
-python3 scripts/finalize_interactive.py book-classic
+python3 scripts/finalize_interactive.py --classic book-classic
 python3 scripts/check_interactive.py --classic book-classic
 python3 scripts/check_links.py book-classic
 python3 scripts/check_anchors.py book-classic

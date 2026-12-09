@@ -16,6 +16,9 @@
   const PILOT = {
     chapters: [
       { id: 'ch03-01', path: 'ch03-01-variables-and-mutability.html', title: 'Variables y mutabilidad' },
+      { id: 'ch03-02', path: 'ch03-02-data-types.html', title: 'Tipos de datos' },
+      { id: 'ch03-03', path: 'ch03-03-how-functions-work.html', title: 'Funciones' },
+      { id: 'ch03-05', path: 'ch03-05-control-flow.html', title: 'Flujo de control' },
       { id: 'ch04-00', path: 'ch04-00-understanding-ownership.html', title: 'Comprender la propiedad' },
       { id: 'ch04-01', path: 'ch04-01-what-is-ownership.html', title: '¿Qué es la propiedad?' },
       { id: 'ch04-02', path: 'ch04-02-references-and-borrowing.html', title: 'Referencias y préstamos' },
@@ -23,16 +26,23 @@
       { id: 'ch10-03', path: 'ch10-03-lifetime-syntax.html', title: 'Validar referencias con tiempos de vida' },
     ],
     quizzes: [
-      'brown-ch03-01-mut',
-      'brown-ch04-01-move-tracing',
+      'brown-ch03-01-mut', 'brown-ch03-01-immutable', 'brown-ch03-01-mut-tracing',
+      'brown-ch03-01-const-global', 'brown-ch03-01-const-tracing',
+      'brown-ch03-01-shadow-tracing', 'brown-ch03-01-shadow-type',
+      'brown-ch03-02-i128-max', 'brown-ch03-02-u8-underflow', 'brown-ch03-02-fsize',
+      'brown-ch03-02-array-mixed', 'brown-ch03-02-tuple-array',
+      'brown-ch03-03-fn-keyword', 'brown-ch03-03-param-type',
+      'brown-ch03-03-block-expression', 'brown-ch03-03-block-arg',
+      'brown-ch03-05-if-expression', 'brown-ch03-05-if-nonbool',
+      'brown-ch03-05-loop-label', 'brown-ch03-05-for-sum',
+      'brown-ch04-01-move-tracing', 'brown-ch04-01-if-move', 'brown-ch04-01-ub-multiselect',
       'brown-ch04-02-round-all',
-      'ch04-01-stack-heap',
-      'ch04-01-move',
-      'ch04-01-copy',
-      'ch04-02-borrow-conflict',
-      'ch04-02-dangling',
-      'ch04-03-utf8-boundary',
-      'ch04-03-slice-borrow',
+      'brown-ch04-03-str-size', 'brown-ch04-03-as-bytes-mutate',
+      'brown-ch10-03-purpose', 'brown-ch10-03-shortest', 'brown-ch10-03-baz-elision',
+      'brown-ch10-03-static',
+      'ch04-01-stack-heap', 'ch04-01-move', 'ch04-01-copy',
+      'ch04-02-borrow-conflict', 'ch04-02-dangling',
+      'ch04-03-utf8-boundary', 'ch04-03-slice-borrow',
       'ch10-03-return-origin',
     ],
   };
@@ -141,7 +151,7 @@
     panel.innerHTML = [
       '<p class="trpl-progress-title" id="trpl-progress-title">Tu progreso</p>',
       '<p class="trpl-progress-summary" id="trpl-progress-chapters"></p>',
-      '<div class="trpl-progress-bar" role="progressbar" aria-label="Progreso del piloto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>',
+      '<div class="trpl-progress-bar" role="progressbar" aria-label="Progreso de la edición interactiva" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>',
       '<p class="trpl-progress-summary" id="trpl-progress-quizzes"></p>',
       '<p><a id="trpl-progress-continue" href="#">Continuar donde lo dejaste</a></p>',
       '<div class="trpl-progress-actions">',
@@ -242,7 +252,7 @@
         : 'Continuar: ' + (state.lastTitle || 'última sección visitada');
     } else {
       continueLink.href = (window.path_to_root || '') + 'ch04-00-understanding-ownership.html';
-      continueLink.textContent = 'Empezar el piloto de propiedad';
+      continueLink.textContent = 'Empezar por la propiedad';
     }
 
     document.querySelectorAll('[data-complete-chapter]').forEach(function (button) {
@@ -289,6 +299,16 @@
         return String(value || '').trim().replace(/\s+/g, ' ');
       }
 
+      function normalizeOutput(value) {
+        const lines = String(value || '')
+          .replace(/\r\n?/g, '\n')
+          .split('\n')
+          .map(function (line) { return line.replace(/\s+$/, ''); });
+        while (lines.length && lines[0].trim() === '') lines.shift();
+        while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
+        return lines.join('\n');
+      }
+
       function expectedAnswers() {
         return (quiz.getAttribute('data-answers') || quiz.getAttribute('data-answer') || '')
           .split('|')
@@ -318,7 +338,7 @@
           let correct = compileInput.value === (expectedCompile ? 'compila' : 'no-compila');
           let expectedText = expectedCompile ? 'Compila.' : 'No compila.';
           if (correct && expectedCompile && traceStdout) {
-            correct = normalize(traceStdout.value) === normalize(quiz.getAttribute('data-expected-stdout'));
+            correct = normalizeOutput(traceStdout.value) === normalizeOutput(quiz.getAttribute('data-expected-stdout'));
             if (!correct) expectedText += ' Salida: «' + (quiz.getAttribute('data-expected-stdout') || '') + '».';
           }
           if (correct && !expectedCompile && traceLine) {
@@ -343,7 +363,9 @@
               ? label.querySelector('.trpl-option-text').textContent.trim()
               : '';
           }).filter(Boolean).join(' · '),
-          optionFeedback: selected[0] ? selected[0].getAttribute('data-feedback') : '',
+          optionFeedback: selected.map(function (input) {
+            return input.getAttribute('data-feedback');
+          }).filter(Boolean),
         };
       }
 
@@ -402,10 +424,19 @@
         const message = make('p', 'trpl-quiz-result ' + (result.correct ? 'is-correct' : 'is-incorrect'), result.correct ? 'Correcto.' : 'Aún no.');
         feedback.appendChild(message);
 
-        if (result.optionFeedback) {
+        const details = Array.isArray(result.optionFeedback)
+          ? result.optionFeedback
+          : (result.optionFeedback ? [result.optionFeedback] : []);
+        if (details.length === 1) {
           const detail = make('p');
-          detail.textContent = result.optionFeedback;
+          detail.textContent = details[0];
           feedback.appendChild(detail);
+        } else if (details.length > 1) {
+          const list = make('ul', 'trpl-quiz-feedback-list');
+          details.forEach(function (text) {
+            list.appendChild(make('li', null, text));
+          });
+          feedback.appendChild(list);
         }
 
         const explanation = quiz.getAttribute('data-explanation');
@@ -495,14 +526,6 @@
   }
 
   function init() {
-    if (!hasInteractiveLayer()) return;
-
-    addToggle();
-    addProgressPanel();
-    initQuizzes();
-    initVisualizations();
-    initCompleteButtons();
-
     let savedMode = false;
     try {
       savedMode = window.localStorage.getItem(MODE_KEY) === '1';
@@ -512,9 +535,20 @@
     const url = new URL(window.location.href);
     if (url.searchParams.get('modo') === 'interactivo') {
       savedMode = true;
+      saveMode(true);
       url.searchParams.delete('modo');
       window.history.replaceState(null, '', url);
     }
+
+    // El parámetro ?modo=interactivo debe persistir incluso si esta página no
+    // tiene actividades, para que el modo esté activo al llegar al capítulo 3.
+    if (!hasInteractiveLayer()) return;
+
+    addToggle();
+    addProgressPanel();
+    initQuizzes();
+    initVisualizations();
+    initCompleteButtons();
     setMode(savedMode);
     if (savedMode && url.hash) {
       const target = document.getElementById(url.hash.slice(1));

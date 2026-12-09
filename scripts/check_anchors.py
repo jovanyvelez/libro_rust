@@ -34,7 +34,7 @@ class MainHeadingParser(HTMLParser):
 
 def page_for(md_name: str) -> str:
     if md_name == "title-page.md":
-        return "index.html"
+        return "title-page.html"
     return md_name.removesuffix(".md") + ".html"
 
 

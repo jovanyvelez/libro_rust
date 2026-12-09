@@ -1,5 +1,9 @@
 # Informe de calidad
 
+> Las secciones 1–5 documentan la línea base histórica y el piloto. Las cifras
+> vigentes de la candidata 1.0, tras la consolidación de la portada, el selector de
+> edición y el lote de Brown, están en la sección 6.
+
 ## 1. Línea base clásica
 
 Fecha: 2026-12-08. Referencia local: etiqueta `baseline-edicion-clasica-2026-12-08`,
@@ -151,26 +155,39 @@ interactiva.
   sitio.
 - La revisión editorial independiente de los textos interactivos está pendiente.
 
-## 6. Consolidación de la versión 1.0
+## 6. Consolidación final de la candidata 1.0 (2026-12-08)
 
-La referencia local `baseline-consolidacion-1.0` apunta a `35209b2`. Antes de editar se
-confirmaron HTTP 200 para la portada, la página de propiedad y `/clasico/` en el sitio
-público; se verificaron construcción, ejemplos de Rust y 23 pruebas de navegador en
-Chromium. La primera ejecución de navegador se vio impedida por un servidor de pruebas
-que había quedado tras la interrupción; al cerrarlo, la misma batería completó.
+La referencia local `baseline-consolidacion-1.0` apunta a `35209b2`. La consolidación
+final añade la portada con dos ediciones, el selector permanente, metadatos por página,
+el lote completo del capítulo 3 de Brown y una auditoría del código de los cuestionarios.
+La validación local se ejecutó sobre la rama `interactive`; **no se realizaron cambios
+remotos ni se publicó desde este entorno durante esta intervención**.
 
 | Criterio | Evidencia local y límite |
 |---|---|
-| Fidelidad y navegación | 114 unidades en el seguimiento; 357 enlaces internos y 111 páginas con anclas verificadas. No se editaron los capítulos clásicos ni los listados. Los añadidos editoriales están en la página «Acerca de esta edición» y en el glosario generado. |
-| Cobertura | Revisión heurística por capítulo en `PEDAGOGY.md`. Propiedad, tiempos de vida y una prueba de mutabilidad: 11 cuestionarios, 3 diagramas, una tabla comparativa y 2 ejercicios con pistas. Los demás capítulos aprovechan los ejemplos y proyectos clásicos. |
-| Diagnósticos y práctica | 18 comprobaciones con `rustc` 1.99.1 dentro de la batería Python: 10 fragmentos de actividades y 8 diagnósticos, con código y mensaje original verificados. `mdbook test` también pasó. |
-| Pruebas de navegador | 32 pruebas Playwright superadas en Chromium. Sin infracciones detectadas por axe en las seis páginas con actividades y en el paso auditado del diagrama oscuro. Incluye sesión nueva sin progreso heredado, exportación y restablecimiento. |
-| Glosario y portada | Búsqueda en Chromium con `ownership` y `propiedad`; enlace directo al diagrama desde la portada, sin scripts interactivos en la portada. `GLOSSARY.md` sigue siendo la fuente única. |
-| Banco de Brown | Primer lote de 3 preguntas adaptadas (respuesta corta, Tracing y opción única), con los tres tipos y trazabilidad en `BROWN_QUIZ_INVENTORY.md`; quedan 219 preguntas de la revisión `88250e0`. |
-| Recursos y privacidad | 6218 referencias locales a recursos HTML (imágenes, scripts, hojas de estilo e iframes) comprobadas en el artefacto, sin archivos faltantes. Las actividades no ejecutan código en el navegador. La edición base conserva su integración previa con el Playground. |
-| Publicación y mantenimiento | `./scripts/build.sh` construye `book/` con `/clasico/`. El artefacto se probó localmente. Publicación manual documentada en `PUBLISHING.md`; sin ejecución remota para esta consolidación. |
-| Atribución | Licencias MIT y Apache del libro y de la copia consultada de Brown comprobadas localmente; mdBook y herramientas de pruebas registrados en `CREDITS.md`. Aquascope y `mdbook-quiz` siguen sin incorporarse. |
+| Fidelidad y navegación | 114 unidades en el seguimiento; 359 enlaces internos y 111 páginas con anclas verificadas. No se editaron los capítulos clásicos ni los listados. Los añadidos editoriales están en la página «Acerca de esta edición», el glosario generado y la capa interactiva. |
+| Cobertura | 38 cuestionarios en nueve páginas de los capítulos 3, 4 y 10; 3 diagramas, una tabla comparativa y 2 ejercicios con pistas. El capítulo 3 tiene cobertura completa de Brown (20/20). |
+| Diagnósticos y práctica | 33 casos Rust dentro de la batería Python: 15 Tracing, 8 fragmentos de opción múltiple, 2 ejercicios y 8 diagnósticos. `rustc --edition=2024` comprueba compilación, salida y línea del error primario. `mdbook test` también pasó. |
+| Pruebas de navegador | **48 pruebas Playwright superadas** en Chromium. Cubren portada, selector de edición, metadatos, copia de código, teclado, móvil, temas claro/oscuro, cuestionarios de los tres tipos, selección múltiple, persistencia, ausencia de peticiones externas y variante clásica. |
+| Glosario y portada | Búsqueda en Chromium con `ownership` y `propiedad`; la portada presenta dos tarjetas y sus botones no generan navegación circular. La portada es estática: no carga `interactive.js`; solo el CSS de la capa y el pequeño `edition.js` del selector. `GLOSSARY.md` sigue siendo la fuente única. |
+| Banco de Brown | 30 preguntas adaptadas de la revisión `88250e0`: 20 del capítulo 3, 6 del capítulo 4 y 4 del capítulo 10. Quedan 142 pendientes y 49 exclusiones documentadas; 1 está duplicada por una actividad propia. Inventario por pregunta en `BROWN_QUIZ_INVENTORY.md` y `data/brown-quiz-inventory.json`. |
+| Recursos y privacidad | 423 archivos generados y 278 páginas HTML en el artefacto final, incluidas las dos ediciones. Las actividades no ejecutan código en el navegador. La edición base conserva su integración previa con el Playground. |
+| Publicación y mantenimiento | `./scripts/build.sh` construye `book/` con `/clasico/`, metadatos, selector, `sitemap.xml`, `robots.txt` y `og-cover.png`. El workflow publica automáticamente desde `interactive`; `main` se conserva como línea histórica. |
+| Atribución | Licencias MIT y Apache del libro y del banco consultado de Brown comprobadas localmente; mdBook y herramientas de pruebas registrados en `CREDITS.md`. Aquascope y `mdbook-quiz` siguen sin incorporarse. |
 | Cierre editorial | 33 unidades con revisión independiente registrada; 81 verificadas automáticamente y por muestreo. No se certifica una edición independiente nueva de esas 81 unidades. La revisión pedagógica realizada aquí es heurística. |
+
+### Integridad del código de los cuestionarios
+
+- Auditoría de todas las etiquetas `<code>` de la capa: 0 comillas tipográficas, 0
+  apóstrofos tipográficos, 0 espacios duros o invisibles y 0 guiones Unicode en código.
+- Comparación entre el HTML fuente y el HTML generado: las opciones, los textos y los
+  fragmentos de código conservan su contenido e indentación.
+- Prueba de navegador: el código mostrado y el copiado por el botón coinciden en dos
+  bloques representativos, incluido el Tracing de Brown.
+- La causa de las comillas tipográficas del informe externo **no se reprodujo** ni en el
+  TOML de origen, ni en `interactive/*.html`, ni en el HTML publicado. No hay una opción
+  de tipografía inteligente en mdBook que las introduzca. Se añadieron guardas para
+  detectar cualquier regresión futura.
 
 ### Tamaño de la salida
 
@@ -179,21 +196,21 @@ gzip mide tamaño, no latencia ni experiencia en una red real.
 
 | Página | Bytes HTML | Bytes gzip |
 |---|---:|---:|
-| Portada | 23 091 → 23 943 | 6680 → 7034 |
-| Propiedad | 73 735 → 78 818 | 20 692 → 21 988 |
-| Tiempos de vida | 72 449 → 75 909 | 18 435 → 19 470 |
-| Mutabilidad (cap. 3) | — → 38 063 | — → 11 362 |
-| Impresión | 2 072 626 → 2 079 455 | 489 260 → 491 337 |
+| Portada interactiva | 28 351 | 7 962 |
+| Propiedad | 87 335 | 23 471 |
+| Tiempos de vida | 89 169 | 21 805 |
+| Mutabilidad (cap. 3) | 55 083 | 13 952 |
+| Impresión | 2 080 876 | 493 195 |
 
-El aumento en impresión incluye las fichas estáticas de diagnóstico; no incluye las
-actividades interactivas. El CSS y el JS de la capa suman 7619 bytes en gzip y no se
-cargan en la portada ni en las páginas sin actividades. Las pruebas de navegador cubren el uso sin JavaScript, el modo
-oscuro en pantalla estrecha y los controles mediante teclado. Las regresiones nuevas
-detectaron contraste insuficiente en el diagrama oscuro y un solapamiento del índice con
-los botones de progreso. Se corrigieron los colores y el panel quedó dentro de la zona
-desplazable del índice. También se corrigió una carrera del script de mdBook que
-podía producir un `TypeError` intermitente al cargar los metadatos del playground. No se probó con estudiantes,
-lectores de pantalla ni dispositivos físicos, y no se declara conformidad WCAG completa.
+El artefacto final ocupa 32 MB e incluye las dos ediciones; la copia clásica ocupa 16 MB.
+La portada carga el CSS de la capa y `edition.js` (selector), pero no `interactive.js`. Las pruebas de navegador cubren
+el uso sin JavaScript, el modo oscuro en pantalla estrecha y los controles mediante
+teclado. Las regresiones nuevas detectaron contraste insuficiente en el enlace activo del
+índice en los temas `navy` y `ayu`, y un solapamiento del selector de edición con la tabla
+de contenidos; ambos se corrigieron. También se corrigió una carrera del script de mdBook
+que podía producir un `TypeError` intermitente al cargar los metadatos del playground. No
+se probó con estudiantes, lectores de pantalla ni dispositivos físicos, y no se declara
+conformidad WCAG completa.
 
 La consulta al libro oficial y a la introducción de Brown respondió HTTP 200;
 `book.rustlang-es.org` devolvió HTTP 403 desde este entorno. Eso no permite determinar
@@ -206,20 +223,27 @@ con una revisión oficial posterior.
   dependencias ni cambios arquitectónicos. Punto de comparación:
   `baseline-consolidacion-1.0` (`35209b2`).
 - **Contenido clásico:** `git diff` no muestra cambios en `src/ch*` ni en `listings/`.
-  Las únicas fuentes editoriales modificadas son `src/acerca-de-esta-edicion.md` y el
-  glosario generado desde `GLOSSARY.md`.
+  Las fuentes editoriales modificadas son `src/index.md` (marcador de portada),
+  `src/SUMMARY.md` (entrada de portada), `src/title-page.md` (enlace de traducciones),
+  `src/acerca-de-esta-edicion.md` y el glosario generado desde `GLOSSARY.md`.
 - **Comentarios pedagógicos:** los listados oficiales conservan sus comentarios en inglés,
   como exige la política de fidelidad; las aclaraciones se ofrecen en prosa fuera del
   código. No había comentarios pedagógicos propios que requirieran traducción.
-- **Portada:** el aviso enlaza directamente al modo interactivo, sin cargar CSS/JS de la
-  capa desde la portada. La prueba de sesión nueva verifica que no hay progreso heredado.
+- **Portada:** las dos tarjetas enlazan a `/clasico/` y al primer capítulo; el botón
+  interactivo no apunta a la propia portada. La portada no carga `interactive.js`; solo
+  el CSS de la capa y `edition.js`, y la prueba de sesión nueva verifica que no hay
+  progreso heredado.
 - **Comprobaciones ejecutadas:** `./scripts/verify.sh`, `./scripts/test_examples.sh`,
-  `npm run test:interactive` y las comprobaciones de recursos del artefacto. Los
-  resultados concretos son los de la tabla anterior.
-- **Defectos corregidos:** contraste del diagrama en tema oscuro, solapamiento del panel
-  de progreso con el índice, documentación de sincronización desactualizada y conteos
-  editoriales/estadísticos obsoletos.
+  `npm run test:interactive` (48 pruebas) y 14 pruebas Python. Los resultados concretos
+  son los de la tabla anterior.
+- **Defectos corregidos:** enlace `[traducciones]` sin resolver; títulos de diagnóstico
+  con marcas Markdown; carrera de metadatos del playground; contraste del enlace activo
+  del índice en temas oscuros; solapamiento del selector de edición con la tabla de
+  contenidos; omisión de las preguntas de tipos de datos del capítulo 3; falta de pruebas
+  para selección múltiple y errores de línea; documentación y conteos desactualizados.
+- **Problema no reproducido:** las comillas tipográficas en código no aparecen en el TOML
+  de origen, en la capa ni en el HTML publicado; se añadieron guardas automatizadas.
 - **Mejoras opcionales, no bloqueantes:** estudio con estudiantes, pruebas con lector de
   pantalla real, revisión editorial independiente de las 81 unidades no revisadas,
-  ampliación de actividades y evaluación de notas personales. No se presentan como
-  completadas.
+  ampliación de actividades a otros capítulos y evaluación de notas personales. No se
+  presentan como completadas.

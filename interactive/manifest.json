@@ -7,6 +7,15 @@
     "ch03-01-variables-and-mutability.md": [
       "ch03-01.html"
     ],
+    "ch03-02-data-types.md": [
+      "ch03-02.html"
+    ],
+    "ch03-03-how-functions-work.md": [
+      "ch03-03.html"
+    ],
+    "ch03-05-control-flow.md": [
+      "ch03-05.html"
+    ],
     "ch04-00-understanding-ownership.md": [
       "ch04-00.html"
     ],
@@ -30,6 +39,21 @@
         "id": "ch03-01",
         "path": "ch03-01-variables-and-mutability.html",
         "title": "Variables y mutabilidad"
+      },
+      {
+        "id": "ch03-02",
+        "path": "ch03-02-data-types.html",
+        "title": "Tipos de datos"
+      },
+      {
+        "id": "ch03-03",
+        "path": "ch03-03-how-functions-work.html",
+        "title": "Funciones"
+      },
+      {
+        "id": "ch03-05",
+        "path": "ch03-05-control-flow.html",
+        "title": "Flujo de control"
       },
       {
         "id": "ch04-00",
@@ -59,7 +83,28 @@
     ],
     "quizzes": [
       "brown-ch03-01-mut",
+      "brown-ch03-01-immutable",
+      "brown-ch03-01-mut-tracing",
+      "brown-ch03-01-const-global",
+      "brown-ch03-01-const-tracing",
+      "brown-ch03-01-shadow-tracing",
+      "brown-ch03-01-shadow-type",
+      "brown-ch03-02-i128-max",
+      "brown-ch03-02-u8-underflow",
+      "brown-ch03-02-fsize",
+      "brown-ch03-02-array-mixed",
+      "brown-ch03-02-tuple-array",
+      "brown-ch03-03-fn-keyword",
+      "brown-ch03-03-param-type",
+      "brown-ch03-03-block-expression",
+      "brown-ch03-03-block-arg",
+      "brown-ch03-05-if-expression",
+      "brown-ch03-05-if-nonbool",
+      "brown-ch03-05-loop-label",
+      "brown-ch03-05-for-sum",
       "brown-ch04-01-move-tracing",
+      "brown-ch04-01-if-move",
+      "brown-ch04-01-ub-multiselect",
       "brown-ch04-02-round-all",
       "ch04-01-stack-heap",
       "ch04-01-move",
@@ -68,7 +113,13 @@
       "ch04-02-dangling",
       "ch04-03-utf8-boundary",
       "ch04-03-slice-borrow",
-      "ch10-03-return-origin"
+      "brown-ch04-03-str-size",
+      "brown-ch04-03-as-bytes-mutate",
+      "ch10-03-return-origin",
+      "brown-ch10-03-purpose",
+      "brown-ch10-03-shortest",
+      "brown-ch10-03-baz-elision",
+      "brown-ch10-03-static"
     ]
   }
 }

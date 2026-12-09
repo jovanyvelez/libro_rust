@@ -1,0 +1,10 @@
+{
+  "public_url": "https://jovanyvelez.github.io/libro_rust/",
+  "repository_url": "https://github.com/jovanyvelez/libro_rust",
+  "upstream_url": "https://doc.rust-lang.org/book/",
+  "upstream_repository": "https://github.com/rust-lang/book",
+  "brown_url": "https://rust-book.cs.brown.edu/",
+  "brown_repository": "https://github.com/cognitive-engineering-lab/rust-book",
+  "site_name": "El lenguaje de programación Rust — edición en español",
+  "locale": "es_ES"
+}

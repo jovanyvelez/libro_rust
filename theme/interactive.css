@@ -129,6 +129,24 @@ html.trpl-interactive .interactive-only {
   margin-right: 0.5rem;
 }
 
+.trpl-option-code {
+  display: block;
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--trpl-layer-border);
+  border-radius: 5px;
+  background: var(--quote-bg);
+  overflow-x: auto;
+}
+
+.trpl-option-code code {
+  display: block;
+  white-space: pre;
+  font-family: var(--mono-font);
+  font-size: 0.86em;
+  line-height: 1.45;
+}
+
 .trpl-option.is-correct {
   border-color: var(--trpl-ok);
   background: var(--trpl-ok-bg);
@@ -246,6 +264,15 @@ html.trpl-interactive .interactive-only {
 
 .trpl-quiz-feedback p {
   margin: 0.35rem 0;
+}
+
+.trpl-quiz-feedback-list {
+  margin: 0.45rem 0;
+  padding-left: 1.25rem;
+}
+
+.trpl-quiz-feedback-list li {
+  margin: 0.3rem 0;
 }
 
 .trpl-quiz-history {
@@ -499,6 +526,289 @@ html.trpl-interactive .interactive-only {
   .interactive-only,
   #trpl-progress-panel,
   #trpl-interactive-toggle {
+    display: none !important;
+  }
+}
+
+/*
+ * Portada de la edición interactiva.
+ * Las tarjetas usan las variables del tema para conservar el contraste en los
+ * seis temas de mdBook. La portada es HTML estático: no depende de JavaScript.
+ */
+
+:root {
+  --trpl-rust: #b7410e;
+  --trpl-rust-soft: rgba(183, 65, 14, 0.10);
+  --trpl-rust-button-fg: #ffffff;
+}
+
+html.coal,
+html.navy,
+html.ayu {
+  --trpl-rust: #e08a6d;
+  --trpl-rust-soft: rgba(224, 138, 109, 0.14);
+  --trpl-rust-button-fg: #1b1b1b;
+}
+
+.content main:has(.trpl-cover) {
+  max-width: 68rem;
+}
+
+.trpl-cover {
+  padding: 0.25rem 0 2.5rem;
+}
+
+.trpl-cover-hero {
+  max-width: 56rem;
+  padding: 1.75rem 0 2rem;
+  border-bottom: 1px solid var(--table-border-color);
+}
+
+.trpl-cover-overline {
+  margin: 0;
+  color: var(--trpl-rust);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.trpl-cover-title {
+  margin: 0.35rem 0 1rem;
+  font-size: clamp(2rem, 4.1vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+}
+
+.trpl-cover-lead {
+  max-width: 48rem;
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+
+.trpl-cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  color: var(--sidebar-fg);
+  font-size: 0.86rem;
+  font-weight: 600;
+  list-style: none;
+}
+
+.trpl-cover-meta li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.trpl-cover-meta li::before {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--trpl-rust);
+  content: "";
+}
+
+.trpl-editions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0 2.75rem;
+  align-items: stretch;
+}
+
+.trpl-edition {
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.35rem 1.25rem;
+  border: 1px solid var(--table-border-color);
+  border-top: 3px solid var(--table-border-color);
+  border-radius: 9px;
+  background: var(--bg);
+}
+
+.trpl-edition-interactive {
+  border-top-color: var(--trpl-rust);
+}
+
+.trpl-edition-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.trpl-edition-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 7px;
+  background: var(--quote-bg);
+  color: var(--trpl-rust);
+}
+
+.trpl-edition-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trpl-edition-recommended {
+  margin-left: auto;
+  padding: 0.22rem 0.5rem;
+  border: 1px solid var(--trpl-rust);
+  border-radius: 999px;
+  color: var(--trpl-rust);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.trpl-edition h2 {
+  margin: 0.85rem 0 0.6rem;
+  font-size: 1.45rem;
+  line-height: 1.24;
+}
+
+.trpl-edition-lead {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.trpl-feature-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1rem 0 1.6rem;
+  padding: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  list-style: none;
+}
+
+.trpl-feature-list li {
+  position: relative;
+  padding-left: 1.35rem;
+}
+
+.trpl-feature-list li::before {
+  position: absolute;
+  left: 0;
+  color: var(--trpl-rust);
+  content: "✓";
+  font-weight: 700;
+}
+
+.trpl-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding: 0.55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.trpl-cover a.trpl-button:link,
+.trpl-cover a.trpl-button:visited {
+  text-decoration: none;
+}
+
+.trpl-cover a.trpl-button-primary:link,
+.trpl-cover a.trpl-button-primary:visited {
+  background: var(--trpl-rust);
+  color: var(--trpl-rust-button-fg);
+}
+
+.trpl-cover a.trpl-button-primary:hover {
+  background: var(--trpl-rust);
+  color: var(--trpl-rust-button-fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.trpl-cover a.trpl-button-secondary:link,
+.trpl-cover a.trpl-button-secondary:visited {
+  border-color: var(--table-border-color);
+  background: transparent;
+  color: var(--fg);
+}
+
+.trpl-cover a.trpl-button-secondary:hover {
+  border-color: var(--trpl-rust);
+  color: var(--trpl-rust);
+  text-decoration: none;
+}
+
+.trpl-edition-footnote {
+  margin: 0.75rem 0 0;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.trpl-cover-origin {
+  max-width: 56rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--table-border-color);
+}
+
+.trpl-cover-origin h2 {
+  margin-top: 0;
+  font-size: 1.45rem;
+  line-height: 1.3;
+}
+
+.trpl-cover-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trpl-cover-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.trpl-cover-disclaimer {
+  margin: 1.25rem 0 0;
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--trpl-rust);
+  color: var(--sidebar-fg);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .trpl-editions {
+    grid-template-columns: 1fr;
+  }
+
+  .trpl-cover-hero {
+    padding-top: 1.1rem;
+  }
+
+  .trpl-cover-meta {
+    gap: 0.3rem 0.9rem;
+  }
+}
+
+@media print {
+  .trpl-cover .trpl-button,
+  .trpl-edition-footnote {
     display: none !important;
   }
 }

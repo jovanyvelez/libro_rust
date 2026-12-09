@@ -1,0 +1,115 @@
+<section class="interactive-only trpl-layer" data-chapter-id="ch03-03" data-chapter-title="Funciones" aria-labelledby="trpl-ch03-03-title" role="region">
+<!-- trpl-before: statements-and-expressions -->
+<div class="trpl-layer-header">
+<p class="trpl-overline">Edición interactiva · material adicional</p>
+<p class="trpl-layer-title" id="trpl-ch03-03-title" role="heading" aria-level="2">Funciones: parámetros, expresiones y tipos</p>
+<p class="trpl-layer-intro">Una función declara qué recibe, qué devuelve y qué expresiones evalúa. Comprueba los tipos de los parámetros, el valor de un bloque y el uso de una expresión como argumento.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="brown-ch03-03-fn-keyword" data-quiz-type="short" data-answer="fn" data-explanation="En Rust, una función se declara con la palabra clave fn, seguida del nombre, los parámetros y el tipo de retorno." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-03-functions-sec1-parameters.toml:8e2d2cd0-48d4-4901-a8c5-c994fb318014">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-fn-keyword">La palabra clave para declarar una función nueva en Rust es:</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-fn-keyword">
+<legend>Escribe tu respuesta</legend>
+<label class="trpl-short-label">Palabra clave
+<input class="trpl-short-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" data-feedback="Es una abreviatura de function, escrita antes del nombre de la función.">
+</label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#functions">funciones</a>.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="brown-ch03-03-param-type" data-quiz-type="tracing" data-expected-compile="false" data-expected-line="1" data-explanation="Los parámetros de una función deben declarar su tipo. La firma fn f(x) no indica qué tipo tiene x, así que el compilador rechaza la línea 1." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-03-functions-sec1-parameters.toml:bbcac2a0-dec8-4b3b-88fd-37880e804259">
+<p class="trpl-activity-kicker">Analiza la ejecución</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-param-type">¿Compila este programa? Si no compila, indica la línea del primer error.</p>
+<pre><code class="language-rust noplayground">fn f(x) {
+    println!("{x}");
+}
+
+fn main() {
+    f(0);
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-param-type">
+<legend>¿Compila?</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch03-03-param-type" value="compila" data-correct="false" data-feedback="El compilador no puede inferir el tipo de un parámetro a partir de las llamadas; la firma debe declararlo."><span class="trpl-option-text">Sí, compila.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-03-param-type" value="no-compila" data-correct="true" data-feedback="Falta el tipo de x en la firma. La línea 1 es la que declara el parámetro sin tipo."><span class="trpl-option-text">No compila.</span></label>
+</fieldset>
+<div class="trpl-tracing-compiles" hidden>
+<label>Salida estándar <textarea class="trpl-tracing-stdout" rows="2" placeholder="Escribe la salida exacta"></textarea></label>
+</div>
+<div class="trpl-tracing-error" hidden>
+<label>Línea del error <input class="trpl-tracing-line" type="number" min="1" inputmode="numeric"></label>
+</div>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#parameters">parámetros</a>.</p>
+</div>
+<!-- /trpl-before -->
+
+<!-- trpl-before: functions-with-return-values -->
+<div class="trpl-quiz" data-quiz-id="brown-ch03-03-block-expression" data-explanation="Un bloque es una expresión que puede contener sentencias y que define un ámbito para los enlaces let. Su valor es el de la última expresión sin punto y coma." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-03-functions-sec2-expressions.toml:e816708d-b0eb-4506-8c33-6ea0df69f14f">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-block-expression">En Rust, un bloque de llaves <code>{ /* ... */ }</code> es:</p>
+<ol>
+<li>una expresión;</li>
+<li>una sentencia;</li>
+<li>un ámbito sintáctico.</li>
+</ol>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-block-expression">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch03-03-block-expression" value="a" data-correct="false" data-feedback="Un bloque también delimita el ámbito de los enlaces let, así que la opción 3 también es correcta."><span class="trpl-option-text">Solo 1.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-03-block-expression" value="b" data-correct="false" data-feedback="Un bloque puede contener sentencias, pero él mismo se evalúa como una expresión y además crea un ámbito."><span class="trpl-option-text">Solo 2.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-03-block-expression" value="c" data-correct="false" data-feedback="El bloque es una expresión, no solo un ámbito. Su valor es el de la última expresión interna."><span class="trpl-option-text">2 y 3.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-03-block-expression" value="d" data-correct="true" data-feedback="Un bloque es una expresión (1) que puede contener sentencias y que define un ámbito para los enlaces let (3)."><span class="trpl-option-text">1 y 3.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#statements-and-expressions">sentencias y expresiones</a>.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="brown-ch03-03-block-arg" data-quiz-type="tracing" data-expected-compile="true" data-expected-stdout="3" data-explanation="El bloque evalúa a 2 y se pasa como argumento a f, que devuelve 3. La expresión del bloque no necesita una variable intermedia." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-03-functions-sec2-expressions.toml:42671602-ada3-4943-aa73-28aebcfe5011">
+<p class="trpl-activity-kicker">Analiza la ejecución</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-block-arg">¿Compila? Si compila, escribe la salida estándar.</p>
+<pre><code class="language-rust noplayground">fn f(x: i32) -> i32 { x + 1 }
+
+fn main() {
+    println!("{}", f({
+        let y = 1;
+        y + 1
+    }));
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-block-arg">
+<legend>¿Compila?</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch03-03-block-arg" value="compila" data-correct="true" data-feedback="El bloque es una expresión de tipo i32 y puede pasarse como argumento."><span class="trpl-option-text">Sí, compila.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-03-block-arg" value="no-compila" data-correct="false" data-feedback="La expresión del bloque termina en y + 1 sin punto y coma, así que produce un valor."><span class="trpl-option-text">No compila.</span></label>
+</fieldset>
+<div class="trpl-tracing-compiles" hidden>
+<label>Salida estándar <textarea class="trpl-tracing-stdout" rows="2" placeholder="Escribe la salida exacta"></textarea></label>
+</div>
+<div class="trpl-tracing-error" hidden>
+<label>Línea del error <input class="trpl-tracing-line" type="number" min="1" inputmode="numeric"></label>
+</div>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#functions-with-return-values">funciones con valores de retorno</a>.</p>
+</div>
+<!-- /trpl-before -->
+<button type="button" class="trpl-complete" data-complete-chapter="ch03-03" aria-pressed="false">Marcar sección como completada</button>
+</section>

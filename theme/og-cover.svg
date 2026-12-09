@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f3ec"/>
+  <rect x="0" y="0" width="14" height="630" fill="#b7410e"/>
+  <text x="90" y="132" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="24" font-weight="700" letter-spacing="3" fill="#b7410e">EDICIÓN COMUNITARIA EN ESPAÑOL</text>
+  <text x="88" y="245" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="76" font-weight="700" fill="#1f1f1f">El lenguaje de</text>
+  <text x="88" y="330" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="76" font-weight="700" fill="#1f1f1f">programación Rust</text>
+  <rect x="90" y="382" width="120" height="5" fill="#b7410e"/>
+  <text x="90" y="447" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="27" fill="#3f3a35">Aprende a tu ritmo, con una experiencia clásica o interactiva.</text>
+  <text x="90" y="548" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="23" font-weight="600" fill="#6b625a">Rust 2024 · Acceso gratuito · Código abierto</text>
+</svg>

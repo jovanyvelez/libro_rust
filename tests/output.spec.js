@@ -1,26 +1,87 @@
 const { test, expect } = require('@playwright/test');
 
-test('la portada lleva a la actividad situada entre las explicaciones clásicas', async ({ page }) => {
+test('la portada presenta las dos ediciones y evita la navegación circular', async ({ page }) => {
   await page.goto('/');
-  const localBeforeExternal = await page.evaluate(() => {
-    const local = document.querySelector('aside[aria-label="Recursos de aprendizaje de la edición en español"]');
-    const external = Array.from(document.querySelectorAll('a')).find(link => link.href.includes('rust-book.cs.brown.edu'));
-    return Boolean(local && external && (local.compareDocumentPosition(external) & Node.DOCUMENT_POSITION_FOLLOWING));
-  });
-  expect(localBeforeExternal).toBe(true);
-  await page.getByRole('link', { name: 'Prueba la propiedad con actividades' }).click();
-  await expect(page).toHaveURL(/ch04-01-what-is-ownership\.html#practica-propiedad$/);
-  await expect(page.locator('#trpl-interactive-toggle')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#practica-propiedad')).toBeInViewport();
-  await expect(page.locator('#variables-and-data-interacting-with-move ~ .interactive-only + #scope-and-assignment')).toHaveCount(1);
-  const exercise = page.locator('details').filter({ has: page.getByText('Aplica lo aprendido: conserva dos cadenas independientes', { exact: true }) }).first();
-  const answer = exercise.getByText('Solución explicada', { exact: true });
-  await expect(answer).toBeHidden();
-  await exercise.locator(':scope > summary').press('Enter');
-  await expect(answer).toBeVisible();
-  await expect(exercise.getByText('El clon conserva el texto inicial', { exact: false })).toBeHidden();
-  await answer.press('Enter');
-  await expect(exercise.getByText('El clon conserva el texto inicial', { exact: false })).toBeVisible();
+  await expect(page.locator('.trpl-cover h1')).toHaveText('El lenguaje de programación Rust');
+  await expect(page.locator('.trpl-edition-classic')).toContainText('Edición clásica');
+  await expect(page.locator('.trpl-edition-interactive')).toContainText('Edición interactiva');
+  await expect(page.locator('.trpl-edition')).toHaveCount(2);
+
+  const classic = page.getByRole('link', { name: 'Leer el libro' });
+  const interactive = page.getByRole('link', { name: 'Comenzar a aprender' });
+  await expect(classic).toHaveAttribute('href', 'clasico/');
+  await expect(interactive).toHaveAttribute('href', 'ch01-00-getting-started.html');
+  expect(await interactive.getAttribute('href')).not.toMatch(/^(?:\.\/)?(?:index\.html)?$/);
+
+  await interactive.click();
+  await expect(page).toHaveURL(/\/ch01-00-getting-started\.html$/);
+  await expect(page.locator('.interactive-only')).toHaveCount(0);
+  await expect(page.locator('#trpl-interactive-toggle')).toHaveCount(0);
+});
+
+test('el botón clásico lleva a la portada clásica sin capa interactiva', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Leer el libro' }).click();
+  await expect(page).toHaveURL(/\/clasico\/$/);
+  await expect(page.locator('main h1').first()).toContainText('El lenguaje de programación Rust');
+  await expect(page.locator('.interactive-only')).toHaveCount(0);
+  await expect(page.locator('#trpl-interactive-toggle')).toHaveCount(0);
+});
+
+test('la portada apila las tarjetas en móvil y no desborda', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const classic = await page.locator('.trpl-edition-classic').boundingBox();
+  const interactive = await page.locator('.trpl-edition-interactive').boundingBox();
+  expect(interactive.y).toBeGreaterThan(classic.y + classic.height - 1);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test('la portada se puede usar con teclado', async ({ page }) => {
+  await page.goto('/');
+  const interactive = page.getByRole('link', { name: 'Comenzar a aprender' });
+  await interactive.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/ch01-00-getting-started\.html$/);
+});
+
+test('los metadatos distinguen las dos ediciones y declaran canónicos propios', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle(/Edición comunitaria en español/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /edición clásica/i);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://jovanyvelez.github.io/libro_rust/',
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://jovanyvelez.github.io/libro_rust/og-cover.png',
+  );
+
+  await page.goto('/ch04-01-what-is-ownership.html');
+  await expect(page).toHaveTitle(/Edición interactiva/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://jovanyvelez.github.io/libro_rust/ch04-01-what-is-ownership.html',
+  );
+  await expect(page.locator('link[rel="alternate"]')).toHaveAttribute(
+    'href',
+    'https://jovanyvelez.github.io/libro_rust/clasico/ch04-01-what-is-ownership.html',
+  );
+
+  await page.goto('/clasico/ch04-01-what-is-ownership.html');
+  await expect(page).toHaveTitle(/Edición clásica/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://jovanyvelez.github.io/libro_rust/clasico/ch04-01-what-is-ownership.html',
+  );
+  await expect(page.locator('link[rel="alternate"]')).toHaveAttribute(
+    'href',
+    'https://jovanyvelez.github.io/libro_rust/ch04-01-what-is-ownership.html',
+  );
 });
 
 test('las fichas de diagnóstico tienen títulos editoriales y mensajes originales', async ({ page }) => {
@@ -77,7 +138,7 @@ test('la salida de impresión no contiene suplementos ni recursos interactivos',
     const response = await request.get(`${root}/print.html`);
     expect(response.ok()).toBeTruthy();
     const html = await response.text();
-    expect(html).not.toMatch(/data-chapter-id=|data-quiz-id=|trpl-interactive:start/);
+    expect(html).not.toMatch(/data-chapter-id=|data-quiz-id=|trpl-interactive:start|trpl-cover:start/);
     expect(html).not.toMatch(/theme\/interactive(?:-[a-f0-9]+)?\.(js|css)/);
   }
 });

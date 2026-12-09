@@ -30,15 +30,19 @@ raíz con la capa opcional y `/clasico/` como edición estrictamente clásica.
 | `src/` | Texto clásico y ejemplos oficiales. No se contamina con contenido interactivo. |
 | `interactive/manifest.json` | Mapa capítulo → archivos de la capa; metadatos del recorrido. |
 | `interactive/*.html` | Actividades, explicaciones y visualizaciones adicionales. |
-| `scripts/mdbook_interactive.py` | Preprocesador que añade la capa al capítulo correspondiente. |
-| `scripts/finalize_interactive.py` | Retira suplementos de `print.html`, referencias fuera de las páginas con actividades y recursos de la variante estrictamente clásica. |
+| `interactive/portada.html` | Portada de la edición interactiva con las dos tarjetas y los créditos. |
+| `scripts/mdbook_interactive.py` | Preprocesador que añade la capa y sustituye la portada; retira la portada de la variante clásica. |
+| `scripts/finalize_interactive.py` | Retira suplementos de `print.html`, referencias fuera de las páginas con actividades y recursos de la variante estrictamente clásica; marca la edición en `<html>`. |
+| `scripts/finalize_site.py` | Añade metadatos, canónico, Open Graph, selector de edición, `sitemap.xml`, `robots.txt` y la imagen social. |
 | `scripts/stage_classic.py` | Copia la variante clásica a `book/clasico/` y corrige su URL absoluta de 404. |
-| `theme/interactive.css` | Estilos de la capa, quizzes, visualizaciones y panel de progreso. |
+| `theme/interactive.css` | Estilos de la capa, quizzes, visualizaciones, panel de progreso y portada. |
 | `theme/interactive.js` | Activación del modo, quizzes, visualizaciones y progreso local. |
+| `theme/edition.css` | Estilos del selector permanente entre ediciones. |
+| `theme/edition.js` | Conserva el ancla al cambiar de edición. |
 | `theme/a11y.js` | Correcciones de accesibilidad del tema base (barra lateral y código desplazable). |
 | `theme/a11y.css` | Correcciones visuales de accesibilidad compartidas por ambas variantes. |
-| `scripts/check_interactive.py` | Validación de manifiesto, preguntas, opciones, respuestas y enlaces. |
-| `tests/` | Pruebas Playwright de comportamiento, persistencia, teclado y accesibilidad. |
+| `scripts/check_interactive.py` | Validación de manifiesto, preguntas, opciones, respuestas, procedencia y enlaces. |
+| `tests/` | Pruebas Playwright de comportamiento, persistencia, teclado, portada, metadatos y accesibilidad. |
 
 ## 3. Flujo de una página
 
@@ -51,12 +55,17 @@ raíz con la capa opcional y `/clasico/` como edición estrictamente clásica.
    delimitados por comentarios de `print.html` y las referencias a los recursos interactivos
    en páginas sin capa. La variante clásica elimina también esos archivos generados.
    El HTML de las actividades entra con `.interactive-only`, que CSS oculta por defecto.
-5. En el navegador, `theme/interactive.js` detecta si hay capa interactiva. Si existe:
+5. La portada se genera desde `interactive/portada.html` y se sustituye en `index.md`
+   durante el preprocesado. En la variante clásica se elimina esa página del libro; por
+   eso `/clasico/` conserva la página de título original.
+6. En el navegador, `theme/interactive.js` detecta si hay capa interactiva. Si existe:
    - añade el botón **Interactivo**;
    - añade el panel **Tu progreso** en la barra lateral;
    - restaura la preferencia de modo desde `localStorage`;
    - inicializa quizzes, visualizaciones y botones de finalización.
-6. Si el lector nunca activa el modo, la experiencia es la clásica. Si JavaScript está
+7. `theme/edition.js` conserva el ancla actual en los enlaces del selector de edición. El
+   HTML estático ya contiene enlaces utilizables sin JavaScript; el script solo los mejora.
+8. Si el lector nunca activa el modo, la experiencia es la clásica. Si JavaScript está
    desactivado, la capa sigue oculta y la lectura clásica funciona.
 
 ## 4. Por qué no se duplicó el libro
@@ -76,9 +85,12 @@ Alternativas evaluadas:
 - No se añaden encabezados `<h1>`…`<h6>`; se usan elementos con `role="heading"` para no
   alterar los IDs de ancla del libro clásico.
 - Cada capítulo de la capa declara `data-chapter-id` y `aria-labelledby`.
-- Cada quiz declara `data-quiz-id`, `data-explanation`, un `<legend>` y exactamente una
-  opción `data-correct="true"`.
+- Cada quiz declara `data-quiz-id`, `data-explanation` y un `<legend>`. Las preguntas de
+  una sola respuesta tienen exactamente una opción `data-correct="true"`; las de selección
+  múltiple declaran dos o más y al menos un distractor.
 - Cada opción tiene `data-feedback`; el feedback no se limita a «correcto/incorrecto».
+- Las preguntas de Brown declaran `data-source` con revisión, archivo e identificador; el
+  validador compara ese origen con el inventario y rechaza duplicados.
 - Cada visualización tiene al menos dos pasos, botones accesibles y una descripción textual
   en `.trpl-viz-fallback`.
 - El preprocesador falla si un archivo del manifiesto no existe, para detectar drift tras
@@ -100,14 +112,14 @@ Alternativas evaluadas:
 
 ## 7. Rendimiento
 
-- CSS adicional: ~9 KB.
-- JavaScript adicional: ~20,5 KB, sin dependencias.
-- Los capítulos 3, 4 y 10 reciben suplementos en seis páginas. La portada solo incluye un
-  aviso HTML y un enlace directo al modo interactivo.
-- Incremento medido en `ch04-01` frente a la variante clásica actual: ~20 KB sin
-  comprimir (20 028 B), incluido el primer lote de Brown.
+- CSS adicional de la capa: ~15 KB; JS adicional: ~23 KB, sin dependencias.
+- El selector de edición añade ~1,4 KB de CSS y ~1,1 KB de JS, compartidos por ambas
+  ediciones.
+- Los capítulos 3, 4 y 10 reciben suplementos en nueve páginas. La portada es HTML
+  estático y solo carga el CSS de la capa y `edition.js` (selector), no `interactive.js`.
 - Los componentes no cargan fuentes, frameworks ni servicios remotos.
-- Los recursos interactivos se cargan únicamente en páginas con controles interactivos.
+- Los recursos interactivos se cargan únicamente en páginas con controles interactivos y
+  en la portada (solo CSS).
 - `print.html` no contiene los suplementos ni carga sus recursos.
 - `theme/a11y.js` añade foco a los bloques de código desplazables y operabilidad por teclado
   al control de la barra lateral; no introduce dependencias.

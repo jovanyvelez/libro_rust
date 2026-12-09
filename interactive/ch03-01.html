@@ -1,5 +1,11 @@
 <section class="interactive-only trpl-layer" data-chapter-id="ch03-01" aria-labelledby="trpl-ch03-01-title">
 <!-- trpl-before: declaring-constants -->
+<div class="trpl-layer-header">
+<p class="trpl-overline">Edición interactiva · material adicional</p>
+<p class="trpl-layer-title" id="trpl-ch03-01-title" role="heading" aria-level="2">Mutabilidad, constantes y sombreado</p>
+<p class="trpl-layer-intro">Tres conceptos que parecen sencillos y que el compilador distingue con precisión. Comprueba qué puedes cambiar, qué permanece y qué variable ves en cada ámbito.</p>
+</div>
+
 <div class="trpl-quiz" data-quiz-id="brown-ch03-01-mut" data-quiz-type="short" data-answer="mut" data-explanation="La palabra clave mut, escrita después de let, permite modificar el valor del enlace. Sin mut, el enlace es inmutable." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-01-variables-and-mutability-sec1-variables.toml:dcf53c67-b3c9-4c54-8da0-90749cc669e8">
 <p class="trpl-activity-kicker">Comprueba tu comprensión</p>
 <p class="trpl-quiz-prompt" id="trpl-q-brown-mut">¿Qué palabra clave se escribe después de <code>let</code> para indicar que una variable se puede modificar?</p>
@@ -17,11 +23,162 @@
 <p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
 <p class="trpl-quiz-reference">Para repasar: <a href="#variables-and-mutability">variables y mutabilidad</a>.</p>
 </div>
+
+<div class="trpl-quiz" data-quiz-id="brown-ch03-01-immutable" data-explanation="Inmutable significa «que no se puede cambiar». Una variable inmutable puede leerse y prestarse; lo que no permite es asignarle otro valor." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-01-variables-and-mutability-sec1-variables.toml:8bd8d8bc-e61e-48c7-ba78-0c89339e5995">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-immutable">¿Qué describe mejor que una variable <code>x</code> sea inmutable?</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-immutable">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-immutable" value="b" data-correct="false" data-feedback="La inmutabilidad no describe una región física de la memoria: es una restricción sobre las operaciones permitidas sobre el enlace."><span class="trpl-option-text"><code>x</code> se guarda en una región inmutable de la memoria.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-immutable" value="c" data-correct="false" data-feedback="Una variable inmutable no admite ninguna reasignación. Si necesitas cambiar el valor, declárala con <code>mut</code>."><span class="trpl-option-text">Después de definir <code>x</code>, se puede cambiar como máximo una vez.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-immutable" value="d" data-correct="false" data-feedback="Sí se pueden crear referencias a una variable inmutable; de hecho, compartir lecturas es una de las operaciones habituales."><span class="trpl-option-text">No se puede crear una referencia a <code>x</code>.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-immutable" value="a" data-correct="true" data-feedback="Eso es exactamente la inmutabilidad: el enlace no puede recibir un valor nuevo después de la asignación inicial."><span class="trpl-option-text"><code>x</code> no se puede modificar después de asignarle un valor.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#variables-and-mutability">variables y mutabilidad</a>.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="brown-ch03-01-mut-tracing" data-quiz-type="tracing" data-expected-compile="false" data-expected-line="4" data-explanation="x no se declaró como mut; la asignación x += 1 intenta modificar un enlace inmutable. El error señala la línea 4." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-01-variables-and-mutability-sec1-variables.toml:77f9f143-45a6-4f08-bd87-72bc50c00693">
+<p class="trpl-activity-kicker">Analiza la ejecución</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-mut-tracing">¿Compila este programa? Si no compila, indica la línea del primer error.</p>
+<pre><code class="language-rust noplayground">fn main() {
+    let x = 1;
+    println!("{x}");
+    x += 1;
+    println!("{x}");
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-mut-tracing">
+<legend>¿Compila?</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-mut-tracing" value="compila" data-correct="false" data-feedback="El compilador rechaza la reasignación porque x no es mutable."><span class="trpl-option-text">Sí, compila.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-mut-tracing" value="no-compila" data-correct="true" data-feedback="x se declaró sin mut, así que x += 1 no está permitido."><span class="trpl-option-text">No compila.</span></label>
+</fieldset>
+<div class="trpl-tracing-compiles" hidden>
+<label>Salida estándar <textarea class="trpl-tracing-stdout" rows="2" placeholder="Escribe la salida exacta"></textarea></label>
+</div>
+<div class="trpl-tracing-error" hidden>
+<label>Línea del error <input class="trpl-tracing-line" type="number" min="1" inputmode="numeric"></label>
+</div>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#variables-and-mutability">variables y mutabilidad</a>.</p>
+</div>
 <!-- /trpl-before -->
-<div class="trpl-layer-header">
-<p class="trpl-overline">Edición interactiva · material adicional</p>
-<p class="trpl-layer-title" id="trpl-ch03-01-title" role="heading" aria-level="2">Comprueba la mutabilidad</p>
-<p class="trpl-layer-intro">Una pregunta breve para comprobar un concepto que se usa en el resto del capítulo.</p>
+
+<!-- trpl-before: shadowing -->
+<div class="trpl-quiz" data-quiz-id="brown-ch03-01-const-global" data-explanation="const puede declararse fuera de una función y admite expresiones constantes limitadas, como 1 + 1. La convención de mayúsculas no es obligatoria." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-01-variables-and-mutability-sec2-constants.toml:a48e524e-852c-400c-ae68-5c76a6761596">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-const-global">¿Qué afirmación es correcta sobre la diferencia entre <code>let</code> y <code>const</code>?</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-const-global">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-const-global" value="b" data-correct="false" data-feedback="No son equivalentes: const exige un tipo, no permite mut y puede vivir en el ámbito global."><span class="trpl-option-text">Son dos sintaxis distintas para declarar variables con la misma semántica.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-const-global" value="c" data-correct="false" data-feedback="La convención UPPER_SNAKE_CASE es una recomendación de estilo; el compilador no la impone."><span class="trpl-option-text">El compilador da error si el nombre de una <code>const</code> no usa <code>UPPER_SNAKE_CASE</code>.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-const-global" value="d" data-correct="false" data-feedback="const sí admite expresiones constantes, como 1 + 1; lo que no admite es un valor calculado en tiempo de ejecución."><span class="trpl-option-text">Una <code>const</code> solo puede asignarse a un literal, nunca a una expresión con cálculo.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-const-global" value="a" data-correct="true" data-feedback="Una const puede declararse en el ámbito global; una let debe estar dentro de una función o bloque."><span class="trpl-option-text"><code>const</code> puede usarse en el ámbito global, mientras que <code>let</code> solo puede usarse dentro de una función.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#declaring-constants">declaración de constantes</a>.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="brown-ch03-01-const-tracing" data-quiz-type="tracing" data-expected-compile="true" data-expected-stdout="2" data-explanation="const puede definirse fuera de main y su valor se calcula en tiempo de compilación; TWO vale 2." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-01-variables-and-mutability-sec2-constants.toml:d209784f-cc52-4451-8049-ad204e89d587">
+<p class="trpl-activity-kicker">Analiza la ejecución</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-const-tracing">¿Compila? Si compila, escribe la salida estándar.</p>
+<pre><code class="language-rust noplayground">const TWO: u32 = 1 + 1;
+
+fn main() {
+    println!("{TWO}");
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-const-tracing">
+<legend>¿Compila?</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-const-tracing" value="compila" data-correct="true" data-feedback="La constante global es válida y su expresión se evalúa en tiempo de compilación."><span class="trpl-option-text">Sí, compila.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-const-tracing" value="no-compila" data-correct="false" data-feedback="No hay nada inválido: const puede declararse fuera de una función."><span class="trpl-option-text">No compila.</span></label>
+</fieldset>
+<div class="trpl-tracing-compiles" hidden>
+<label>Salida estándar <textarea class="trpl-tracing-stdout" rows="2" placeholder="Escribe la salida exacta"></textarea></label>
+</div>
+<div class="trpl-tracing-error" hidden>
+<label>Línea del error <input class="trpl-tracing-line" type="number" min="1" inputmode="numeric"></label>
+</div>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#declaring-constants">declaración de constantes</a>.</p>
+</div>
+<!-- /trpl-before -->
+
+<div class="trpl-quiz" data-quiz-id="brown-ch03-01-shadow-tracing" data-quiz-type="tracing" data-expected-compile="true" data-expected-stdout="1" data-explanation="El x interno sombrea al externo solo dentro del bloque. x += 2 modifica la copia interna, que desaparece al cerrar el bloque; el x exterior sigue siendo 1." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-01-variables-and-mutability-sec3-shadowing.toml:dca33d34-6294-43f4-9267-fd62d7dce993">
+<p class="trpl-activity-kicker">Analiza la ejecución</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-shadow-tracing">¿Compila? Si compila, escribe la salida estándar.</p>
+<pre><code class="language-rust noplayground">fn main() {
+    let mut x: u32 = 1;
+    {
+        let mut x = x;
+        x += 2;
+    }
+    println!("{x}");
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-shadow-tracing">
+<legend>¿Compila?</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-shadow-tracing" value="compila" data-correct="true" data-feedback="El sombreado crea una variable nueva en el bloque interno; el x externo no cambia."><span class="trpl-option-text">Sí, compila.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-shadow-tracing" value="no-compila" data-correct="false" data-feedback="La mutabilidad y el sombreado son válidos: hay dos variables x en ámbitos distintos."><span class="trpl-option-text">No compila.</span></label>
+</fieldset>
+<div class="trpl-tracing-compiles" hidden>
+<label>Salida estándar <textarea class="trpl-tracing-stdout" rows="2" placeholder="Escribe la salida exacta"></textarea></label>
+</div>
+<div class="trpl-tracing-error" hidden>
+<label>Línea del error <input class="trpl-tracing-line" type="number" min="1" inputmode="numeric"></label>
+</div>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#shadowing">sombreado</a>.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="brown-ch03-01-shadow-type" data-quiz-type="tracing" data-expected-compile="false" data-expected-line="3" data-explanation="El tipo de una variable queda fijado cuando se declara. x es u32; asignarle &str produce un error de tipos. El sombreado crea otra variable, pero aquí se reasigna la misma." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-01-variables-and-mutability-sec3-shadowing.toml:15b9d091-3b09-49fe-a472-ba6c0f69e4e0">
+<p class="trpl-activity-kicker">Analiza la ejecución</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-shadow-type">¿Compila este programa? Si no compila, indica la línea del primer error.</p>
+<pre><code class="language-rust noplayground">fn main() {
+    let mut x: u32 = 1;
+    x = "Hello world";
+    println!("{x}");
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-shadow-type">
+<legend>¿Compila?</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-shadow-type" value="compila" data-correct="false" data-feedback="x ya tiene el tipo u32; no puede recibir una cadena. El sombreado requeriría una nueva declaración let."><span class="trpl-option-text">Sí, compila.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-01-shadow-type" value="no-compila" data-correct="true" data-feedback="La asignación cambia el tipo del valor, pero no el tipo del enlace; el compilador la rechaza en la línea 3."><span class="trpl-option-text">No compila.</span></label>
+</fieldset>
+<div class="trpl-tracing-compiles" hidden>
+<label>Salida estándar <textarea class="trpl-tracing-stdout" rows="2" placeholder="Escribe la salida exacta"></textarea></label>
+</div>
+<div class="trpl-tracing-error" hidden>
+<label>Línea del error <input class="trpl-tracing-line" type="number" min="1" inputmode="numeric"></label>
+</div>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#shadowing">sombreado</a>.</p>
 </div>
 <button type="button" class="trpl-complete" data-complete-chapter="ch03-01" aria-pressed="false">Marcar sección como completada</button>
 </section>

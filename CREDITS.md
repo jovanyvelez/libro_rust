@@ -60,6 +60,9 @@ pertenecen a sus respectivos proyectos. Esta edición no reclama titularidad sob
 El banco de cuestionarios de la edición experimental de Brown University
 (`quizzes/`, revisión `88250e0392cef0622f318e35469108d68694c1f7`) fue inventariado para
 evaluar su adaptación. Se distribuye, como el repositorio que lo contiene, bajo licencia
-dual MIT/Apache-2.0. Se incorporaron tres preguntas adaptadas al español en el primer lote: una de respuesta
-corta, una de Tracing y una de opción múltiple. Se conservan el aviso de copyright, la
-atribución al Cognitive Engineering Lab y la trazabilidad de cada archivo y modificación.
+dual MIT/Apache-2.0. Se incorporaron 30 preguntas adaptadas al español: las 20 del
+capítulo 3, seis del capítulo 4 y cuatro del capítulo 10. Se conservan el aviso de
+copyright, la atribución al Cognitive Engineering Lab y la trazabilidad de cada archivo,
+identificador y modificación en `BROWN_QUIZ_INVENTORY.md` y
+`data/brown-quiz-inventory.json`. Las restantes se documentan como pendientes, excluidas
+o duplicadas; no se presentan como parte de la cobertura integrada.

@@ -1,12 +1,12 @@
 <section class="interactive-only trpl-layer" data-chapter-id="ch04-01" data-chapter-title="¿Qué es la propiedad?" aria-labelledby="trpl-ch04-01-title" role="region">
 
+<!-- trpl-before: variables-and-data-interacting-with-move -->
 <div class="trpl-layer-header">
 <p class="trpl-overline">Edición interactiva · material adicional</p>
 <p class="trpl-layer-title" id="trpl-ch04-01-title" role="heading" aria-level="2">Propiedad: observa, predice y comprueba</p>
 <p class="trpl-layer-intro">Estas actividades acompañan a la explicación clásica de la propiedad. No cambian los ejemplos oficiales: te ayudan a comprobar si el modelo mental que estás construyendo explica lo que hace el compilador.</p>
 </div>
 
-<!-- trpl-before: variables-and-data-interacting-with-move -->
 <div class="trpl-activity">
 <p class="trpl-activity-kicker">Profundización</p>
 <p class="trpl-activity-title" role="heading" aria-level="3">Un modelo para separar los metadatos y los bytes</p>
@@ -125,6 +125,38 @@ println!("{}", s1);</code></pre>
 <p>Cuando <code>s1</code> se mueve a <code>s2</code>, los bytes del montículo siguen existiendo y siguen siendo accesibles a través de <code>s2</code>. Lo que cambia es qué variable es la propietaria del valor. El compilador invalida el enlace <code>s1</code>, no el dato. Esta distinción importa: el programa no entra en pánico ni libera la memoria en ese instante; simplemente se impide usar el enlace anterior.</p>
 </div>
 
+<div class="trpl-quiz" data-quiz-id="brown-ch04-01-if-move" data-quiz-type="tracing" data-expected-compile="false" data-expected-line="8" data-explanation="El compilador no sabe si la rama se ejecutará; asume que s podría moverse dentro del if y rechaza usarlo después. La línea 8 es el println!." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch04-01-ownership-sec2-moves.toml:c00e3638-861b-4f9e-a55c-bfb67af79280">
+<p class="trpl-activity-kicker">Analiza la ejecución</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-if-move">¿Compila este programa? Si no compila, indica la línea del primer error.</p>
+<pre><code class="language-rust noplayground">fn main() {
+    let s = String::from("hello");
+    let s2;
+    let b = false;
+    if b {
+        s2 = s;
+    }
+    println!("{}", s);
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-if-move">
+<legend>¿Compila?</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch04-01-if-move" value="compila" data-correct="false" data-feedback="El compilador analiza todas las ramas posibles, no solo la que se ejecuta con b = false."><span class="trpl-option-text">Sí, compila.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch04-01-if-move" value="no-compila" data-correct="true" data-feedback="s podría moverse en el if; por eso no puede usarse después. El error señala el println! de la línea 8."><span class="trpl-option-text">No compila.</span></label>
+</fieldset>
+<div class="trpl-tracing-compiles" hidden>
+<label>Salida estándar <textarea class="trpl-tracing-stdout" rows="2" placeholder="Escribe la salida exacta"></textarea></label>
+</div>
+<div class="trpl-tracing-error" hidden>
+<label>Línea del error <input class="trpl-tracing-line" type="number" min="1" inputmode="numeric"></label>
+</div>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#variables-and-data-interacting-with-move">movimiento</a>.</p>
+</div>
+
 <!-- /trpl-before -->
 
 <!-- trpl-before: ownership-and-functions -->
@@ -212,6 +244,44 @@ fn main() {
 <p class="trpl-quiz-reference">Para repasar: <a href="#variables-and-data-interacting-with-move">movimiento</a>.</p>
 </div>
 <!-- /trpl-before -->
+
+<div class="trpl-activity">
+<p class="trpl-activity-kicker">Antes de responder</p>
+<p class="trpl-activity-title" role="heading" aria-level="3">Un propietario en el montículo: <code>Box&lt;T&gt;</code></p>
+<p>Un <code>Box&lt;T&gt;</code> es un puntero propietario a un valor almacenado en el montículo. Se estudia en el capítulo 15; aquí basta saber que, cuando el <code>Box</code> propietario se libera, también se libera el valor al que apunta. La pregunta siguiente razona sobre qué pasaría si el compilador aceptara programas que hoy rechaza.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="brown-ch04-01-ub-multiselect" data-explanation="El comportamiento indefinido aparece al leer memoria liberada o al liberar dos veces. Mover y después usar el enlace original, o crear dos propietarios, son las causas; el fragmento que solo mueve y usa el nuevo propietario es seguro aunque Rust lo rechace." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch04-01-ownership-sec2-moves.toml:f7d67c11-60bb-4d92-8cc2-8ce82cf4c974">
+<p class="trpl-activity-kicker">Selección múltiple</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-ub-multiselect">Supón que <code>move_a_box</code> toma un <code>Box&lt;i32&gt;</code> por valor y lo libera al terminar:</p>
+<pre><code class="language-rust noplayground">fn move_a_box(b: Box&lt;i32&gt;) {
+    // El valor se libera al final de la función.
+}</code></pre>
+<p>Estos fragmentos son rechazados por el compilador. Si Rust los permitiera, <strong>selecciona todos los que podrían causar comportamiento indefinido</strong>.</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-ub-multiselect">
+<legend>Selecciona todas las que correspondan</legend>
+<label class="trpl-option"><input type="checkbox" name="brown-ch04-01-ub-multiselect" value="a" data-correct="true" data-feedback="b2 recibe la propiedad y después se pasa b, que ya no es propietario. Se podría liberar el mismo Box dos veces."><span class="trpl-option-text">Fragmento A</span><span class="trpl-option-code"><code class="language-rust noplayground">let b = Box::new(0);
+let b2 = b;
+move_a_box(b);</code></span></label>
+<label class="trpl-option"><input type="checkbox" name="brown-ch04-01-ub-multiselect" value="b" data-correct="true" data-feedback="Después de mover b a move_a_box, imprimir b lee un valor cuya memoria ya se liberó."><span class="trpl-option-text">Fragmento B</span><span class="trpl-option-code"><code class="language-rust noplayground">let b = Box::new(0);
+move_a_box(b);
+println!("{}", b);</code></span></label>
+<label class="trpl-option"><input type="checkbox" name="brown-ch04-01-ub-multiselect" value="c" data-correct="true" data-feedback="b ya se movió a move_a_box; asignarlo a b2 crea un segundo propietario de memoria liberada."><span class="trpl-option-text">Fragmento C</span><span class="trpl-option-code"><code class="language-rust noplayground">let b = Box::new(0);
+move_a_box(b);
+let b2 = b;</code></span></label>
+<label class="trpl-option"><input type="checkbox" name="brown-ch04-01-ub-multiselect" value="d" data-correct="false" data-feedback="Aquí b deja de usarse después del movimiento. b2 es el único propietario y move_a_box lo libera una sola vez; no hay comportamiento indefinido."><span class="trpl-option-text">Fragmento D</span><span class="trpl-option-code"><code class="language-rust noplayground">let b = Box::new(0);
+let b2 = b;
+println!("{}", b);
+move_a_box(b2);</code></span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#variables-and-data-interacting-with-move">movimiento</a> y <a href="#the-stack-and-the-heap">pila y montículo</a>.</p>
+</div>
 
 <button type="button" class="trpl-complete" data-complete-chapter="ch04-01" aria-pressed="false">Marcar sección como completada</button>
 

@@ -1,4 +1,115 @@
-<section class="interactive-only trpl-layer" data-chapter-id="ch10-03" aria-labelledby="trpl-ch10-03-title">
+<section class="interactive-only trpl-layer" data-chapter-id="ch10-03" data-chapter-title="Validar referencias con tiempos de vida" aria-labelledby="trpl-ch10-03-title" role="region">
+<!-- trpl-before: generic-lifetimes-in-functions -->
+<div class="trpl-layer-header">
+<p class="trpl-overline">Edición interactiva · material adicional</p>
+<p class="trpl-layer-title" id="trpl-ch10-03-title" role="heading" aria-level="2">Consolida los tiempos de vida</p>
+<p class="trpl-layer-intro">Cuando una función devuelve una referencia, lee primero qué préstamo relaciona la firma con la salida. Después, comprueba si el valor prestado sigue disponible en el punto de uso.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="brown-ch10-03-purpose" data-explanation="Los tiempos de vida relacionan la validez de una referencia con la vida del valor prestado; impiden que una referencia sobreviva al dato." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch10-03-lifetimes-sec1.toml:8b7f93c3-efb0-44e2-a0ca-b45e35620b30">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-lifetime-purpose">¿Qué tipo de error pretende prevenir un tiempo de vida?</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-lifetime-purpose">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-purpose" value="a" data-correct="false" data-feedback="Ese es el territorio de Result y del manejo de errores, no de los tiempos de vida."><span class="trpl-option-text">Usar el resultado de un cálculo fallible antes de comprobar si hubo error.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-purpose" value="b" data-correct="false" data-feedback="Los límites de un array se comprueban con la indexación y con los slices; no es el problema que resuelven los tiempos de vida."><span class="trpl-option-text">Indexar más allá de los límites de un array (desbordamiento de búfer).</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-purpose" value="c" data-correct="false" data-feedback="La cantidad de memoria se gestiona con asignación y capacidad; los tiempos de vida no deciden cuánta memoria reservar."><span class="trpl-option-text">No reservar suficiente memoria para un objeto.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-purpose" value="d" data-correct="true" data-feedback="Un tiempo de vida garantiza que la referencia no se use después de que el valor prestado deje de existir."><span class="trpl-option-text">Usar una referencia a un objeto después de que su memoria se haya liberado.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#validating-references-with-lifetimes">validar referencias con tiempos de vida</a>.</p>
+</div>
+<!-- /trpl-before -->
+
+<!-- trpl-before: in-function-signatures -->
+<div class="trpl-quiz" data-quiz-id="brown-ch10-03-shortest" data-quiz-type="tracing" data-expected-compile="false" data-expected-line="5" data-explanation="La firma promete devolver una referencia con el tiempo de vida 'a, pero la rama else devuelve y, que tiene 'b. El error señala la línea 5." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch10-03-lifetimes-sec1.toml:77cf924a-ece1-4119-a762-f5f03536b4e1">
+<p class="trpl-activity-kicker">Analiza la ejecución</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-shortest">¿Compila este programa? Si no compila, indica la línea del primer error.</p>
+<pre><code class="language-rust noplayground">fn shortest&lt;'a, 'b&gt;(x: &amp;'a str, y: &amp;'b str) -&gt; &amp;'a str {
+    if x.len() &lt; y.len() {
+        x
+    } else {
+        y
+    }
+}
+
+fn main() {
+    println!("{}", shortest("hello", "rust"));
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-shortest">
+<legend>¿Compila?</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-shortest" value="compila" data-correct="false" data-feedback="El retorno promete 'a, pero y tiene 'b; el compilador no puede garantizar que 'b viva tanto como 'a."><span class="trpl-option-text">Sí, compila.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-shortest" value="no-compila" data-correct="true" data-feedback="La rama else devuelve una referencia con un tiempo de vida distinto del prometido. El error señala y, en la línea 5."><span class="trpl-option-text">No compila.</span></label>
+</fieldset>
+<div class="trpl-tracing-compiles" hidden>
+<label>Salida estándar <textarea class="trpl-tracing-stdout" rows="2" placeholder="Escribe la salida exacta"></textarea></label>
+</div>
+<div class="trpl-tracing-error" hidden>
+<label>Línea del error <input class="trpl-tracing-line" type="number" min="1" inputmode="numeric"></label>
+</div>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#in-function-signatures">tiempos de vida en firmas de funciones</a>.</p>
+</div>
+<!-- /trpl-before -->
+
+<!-- trpl-before: in-method-definitions -->
+<div class="trpl-quiz" data-quiz-id="brown-ch10-03-baz-elision" data-explanation="La estructura tiene un parámetro de tiempo de vida y la salida tiene uno; la elisión hace que ambos sean el mismo." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch10-03-lifetimes-sec2.toml:e521409a-6cbd-48f5-bee0-7fa7f17cc562">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-baz-elision">¿Acepta Rust esta firma? Si la acepta, ¿qué tiempos de vida infiere?</p>
+<pre><code class="language-rust noplayground">struct Foo&lt;'a&gt; {
+    bar: &amp;'a i32
+}
+
+fn baz(f: Foo) -&gt; &amp;i32 { /* ... */ }</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-baz-elision">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-baz-elision" value="a" data-correct="false" data-feedback="La firma sí es aceptable: hay un único tiempo de vida de entrada relevante y uno de salida."><span class="trpl-option-text">Rust rechaza esta firma.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-baz-elision" value="b" data-correct="false" data-feedback="La salida debe llevar un tiempo de vida; no puede quedar como &i32 sin anotación en esta posición."><span class="trpl-option-text"><code>fn baz(f: Foo) -&gt; &amp;i32</code></span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-baz-elision" value="c" data-correct="false" data-feedback="El retorno debe compartir el tiempo de vida del parámetro que contiene la referencia; no puede omitirse en la salida."><span class="trpl-option-text"><code>fn baz&lt;'a&gt;(f: Foo&lt;'a&gt;) -&gt; &amp;i32</code></span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-baz-elision" value="d" data-correct="false" data-feedback="Foo necesita su parámetro de tiempo de vida; no puede escribirse Foo sin más en esta firma."><span class="trpl-option-text"><code>fn baz&lt;'a&gt;(f: Foo) -&gt; &amp;'a i32</code></span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-baz-elision" value="e" data-correct="true" data-feedback="La elisión asigna a la salida el tiempo de vida del único parámetro relevante, el de Foo."><span class="trpl-option-text"><code>fn baz&lt;'a&gt;(f: Foo&lt;'a&gt;) -&gt; &amp;'a i32</code></span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#lifetime-elision">elisión de tiempos de vida</a>.</p>
+</div>
+<!-- /trpl-before -->
+
+<!-- trpl-before: the-static-lifetime -->
+<div class="trpl-quiz" data-quiz-id="brown-ch10-03-static" data-explanation="'static significa que la referencia puede vivir durante todo el programa; por eso el dato no puede liberarse. No implica inmutabilidad ni una ubicación concreta." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch10-03-lifetimes-sec2.toml:a91417cd-cd6d-416b-b72d-4af6b3fb2fd6">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-static">Si una referencia tiene el tiempo de vida <code>'static</code>, significa:</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-static">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-static" value="a" data-correct="false" data-feedback="'static no dice nada sobre mutabilidad; una referencia estática puede ser mutable si el tipo lo permite."><span class="trpl-option-text">Los datos a los que se refiere no se pueden modificar.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-static" value="b" data-correct="false" data-feedback="No exige una región física llamada «static»; lo importante es que el dato viva todo el programa."><span class="trpl-option-text">Los datos a los que se refiere viven en una región estática de la memoria.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-static" value="c" data-correct="true" data-feedback="Una referencia 'static puede usarse durante todo el programa, así que el valor al que apunta no puede liberarse."><span class="trpl-option-text">Los datos a los que se refiere nunca se liberan.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch10-03-static" value="d" data-correct="false" data-feedback="'static no significa «no dinámico»; describe la duración de la referencia, no una categoría de dato."><span class="trpl-option-text">Los datos a los que se refiere no son dinámicos.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#the-static-lifetime">el tiempo de vida estático</a>.</p>
+</div>
+<!-- /trpl-before -->
+
 <!-- trpl-before: in-struct-definitions -->
 <div class="trpl-quiz" data-quiz-id="ch10-03-return-origin" data-explanation="Este caso compila: el retorno comparte el tiempo de vida de saludo. La firma no vincula el resultado con nombre, así que destruir nombre no invalida el préstamo de saludo.">
 <p class="trpl-activity-kicker">Anticipa y comprueba</p>
@@ -28,10 +139,5 @@ println!("{salida}");</code></pre>
 <p class="trpl-quiz-reference">Para repasar: <a href="#relationships">relaciones entre tiempos de vida</a>.</p>
 </div>
 <!-- /trpl-before -->
-<div class="trpl-layer-header">
-<p class="trpl-overline">Edición interactiva · material adicional</p>
-<p class="trpl-layer-title" id="trpl-ch10-03-title" role="heading" aria-level="3">Consolida los tiempos de vida</p>
-<p>Cuando una función devuelve una referencia, lee primero qué préstamo relaciona la firma con la salida. Después, comprueba si el valor prestado sigue disponible en el punto de uso.</p>
-</div>
 <button type="button" class="trpl-complete" data-complete-chapter="ch10-03" aria-pressed="false">Marcar sección como completada</button>
 </section>

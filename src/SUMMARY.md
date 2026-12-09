@@ -1,5 +1,6 @@
 # El lenguaje de programación Rust
 
+[Portada](index.md)
 [El lenguaje de programación Rust](title-page.md)
 [Prólogo](foreword.md)
 [Introducción](ch00-00-introduction.md)

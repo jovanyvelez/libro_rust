@@ -115,19 +115,21 @@ accesibilidad se mantienen separados en `a11y.css`.
 El validador inspecciona el directorio indicado y el HTML generado. Playwright reconstruye
 ambas variantes y usa servidores propios sin reutilización.
 
-## ADR-012 — Sincronización por delta y publicación explícita
+## ADR-012 — Sincronización por delta y publicación desde `interactive`
 
 **Contexto:** el historial de traducción no acredita ascendencia común con upstream;
-la fusión automática no es una estrategia segura. Un push a `main` tampoco equivale a una
-autorización separada de publicación.
+la fusión automática no es una estrategia segura. El despliegue manual con
+`workflow_dispatch` añadía un paso frágil y repetía fallos de CI difíciles de reproducir.
 
 **Decisión:** comparar dos SHA oficiales mediante `sync-upstream.sh` sin cambiar ramas ni
-fusionar. Aplicar manualmente el delta sobre la traducción. Pages solo despliega mediante
-`workflow_dispatch` en `main` con `publish=true`.
+fusionar. Aplicar manualmente el delta sobre la traducción. Pages despliega automáticamente
+cada push a `interactive`; `main` se conserva como línea histórica clásica. El workflow
+ejecuta construcción, estructura, ejemplos y validación de la capa como pasos bloqueantes;
+las pruebas de navegador se conservan como diagnóstico y suben un artefacto si fallan.
 
-**Consecuencias:** la sincronización requiere revisión humana y SHA explícitos.
-Los pushes y pull requests verifican, pero no despliegan. No se han ejecutado operaciones
-remotas de sincronización o publicación durante esta corrección.
+**Consecuencias:** `interactive` es la fuente de publicación y `main` no recibe los cambios
+automáticamente. La sincronización sigue requiriendo revisión humana y SHA explícitos. No
+se realizan pushes ni cambios remotos sin autorización del responsable.
 
 ## ADR-013 — Comprobación sin ejecución y sin predicción fingida
 
@@ -150,8 +152,56 @@ convierten todas las preguntas en predicciones previas a la explicación.
 
 Los suplementos declaran su ubicación por ancla en `interactive/`. El preprocesador
 usa encabezados con IDs explícitos y conserva el contenido original. Los fragmentos
-siguen delimitados para que impresión los pueda retirar. La portada enlaza directamente
-al diagrama de movimiento y no carga el código ni los estilos de la capa.
+siguen delimitados para que impresión los pueda retirar. La portada nueva presenta las
+dos ediciones y solo carga el CSS de la capa, no su JavaScript.
 Se conserva la decisión de ADR-013 de evitar la ejecución externa: la predicción se usa
 solo ante un caso nuevo. La extensión de tiempos de vida reutiliza los mismos componentes
 y conserva los identificadores de progreso anteriores.
+
+## ADR-015 — Portada única y selector de edición
+
+**Contexto:** la raíz era la página de título clásica y el aviso interactivo se añadía
+dentro de ella. Se necesitaba una portada que explicara las dos experiencias sin duplicar
+el libro ni crear una tercera aplicación.
+
+**Decisión:** `src/index.md` es un marcador mínimo en el `SUMMARY`; el preprocesador lo
+sustituye por `interactive/portada.html` en la edición interactiva. En la variante clásica
+se elimina esa entrada del libro, de modo que `/clasico/` conserva su página de título.
+El selector permanente se inserta en el HTML final con enlaces estáticos a la página
+equivalente; `theme/edition.js` añade el ancla actual y no toca el progreso. Los metadatos
+se generan después con `finalize_site.py`.
+
+**Consecuencias:** la URL raíz sigue siendo la entrada del sitio y todas las URLs de
+capítulos se conservan. La portada no es una aplicación aparte. La edición clásica no
+carga la portada nueva ni el JavaScript de la capa. Si se añade una página sin equivalente,
+el selector apunta a la portada de la otra edición.
+
+## ADR-016 — Metadatos sin canibalizar ediciones
+
+**Contexto:** las dos ediciones comparten la traducción y podían competir como contenido
+duplicado en los buscadores.
+
+**Decisión:** ambas ediciones se indexan con título y descripción propios; cada una declara
+un canónico autorreferente y enlaza a la otra con `rel="alternate"`. Se generan Open Graph,
+`sitemap.xml` y `robots.txt`. `print.html` y `404.html` no se indexan. No se añaden
+servicios de analítica ni herramientas comerciales de SEO.
+
+**Consecuencias:** no se excluye una edición completa de los buscadores. La estrategia se
+puede revisar si los datos de indexación muestran canibalización; cualquier cambio debe
+mantener las URLs clásicas y registrarse aquí.
+
+## ADR-017 — Cobertura de Brown por lotes verificables
+
+**Contexto:** el banco de Brown tiene 222 preguntas con dependencias de Aquascope, secciones
+propias y distinto nivel de encaje con la secuencia oficial. Integrar todo de golpe sin
+revisión habría degradado la calidad o inflado la cobertura.
+
+**Decisión:** completar el capítulo 3 (20/20) y añadir una selección editorial de los
+capítulos 4 y 10. Cada adaptación conserva archivo, revisión e ID de origen. Las preguntas
+de Aquascope se excluyen en lugar de convertirse en versiones inferiores. Las secciones
+propias de Brown y la demostración se excluyen con motivo. El estado de cada pregunta vive
+en `data/brown-quiz-inventory.json`.
+
+**Consecuencias:** la cobertura integrada es 30/222 y se declara como parcial. Las 142
+pendientes y 49 exclusiones son visibles y filtrables. Ampliar la cobertura exige un lote
+nuevo con traducción, contexto y validación con `rustc`.

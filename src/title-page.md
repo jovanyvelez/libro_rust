@@ -24,7 +24,7 @@ Starch Press][nsprust].
 [install]: ch01-01-installation.html
 [appendix-e]: appendix-05-editions.html
 [nsprust]: https://nostarch.com/rust-programming-language-3rd-edition
-[translations]: appendix-06-translation.html
+[traducciones]: appendix-06-translation.html
 
 > **🚨 ¿Quieres una experiencia de aprendizaje más interactiva? Prueba una versión
 > diferente del libro de Rust, con cuestionarios, resaltado, visualizaciones y

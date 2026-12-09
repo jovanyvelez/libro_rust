@@ -5,6 +5,11 @@ html.ayu {
   --links: #79c0ff;
 }
 
+html.navy,
+html.ayu {
+  --sidebar-active: #9bd7f7;
+}
+
 main a:not(.header) {
   text-decoration: underline;
   text-underline-offset: 0.15em;

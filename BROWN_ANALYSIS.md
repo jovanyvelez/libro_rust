@@ -95,6 +95,8 @@ inventario verificable, con hashes y marcadores, está en
 [`data/brown-quiz-inventory.json`](data/brown-quiz-inventory.json).
 
 La licencia dual MIT/Apache-2.0 permite la adaptación. La integración completa
-requiere traducir y validar el resto del banco. El primer lote incorpora tres preguntas
-y los tres tipos de pregunta; **la cobertura total no está terminada** (219 preguntas
-pendientes).
+requiere traducir y validar el resto del banco. La consolidación actual incorpora **30
+preguntas** y los tres tipos de pregunta: el capítulo 3 está completo (20/20) y los
+capítulos 4 y 10 tienen una selección editorial. **La cobertura total no está terminada**:
+quedan 142 preguntas pendientes y 49 exclusiones documentadas. El estado de cada pregunta
+está en [`BROWN_QUIZ_INVENTORY.md`](BROWN_QUIZ_INVENTORY.md).

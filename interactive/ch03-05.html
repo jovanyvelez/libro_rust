@@ -1,0 +1,131 @@
+<section class="interactive-only trpl-layer" data-chapter-id="ch03-05" data-chapter-title="Flujo de control" aria-labelledby="trpl-ch03-05-title" role="region">
+<!-- trpl-before: handling-multiple-conditions-with-else-if -->
+<div class="trpl-layer-header">
+<p class="trpl-overline">Edición interactiva · material adicional</p>
+<p class="trpl-layer-title" id="trpl-ch03-05-title" role="heading" aria-level="2">Flujo de control: condiciones y bucles bajo la lupa</p>
+<p class="trpl-layer-intro">Las condiciones de Rust son booleanas y los bloques producen valores. Estas actividades comprueban cómo se combinan las expresiones <code>if</code>, las etiquetas de bucle y la repetición de arrays.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="brown-ch03-05-if-expression" data-explanation="El primer fragmento es una expresión if; el segundo asigna x en cada rama. Rust permite la segunda forma sin mut porque puede comprobar que solo se asigna una vez." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-05-control-flow-sec1-if.toml:5ae11501-25d9-4b94-8e88-aa1c2122779f">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-if-expression">¿Verdadero o falso? Estos dos fragmentos producen el mismo valor para <code>x</code>.</p>
+<pre><code class="language-rust noplayground">// Fragmento 1
+let x = if cond { 1 } else { 2 };
+
+// Fragmento 2
+let x;
+if cond {
+    x = 1;
+} else {
+    x = 2;
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-if-expression">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch03-05-if-expression" value="a" data-correct="true" data-feedback="Ambos fragmentos asignan 1 o 2 según cond. El segundo no necesita mut porque solo una rama asigna x."><span class="trpl-option-text">Verdadero.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-05-if-expression" value="b" data-correct="false" data-feedback="El bloque if también puede usarse como expresión; el primer fragmento es la forma concisa del segundo."><span class="trpl-option-text">Falso.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#if-expressions">expresiones if</a> y <a href="#using-if-in-a-let-statement">if en una sentencia let</a>.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="brown-ch03-05-if-nonbool" data-quiz-type="tracing" data-expected-compile="false" data-expected-line="3" data-explanation="La condición de un if debe ser bool. Rust no tiene valores truthy o falsy: un entero no se convierte implícitamente en una condición." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-05-control-flow-sec1-if.toml:4e07358c-b318-49cb-8210-fbed7ed50e23">
+<p class="trpl-activity-kicker">Analiza la ejecución</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-if-nonbool">¿Compila este programa? Si no compila, indica la línea del primer error.</p>
+<pre><code class="language-rust noplayground">fn main() {
+    let x = 1;
+    let y = if x { 0 } else { 1 };
+    println!("{y}");
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-if-nonbool">
+<legend>¿Compila?</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch03-05-if-nonbool" value="compila" data-correct="false" data-feedback="x es un entero, no un bool. Rust no considera que 1 sea verdadero por sí solo."><span class="trpl-option-text">Sí, compila.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-05-if-nonbool" value="no-compila" data-correct="true" data-feedback="La condición debe ser bool; el error aparece en la línea 3, donde se usa x como condición."><span class="trpl-option-text">No compila.</span></label>
+</fieldset>
+<div class="trpl-tracing-compiles" hidden>
+<label>Salida estándar <textarea class="trpl-tracing-stdout" rows="2" placeholder="Escribe la salida exacta"></textarea></label>
+</div>
+<div class="trpl-tracing-error" hidden>
+<label>Línea del error <input class="trpl-tracing-line" type="number" min="1" inputmode="numeric"></label>
+</div>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#if-expressions">expresiones if</a>.</p>
+</div>
+<!-- /trpl-before -->
+
+<!-- trpl-before: streamlining-conditional-loops-with-while -->
+<div class="trpl-quiz" data-quiz-id="brown-ch03-05-loop-label" data-explanation="El bucle interior se rompe con break 'b y el exterior ejecuta break; el programa termina después de la primera iteración." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-05-control-flow-sec2-loops.toml:c5b27431-c318-4243-9621-cadacb737f5a">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-loop-label">¿Verdadero o falso? Este código termina; no se ejecuta para siempre.</p>
+<pre><code class="language-rust noplayground">fn main() {
+    let mut x = 0;
+    'a: loop {
+        x += 1;
+        'b: loop {
+            if x > 10 {
+                continue 'a;
+            } else {
+                break 'b;
+            }
+        }
+        break;
+    }
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-loop-label">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch03-05-loop-label" value="a" data-correct="true" data-feedback="x vale 1, la condición x > 10 es falsa, se ejecuta break 'b y después break. El bucle exterior termina."><span class="trpl-option-text">Verdadero.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-05-loop-label" value="b" data-correct="false" data-feedback="No hay un bucle infinito: el break del bucle exterior se alcanza en la primera iteración."><span class="trpl-option-text">Falso.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#disambiguating-with-loop-labels">etiquetas de bucle</a>.</p>
+</div>
+<!-- /trpl-before -->
+
+<!-- trpl-before: summary -->
+<div class="trpl-quiz" data-quiz-id="brown-ch03-05-for-sum" data-quiz-type="tracing" data-expected-compile="true" data-expected-stdout="50" data-explanation="[5; 10] crea un array con diez cincos; el bucle suma 50. No es [5, 10], que tendría solo dos elementos." data-source="brown:cognitive-engineering-lab/rust-book@88250e0:quizzes/ch03-05-control-flow-sec2-loops.toml:46a52842-d4eb-4dc9-8885-f31a2f2f59b4">
+<p class="trpl-activity-kicker">Analiza la ejecución</p>
+<p class="trpl-quiz-prompt" id="trpl-q-brown-for-sum">¿Compila? Si compila, escribe la salida estándar.</p>
+<pre><code class="language-rust noplayground">fn main() {
+    let a = [5; 10];
+    let mut sum = 0;
+    for x in a {
+        sum += x;
+    }
+    println!("{sum}");
+}</code></pre>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-brown-for-sum">
+<legend>¿Compila?</legend>
+<label class="trpl-option"><input type="radio" name="brown-ch03-05-for-sum" value="compila" data-correct="true" data-feedback="El array se recorre por valor y sum es mutable; el programa compila."><span class="trpl-option-text">Sí, compila.</span></label>
+<label class="trpl-option"><input type="radio" name="brown-ch03-05-for-sum" value="no-compila" data-correct="false" data-feedback="La sintaxis [5; 10] y el bucle for son válidos; sum se declara mut para poder modificarlo."><span class="trpl-option-text">No compila.</span></label>
+</fieldset>
+<div class="trpl-tracing-compiles" hidden>
+<label>Salida estándar <textarea class="trpl-tracing-stdout" rows="2" placeholder="Escribe la salida exacta"></textarea></label>
+</div>
+<div class="trpl-tracing-error" hidden>
+<label>Línea del error <input class="trpl-tracing-line" type="number" min="1" inputmode="numeric"></label>
+</div>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#looping-through-a-collection-with-for">recorrido con for</a>.</p>
+</div>
+<!-- /trpl-before -->
+<button type="button" class="trpl-complete" data-complete-chapter="ch03-05" aria-pressed="false">Marcar sección como completada</button>
+</section>

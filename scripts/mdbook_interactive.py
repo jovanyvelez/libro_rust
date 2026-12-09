@@ -16,6 +16,7 @@ Uso normal: mdBook lo invoca automáticamente. Para probarlo a mano:
 
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -26,11 +27,18 @@ from finalize_interactive import START, END
 ROOT = Path(__file__).resolve().parent.parent
 INTERACTIVE = ROOT / "interactive"
 MANIFEST = INTERACTIVE / "manifest.json"
+COVER = INTERACTIVE / "portada.html"
+SITE_DATA = ROOT / "data" / "site.json"
 PLACEMENT = re.compile(r"<!-- trpl-before: ([\w-]+) -->\s*(.*?)\s*<!-- /trpl-before -->", re.S)
 
 
 def marked(html: str) -> str:
     return f"\n\n{START}\n{html}\n{END}\n\n"
+
+
+def separate_pre(html: str) -> str:
+    """Separa los bloques <pre> para que mdBook no los interprete como HTML roto."""
+    return re.sub(r"<pre\b.*?</pre>", lambda match: f"\n\n{match.group(0)}\n\n", html, flags=re.S)
 
 
 def insert_activities(content: str, fragment: str) -> str:
@@ -47,6 +55,59 @@ def insert_activities(content: str, fragment: str) -> str:
 def enabled() -> bool:
     value = os.environ.get("TRPL_INTERACTIVE", "1").strip().lower()
     return value not in {"0", "false", "no", "off"}
+
+
+def rust_version() -> str:
+    plain = ROOT / "rust-toolchain"
+    if plain.is_file():
+        return plain.read_text(encoding="utf-8").strip()
+    toml = ROOT / "rust-toolchain.toml"
+    match = re.search(r'channel\s*=\s*"([^"]+)"', toml.read_text(encoding="utf-8"))
+    if not match:
+        raise ValueError("No se pudo leer la versión de Rust de rust-toolchain.toml")
+    return match.group(1)
+
+
+def rust_edition() -> str:
+    config = (ROOT / "book.toml").read_text(encoding="utf-8")
+    section = re.search(r"^\[rust\]\s*$(.*?)(?=^\[|\Z)", config, re.M | re.S)
+    if not section:
+        raise ValueError("Falta la sección [rust] en book.toml")
+    match = re.search(r'^edition\s*=\s*"([^"]+)"', section.group(1), re.M)
+    if not match:
+        raise ValueError("Falta rust.edition en book.toml")
+    return match.group(1)
+
+
+def render_cover(manifest: dict) -> str:
+    """Sustituye los datos de la portada por valores tomados del proyecto."""
+    site = json.loads(SITE_DATA.read_text(encoding="utf-8"))
+    values = {
+        "rust_version": rust_version(),
+        "rust_edition": rust_edition(),
+        "source_revision_short": str(manifest.get("source_revision", ""))[:7],
+        "public_url": site["public_url"],
+        "repository_url": site["repository_url"],
+        "upstream_url": site["upstream_url"],
+        "brown_url": site["brown_url"],
+    }
+    cover = COVER.read_text(encoding="utf-8")
+    for key, value in values.items():
+        cover = cover.replace("{{" + key + "}}", html.escape(value, quote=True))
+    return cover
+
+
+def drop_cover(items: list) -> list:
+    """La portada nueva solo existe en la edición con capa interactiva."""
+    kept = []
+    for item in items:
+        chapter = item.get("Chapter")
+        if chapter and source_name(chapter) == "index.md":
+            continue
+        if chapter:
+            chapter["sub_items"] = drop_cover(chapter.get("sub_items", []))
+        kept.append(item)
+    return kept
 
 
 def source_name(chapter: dict) -> str:
@@ -72,6 +133,7 @@ def main() -> int:
         book = data.get("book", data)
 
     if not enabled():
+        book["items"] = drop_cover(book.get("items", []))
         json.dump(book, sys.stdout, ensure_ascii=False)
         return 0
 
@@ -83,6 +145,8 @@ def main() -> int:
             name = source_name(chapter)
             if os.environ.get("TRPL_DEBUG"):
                 print(f"chapter source_path={chapter.get('source_path')!r} name={name!r} mapped={name in chapters}", file=sys.stderr)
+            if name == "index.md":
+                chapter["content"] = render_cover(manifest)
             files = chapters.get(name)
             if files:
                 chunks: list[str] = []
@@ -93,19 +157,12 @@ def main() -> int:
                         return 1
                     chunks.append(path.read_text(encoding="utf-8").rstrip())
                 try:
-                    chapter["content"] = insert_activities(chapter["content"], "\n\n".join(chunks))
+                    chapter["content"] = insert_activities(
+                        chapter["content"], separate_pre("\n\n".join(chunks))
+                    )
                 except ValueError as error:
                     print(f"{name}: {error}", file=sys.stderr)
                     return 1
-            if name == "title-page.md":
-                notice = (INTERACTIVE / "portada.html").read_text(encoding="utf-8")
-                content = chapter.get("content") or ""
-                external = re.search(r"^> \*\*🚨.*$", content, re.M)
-                if external:
-                    content = content[:external.start()] + marked(notice.strip()) + content[external.start():]
-                else:
-                    content += marked(notice.strip())
-                chapter["content"] = content
             nested = chapter.get("sub_items", [])
             if nested:
                 result = process(nested)

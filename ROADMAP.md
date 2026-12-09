@@ -7,14 +7,21 @@
 - [x] Línea base técnica y etiqueta de referencia.
 - [x] Análisis de la edición de Brown University.
 - [x] Arquitectura de una sola fuente con capa interactiva opcional.
-- [x] Capa de propiedad, préstamos y slices, con extensión a tiempos de vida:
-  - [x] 11 cuestionarios, incluidos tres tipos adaptados del banco de Brown.
+- [x] Capa del capítulo 3 completo, propiedad, préstamos y slices, con extensión a
+  tiempos de vida:
+  - [x] 38 cuestionarios, con los tres tipos del banco de Brown y el capítulo 3 completo
+    (20/20).
   - [x] 3 visualizaciones estáticas.
   - [x] Panel de progreso local.
   - [x] Modo interactivo persistente y desactivable.
+  - [x] Portada con las dos ediciones y selector permanente con conservación de capítulo
+    y ancla.
+  - [x] Metadatos por página, canónico, Open Graph, sitemap y robots.
   - [x] Pruebas de navegador, teclado, móvil y accesibilidad de la capa.
 - [ ] Validación con estudiantes reales.
-- [x] Primera extensión: un caso de tiempos de vida en el capítulo 10.
+- [ ] Revisión editorial independiente de los textos interactivos.
+- [x] Primera extensión: tiempos de vida en el capítulo 10.
+- [ ] Resto del banco de Brown: 142 preguntas pendientes y 49 exclusiones documentadas.
 
 ## Fases siguientes
 

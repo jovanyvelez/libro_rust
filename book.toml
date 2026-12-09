@@ -8,8 +8,8 @@ language = "es"
 description = "Edición en español de The Rust Programming Language, basada en el repositorio oficial rust-lang/book."
 
 [output.html]
-additional-css = ["ferris.css", "theme/2018-edition.css", "theme/semantic-notes.css", "theme/listing.css", "theme/a11y.css", "theme/interactive.css"]
-additional-js = ["ferris.js", "theme/i18n.js", "theme/a11y.js", "theme/interactive.js"]
+additional-css = ["ferris.css", "theme/2018-edition.css", "theme/semantic-notes.css", "theme/listing.css", "theme/a11y.css", "theme/edition.css", "theme/interactive.css"]
+additional-js = ["ferris.js", "theme/i18n.js", "theme/a11y.js", "theme/edition.js", "theme/interactive.js"]
 git-repository-url = "https://github.com/rust-lang/book"
 site-url = "/libro_rust/"
 input-404 = "404.md"

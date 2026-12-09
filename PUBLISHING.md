@@ -14,24 +14,48 @@ El flujo:
 1. Genera `src/appendix-08-glosario.md` desde `GLOSSARY.md`.
 2. Inyecta las anclas originales en los encabezados.
 3. Ejecuta `mdbook build` con mdBook 0.5.1 y Rust 1.99.
-4. Finaliza el HTML: retira suplementos de impresión y recursos interactivos fuera del piloto.
+4. Finaliza el HTML: retira suplementos de impresión y recursos interactivos fuera de las
+   páginas con actividades.
 5. Copia la variante clásica a `book/clasico/` con `scripts/stage_classic.py`.
 6. Comprueba enlaces internos y anclas en la raíz y en `/clasico/`.
+7. Ejecuta `scripts/finalize_site.py`: añade metadatos por página, canónico, Open Graph,
+   el selector de edición, `sitemap.xml`, `robots.txt` y la imagen social.
 
 `mdbook build` solo produce una salida intermedia; no la publiques sin ejecutar
-`python3 scripts/finalize_interactive.py book`.
+`python3 scripts/finalize_interactive.py book` y
+`python3 scripts/finalize_site.py book`.
 
 La integración continua de `.github/workflows/es.yml` reproduce este proceso y valida la capa
 interactiva y la variante clásica antes de empaquetar el artefacto de Pages.
 
-La edición publicada en `book/` incluye la capa interactiva **oculta por defecto**. La
-variante estrictamente clásica se genera en `book-classic/` y se copia a `book/clasico/`,
-que se publica en `/clasico/`. Ambas variantes se generan desde la misma fuente.
+La edición publicada en `book/` incluye la capa interactiva **oculta por defecto** y una
+portada propia con las dos ediciones. La variante estrictamente clásica se genera en
+`book-classic/` y se copia a `book/clasico/`, que se publica en `/clasico/`. La portada
+interactiva no se incluye en la variante clásica: `/clasico/` conserva la página de título
+del libro. Ambas variantes se generan desde la misma fuente.
 
 ```text
-https://jovanyvelez.github.io/libro_rust/          # libro con capa opcional
+https://jovanyvelez.github.io/libro_rust/          # portada + libro con capa opcional
 https://jovanyvelez.github.io/libro_rust/clasico/  # edición estrictamente clásica
 ```
+
+## Metadatos y duplicación entre ediciones
+
+`scripts/finalize_site.py` genera los metadatos de las dos ediciones. La estrategia es
+deliberadamente conservadora:
+
+- cada edición es indexable y declara un canónico autorreferente; la página de título
+  clásica canonicaliza a `/clasico/`, que contiene la misma portada;
+- el título y la descripción distinguen «Edición clásica» de «Edición interactiva»;
+- cada página enlaza a su equivalente con `rel="alternate"`;
+- Open Graph usa `og-cover.png`, generado desde `theme/og-cover.svg`;
+- `sitemap.xml` incluye las dos ediciones y `robots.txt` lo declara;
+- `print.html`, `404.html` y las páginas de navegación no se indexan;
+- no se añaden servicios de analítica, píxeles ni herramientas comerciales de SEO.
+
+No se excluye una edición completa de los buscadores. Si en el futuro se decide
+canonicalizar una hacia la otra, debe registrarse en `DECISIONS.md` y comprobarse que las
+URLs clásicas siguen siendo accesibles.
 
 ## GitHub Pages
 
@@ -84,6 +108,9 @@ estático. Mantén la estructura de archivos y las rutas relativas.
 - [ ] `python3 scripts/check_interactive.py book` pasa.
 - [ ] La variante clásica compila sin la capa interactiva.
 - [ ] `/clasico/` carga y conserva enlaces y anclas.
+- [ ] La portada no apunta a sí misma desde «Comenzar a aprender».
+- [ ] El selector de edición conserva capítulo y ancla y no borra el progreso.
+- [ ] `book/sitemap.xml`, `book/robots.txt` y `book/og-cover.png` existen.
 - [ ] La capa no introduce peticiones externas ni telemetría.
 
 ## Limitaciones conocidas de mdBook
