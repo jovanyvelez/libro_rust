@@ -87,7 +87,7 @@ Alternativas evaluadas:
   alterar los IDs de ancla del libro clásico.
 - Cada capítulo de la capa declara `data-chapter-id` y `aria-labelledby`.
 - Los avisos del capítulo 1 no declaran `data-chapter-id`: son fragmentos `.trpl-notice`
-  que se ocultan y se retiran de la impresión como el resto de la capa.
+  estáticos, visibles en ambas ediciones, y se retiran de la impresión.
 - Cada quiz declara `data-quiz-id`, `data-explanation` y un `<legend>`. Las preguntas de
   una sola respuesta tienen exactamente una opción `data-correct="true"`; las de selección
   múltiple declaran dos o más y al menos un distractor.

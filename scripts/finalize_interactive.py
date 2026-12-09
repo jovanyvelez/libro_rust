@@ -52,18 +52,16 @@ def finalize(book: Path, edition: str = "interactive") -> None:
         is_cover = COVER_START in text
         blocks = LAYER.findall(text)
         has_layer = any("data-chapter-id=" in block for block in blocks)
-        has_notice = any("trpl-notice" in block for block in blocks)
         if path.name == "print.html":
             text = LAYER.sub("", text)
             text = COVER.sub("", text)
             is_cover = False
             has_layer = False
-            has_notice = False
-        if is_cover or has_layer or has_notice:
+        if is_cover or has_layer:
             has_css_users = True
         else:
             text = CSS_TAG.sub("", text)
-        if has_layer or has_notice:
+        if has_layer:
             has_js_users = True
         else:
             text = JS_TAG.sub("", text)

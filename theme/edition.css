@@ -64,3 +64,17 @@
   outline: 2px solid var(--links);
   outline-offset: 2px;
 }
+
+/* Avisos editoriales del capítulo 1: visibles en ambas ediciones, sin capa. */
+.trpl-notice {
+  margin: 1.25rem 0;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid var(--links);
+  border-radius: 0 6px 6px 0;
+  background: var(--quote-bg);
+  font-size: 0.95rem;
+}
+
+.trpl-notice p {
+  margin: 0.25rem 0;
+}

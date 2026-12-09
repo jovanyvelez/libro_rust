@@ -110,8 +110,8 @@ estático. Mantén la estructura de archivos y las rutas relativas.
 - [ ] `/clasico/` carga y conserva enlaces y anclas.
 - [ ] La portada no apunta a sí misma desde «Comenzar a aprender».
 - [ ] El selector de edición conserva capítulo y ancla y no borra el progreso.
-- [ ] El recurso de compilación y los avisos del capítulo 1 se ven en la edición
-      interactiva, pero no en `/clasico/` ni en `print.html`.
+- [ ] El recurso de compilación y los avisos del capítulo 1 se ven en ambas ediciones,
+      pero no en `print.html`.
 - [ ] La guía de errores conserva `diagnosticos-rust` y las anclas `diagnostico-e####`.
 - [ ] `book/sitemap.xml`, `book/robots.txt` y `book/og-cover.png` existen.
 - [ ] La capa no introduce peticiones externas ni telemetría.

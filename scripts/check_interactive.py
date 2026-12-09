@@ -183,7 +183,7 @@ def main() -> int:
         if errors:
             print("\n".join(f"ERROR: {error}" for error in errors))
             return 1
-        print("OK: variante clásica sin suplementos ni recursos interactivos.")
+        print("OK: variante clásica sin capa interactiva ni recursos de la capa.")
         return 0
     all_quizzes: list[str] = []
     correct_positions: list[int] = []
@@ -391,6 +391,7 @@ def check_output(
     notices: dict[str, list[LayerParser]] | None = None,
 ) -> None:
     """Comprueba la salida real, no solo los fragmentos fuente."""
+    compare_notices = notices is not None
     notices = notices or {}
     pages = {path.name: path for path in book.glob("*.html")}
     if "print.html" not in pages:
@@ -413,7 +414,7 @@ def check_output(
             for source in notice_sources
         )
         generated_notices = len(re.findall(r'class="[^"]*\btrpl-notice\b', text))
-        if generated_notices != expected_notices:
+        if compare_notices and generated_notices != expected_notices:
             errors.append(
                 f"{name}: avisos generados {generated_notices}; esperados {expected_notices}"
             )
@@ -448,7 +449,7 @@ def check_output(
             for asset in interactive_assets:
                 if not (book / asset).is_file():
                     errors.append(f"{name}: recurso inexistente {asset}")
-        elif bool(sources) or expected_notices:
+        elif bool(sources):
             if len(interactive_assets) != 2:
                 errors.append(f"{name}: se esperan CSS y JS interactivos")
             for asset in interactive_assets:

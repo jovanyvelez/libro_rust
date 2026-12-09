@@ -41,15 +41,26 @@ def separate_pre(html: str) -> str:
     return re.sub(r"<pre\b.*?</pre>", lambda match: f"\n\n{match.group(0)}\n\n", html, flags=re.S)
 
 
-def insert_activities(content: str, fragment: str) -> str:
+def insert_fragment(content: str, fragment: str, wrapper: str | None) -> str:
     for anchor, html in PLACEMENT.findall(fragment):
         heading = re.compile(rf"^#{{1,6}} .+ \{{#{re.escape(anchor)}\}}[ \t]*$", re.M)
         matches = list(heading.finditer(content))
         if len(matches) != 1:
             raise ValueError(f"Se esperaba un encabezado único #{anchor}")
         position = matches[0].start()
-        content = content[:position] + marked(f'<div class="interactive-only">\n{html}\n</div>') + content[position:]
+        block = f'<div class="interactive-only">\n{html}\n</div>' if wrapper else html
+        content = content[:position] + marked(block) + content[position:]
     return content.rstrip() + marked(PLACEMENT.sub("", fragment).strip())
+
+
+def insert_activities(content: str, fragment: str) -> str:
+    return insert_fragment(content, fragment, wrapper="interactive")
+
+
+def insert_notices(content: str, fragment: str) -> str:
+    # Los avisos no se envuelven en .interactive-only: son navegación editorial
+    # visible también en la lectura clásica.
+    return insert_fragment(content, fragment, wrapper=None)
 
 
 def enabled() -> bool:
@@ -135,6 +146,32 @@ def main() -> int:
 
     if not enabled():
         book["items"] = drop_cover(book.get("items", []))
+
+        def add_notices(items: list) -> int:
+            for item in items:
+                chapter = item.get("Chapter")
+                if not chapter:
+                    continue
+                name = source_name(chapter)
+                files = notices.get(name)
+                if files:
+                    chunks = []
+                    for relative in files:
+                        path = INTERACTIVE / relative
+                        if not path.exists():
+                            print(f"Falta el aviso interactivo: {path}", file=sys.stderr)
+                            return 1
+                        chunks.append(path.read_text(encoding="utf-8").rstrip())
+                    chapter["content"] = insert_notices(
+                        chapter["content"], separate_pre("\n\n".join(chunks))
+                    )
+                nested = chapter.get("sub_items", [])
+                if nested and add_notices(nested) != 0:
+                    return 1
+            return 0
+
+        if add_notices(book.get("items", [])) != 0:
+            return 1
         json.dump(book, sys.stdout, ensure_ascii=False)
         return 0
 
@@ -174,7 +211,7 @@ def main() -> int:
                         return 1
                     chunks.append(path.read_text(encoding="utf-8").rstrip())
                 try:
-                    chapter["content"] = insert_activities(
+                    chapter["content"] = insert_notices(
                         chapter["content"], separate_pre("\n\n".join(chunks))
                     )
                 except ValueError as error:

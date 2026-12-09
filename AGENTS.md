@@ -56,9 +56,9 @@ git status --short
 - `TRPL_INTERACTIVE=0` construye una variante estrictamente clásica.
 - Los scripts de construcción ejecutan `scripts/finalize_interactive.py` después de
   mdBook: retiran los suplementos de impresión y las referencias a recursos interactivos
-  fuera de las páginas con actividades; la portada y los avisos conservan el CSS
-  interactivo, no `interactive.js`. `mdbook build` aislado genera una salida intermedia,
-  no publicable.
+  fuera de las páginas con actividades; la portada conserva el CSS interactivo, no
+  `interactive.js`; los avisos usan `edition.css`. `mdbook build` aislado genera una salida
+  intermedia, no publicable.
 - `scripts/finalize_site.py` se ejecuta después de copiar la variante clásica: añade
   metadatos por página, canónico, Open Graph, el selector de edición, `sitemap.xml`,
   `robots.txt` y la imagen social. `theme/edition.js` conserva el ancla al cambiar de
@@ -115,9 +115,9 @@ python3 -m http.server 8766 --bind 127.0.0.1 -d book
 - Los archivos de la capa son HTML dentro de `interactive/`.
 - Cada capítulo interactivo debe declarar `data-chapter-id`, un
   `aria-labelledby` y un botón `data-complete-chapter`.
-- Los avisos del capítulo 1 no declaran `data-chapter-id`; usan `.trpl-notice` y se
-  retiran de la impresión. La sección `notices` del manifiesto es la única vía para
-  insertarlos.
+- Los avisos del capítulo 1 no declaran `data-chapter-id`; usan `.trpl-notice`, se
+  insertan en ambas ediciones y se retiran de la impresión. La sección `notices` del
+  manifiesto es la única vía para insertarlos.
 - Cada cuestionario debe declarar `data-quiz-id`, un `data-explanation` y un
   `<legend>`. Las preguntas de una sola respuesta tienen exactamente una opción
   `data-correct="true"`; las de selección múltiple declaran dos o más y al menos un

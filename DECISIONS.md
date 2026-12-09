@@ -215,12 +215,12 @@ fichas concretas sin una anatomía común ni un orden por conocimientos previos.
 **Decisión:** añadir `src/como-funciona-la-compilacion.md` como recurso complementario
 claramente identificado, con una capa interactiva de 9 cuestionarios y 2 visualizaciones.
 El preprocesador inserta avisos discretos en instalación, «¡Hola, mundo!» y Cargo mediante
-la sección `notices` del manifiesto; esos avisos se ocultan y se retiran de la impresión
-como el resto de la capa. La guía de errores conserva `diagnosticos-rust` y todas las
+la sección `notices` del manifiesto; esos avisos son estáticos, se insertan en ambas
+ediciones y se retiran de la impresión. La guía de errores conserva `diagnosticos-rust` y todas las
 anclas `diagnostico-e####`, añade anatomía, método de lectura y grupos por prerrequisitos.
 Los diagnósticos reproducidos se obtienen con `rustc 1.99` y se validan en las pruebas.
 
 **Consecuencias:** el recurso no duplica la explicación de comandos del capítulo 1: enlaza
 a ella y se centra en el modelo mental. La edición clásica conserva el recurso como página
-adicional visible y marcada, sin actividades ni avisos. La variante clásica no depende de
+adicional visible y marcada, con avisos estáticos pero sin actividades. La variante clásica no depende de
 JavaScript para leerlo. Las URLs y anclas anteriores siguen funcionando.

@@ -113,22 +113,17 @@ test('las páginas ajenas al piloto no cargan recursos ni escriben progreso inte
   expect(await page.evaluate(() => localStorage.getItem('trpl-es-progress-v1'))).toBeNull();
 });
 
-test('los avisos del capítulo 1 solo aparecen en la edición interactiva', async ({ page }) => {
-  await page.goto('/ch01-02-hello-world.html');
-  await page.evaluate(() => localStorage.clear());
-  await page.reload();
-  const notice = page.locator('.trpl-notice');
-  await expect(notice).toHaveCount(1);
-  await expect(notice).toBeHidden();
-  await page.locator('#trpl-interactive-toggle').click();
-  await expect(notice).toBeVisible();
-  await expect(notice.getByRole('link', { name: /De los lenguajes interpretados a Rust/ })).toHaveAttribute(
-    'href',
-    'como-funciona-la-compilacion.html',
-  );
-
-  await page.goto('/clasico/ch01-02-hello-world.html');
-  await expect(page.locator('.trpl-notice')).toHaveCount(0);
+test('los avisos del capítulo 1 enlazan al recurso en ambas ediciones', async ({ page }) => {
+  for (const path of ['/ch01-02-hello-world.html', '/clasico/ch01-02-hello-world.html']) {
+    await page.goto(path);
+    const notice = page.locator('.trpl-notice');
+    await expect(notice).toHaveCount(1);
+    await expect(notice).toBeVisible();
+    await expect(notice.getByRole('link', { name: /De los lenguajes interpretados a Rust/ })).toHaveAttribute(
+      'href',
+      'como-funciona-la-compilacion.html',
+    );
+  }
 });
 
 test('la edición clásica se sirve en /clasico/ sin capa interactiva', async ({ page }) => {

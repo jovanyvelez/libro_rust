@@ -820,7 +820,7 @@
     "Portada y selector de edición: botones sin navegación circular, capítulo y ancla conservados; metadatos, sitemap y Open Graph generados.",
     "Auditoría del código de los cuestionarios: sin comillas tipográficas, espacios invisibles ni guiones Unicode; código mostrado y copiado equivalente.",
     "Inventario de Brown: 30/222 integradas, 142 pendientes, 49 exclusiones justificadas y 1 duplicada; cada data-source apunta a una pregunta real.",
-    "Recurso de compilación y guía de diagnóstico: 9 cuestionarios, 2 visualizaciones, avisos en el capítulo 1 y anatomía verificada de E0308, E0384 y una advertencia real.",
+    "Recurso de compilación y guía de diagnóstico: 9 cuestionarios, 2 visualizaciones, avisos en el capítulo 1 visibles en ambas ediciones y anatomía verificada de E0308, E0384 y una advertencia real.",
     "La guía de errores conserva diagnosticos-rust y las anclas E#### y agrupa las fichas por prerrequisitos."
   ],
   "edition_notes": [

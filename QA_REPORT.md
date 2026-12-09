@@ -199,12 +199,12 @@ gzip mide tamaño, no latencia ni experiencia en una red real.
 
 | Página | Bytes HTML | Bytes gzip |
 |---|---:|---:|
-| Portada interactiva | 28 351 | 7 963 |
-| Compilación (recurso) | 69 287 | 16 927 |
-| Propiedad | 87 335 | 23 473 |
-| Tiempos de vida | 89 169 | 21 806 |
-| Mutabilidad (cap. 3) | 55 083 | 13 953 |
-| Impresión | 2 105 885 | 500 199 |
+| Portada interactiva | 28 351 | 7 961 |
+| Compilación (recurso) | 69 287 | 16 926 |
+| Propiedad | 87 335 | 23 471 |
+| Tiempos de vida | 89 169 | 21 805 |
+| Mutabilidad (cap. 3) | 55 083 | 13 950 |
+| Impresión | 2 105 885 | 500 198 |
 
 El artefacto final ocupa 32 MB e incluye las dos ediciones; la copia clásica ocupa 16 MB.
 La portada carga el CSS de la capa y `edition.js` (selector), pero no `interactive.js`. Las pruebas de navegador cubren

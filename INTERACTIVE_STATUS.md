@@ -50,8 +50,8 @@
       JavaScript y Rust, y anatomía de diagnósticos con método de lectura en ocho pasos.
 - [x] Guía de errores agrupada por prerrequisitos, con las anclas públicas anteriores
       conservadas.
-- [x] Avisos del recurso de compilación en instalación, «¡Hola, mundo!» y Cargo;
-      visibles solo en la edición interactiva y ausentes de la impresión.
+- [x] Avisos estáticos del recurso de compilación en instalación, «¡Hola, mundo!» y
+      Cargo; visibles en ambas ediciones y ausentes de la impresión.
 
 ## Cobertura de Brown
 
@@ -99,8 +99,8 @@
 - Páginas con capa: **10**: nueve de los capítulos 3, 4 y 10, más el recurso
   complementario de compilación.
 - Fichas de diagnóstico: **8**, en el artículo «Acerca de esta edición».
-- Avisos del capítulo 1: **3**, en instalación, «¡Hola, mundo!» y Cargo; solo en la
-  edición interactiva y ausentes de la impresión.
+- Avisos del capítulo 1: **3**, en instalación, «¡Hola, mundo!» y Cargo; visibles en
+  ambas ediciones y ausentes de la impresión.
 - Pruebas Playwright y Python: ver `QA_REPORT.md` para la cifra vigente.
 - La portada es HTML estático: solo carga la hoja de estilos de la capa y el pequeño
   script del selector de edición; no carga el JavaScript de los cuestionarios.
