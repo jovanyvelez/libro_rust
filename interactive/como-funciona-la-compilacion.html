@@ -155,7 +155,7 @@
 <label class="trpl-option"><input type="radio" name="ch01-compile-failure" value="a" data-correct="false" data-feedback="El error de compilación no produce un ejecutable actualizado; la ejecución ni siquiera comienza."><span class="trpl-option-text">Se genera el ejecutable y se ejecuta para mostrar el error.</span></label>
 <label class="trpl-option"><input type="radio" name="ch01-compile-failure" value="b" data-correct="true" data-feedback="El compilador informa del error y no produce el ejecutable nuevo. Puede quedar el binario de una compilación anterior, pero no corresponde al código actual."><span class="trpl-option-text">Se informa del error y no se genera el ejecutable nuevo.</span></label>
 <label class="trpl-option"><input type="radio" name="ch01-compile-failure" value="c" data-correct="false" data-feedback="Un error de compilación no es una advertencia: impide completar la construcción."><span class="trpl-option-text">Solo se muestra una advertencia y la construcción continúa.</span></label>
-<label class="trpl-option"><input type="radio" name="ch01-compile-failure" value="d" data-correct="false" data-feedback="El error puede deberse a un tipo, una sintaxis, un préstamo o muchos otros motivos; no es necesariamente un error del sistema operativo."><span class="trpl-option-text">El sistema operativo rechaza el código fuente.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-compile-failure" value="d" data-correct="false" data-feedback="El error puede deberse a un tipo, una sintaxis, una regla del lenguaje o muchos otros motivos; no es necesariamente un error del sistema operativo."><span class="trpl-option-text">El sistema operativo rechaza el código fuente.</span></label>
 </fieldset>
 <div class="trpl-quiz-actions">
 <button type="button" class="trpl-quiz-check">Comprobar</button>
@@ -250,20 +250,25 @@
  --&gt; src/main.rs:3:13
   |
 3 |     saludar(edad);
-  |     ------- ^^^^ expected `&amp;str`, found `u8`
+  |     ------- ^^^^ expected `u8`, found `i32`
   |     |
   |     arguments to this function are incorrect
   |
 note: function defined here
  --&gt; src/main.rs:6:4
   |
-6 | fn saludar(nombre: &amp;str) {
-  |    ^^^^^^^ ------------</code></pre>
+6 | fn saludar(veces: u8) {
+  |    ^^^^^^^ ---------
+help: you can convert an `i32` to a `u8` and panic if the converted value doesn't fit
+  |
+3 |     saludar(edad.try_into().unwrap());
+  |                 ++++++++++++++++++++
+</code></pre>
 <p>¿Dónde está la causa más profunda del problema?</p>
 <fieldset class="trpl-quiz-options" aria-describedby="trpl-q-locate-span">
 <legend>Elige una respuesta</legend>
 <label class="trpl-option"><input type="radio" name="ch01-locate-span" value="a" data-correct="false" data-feedback="La línea 3 es donde se manifiesta el error, pero el tipo esperado lo impone la firma de saludar."><span class="trpl-option-text">En la línea 3, porque es la que aparece subrayada primero.</span></label>
-<label class="trpl-option"><input type="radio" name="ch01-locate-span" value="b" data-correct="true" data-feedback="El parámetro nombre espera &amp;str y se le pasa un u8. La nota «function defined here» señala la firma que establece el tipo esperado."><span class="trpl-option-text">En la firma de <code>saludar</code>, que espera <code>&amp;str</code>, mientras que la llamada pasa un <code>u8</code>.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-locate-span" value="b" data-correct="true" data-feedback="El parámetro veces espera u8 y se le pasa un i32. La nota «function defined here» señala la firma que establece el tipo esperado."><span class="trpl-option-text">En la firma de <code>saludar</code>, que espera <code>u8</code>, mientras que la llamada pasa un <code>i32</code>.</span></label>
 <label class="trpl-option"><input type="radio" name="ch01-locate-span" value="c" data-correct="false" data-feedback="El error no está en println!: la función nunca llega a ejecutarse porque la llamada no es válida."><span class="trpl-option-text">En la línea 7, dentro de <code>println!</code>.</span></label>
 <label class="trpl-option"><input type="radio" name="ch01-locate-span" value="d" data-correct="false" data-feedback="El identificador E0308 remite a la explicación del error, pero no es una ubicación en el código."><span class="trpl-option-text">En el identificador <code>E0308</code>.</span></label>
 </fieldset>

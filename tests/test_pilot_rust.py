@@ -216,11 +216,11 @@ class RustPilotTests(unittest.TestCase):
         programs = {
             "E0308": (
                 "fn main() {\n"
-                "    let edad: u8 = 30;\n"
+                "    let edad: i32 = 30;\n"
                 "    saludar(edad);\n"
                 "}\n\n"
-                "fn saludar(nombre: &str) {\n"
-                '    println!("Hola, {nombre}");\n'
+                "fn saludar(veces: u8) {\n"
+                '    println!("{veces}");\n'
                 "}\n"
             ),
             "E0384": (

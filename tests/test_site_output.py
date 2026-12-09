@@ -105,7 +105,7 @@ class SiteOutputTests(unittest.TestCase):
             self.assertIn(f'id="{anchor}"', page)
         self.assertLess(page.index('id="anatomia-diagnostico"'), page.index('id="diagnostico-e0308"'))
         self.assertIn("mismatched types", page)
-        self.assertIn("expected `&amp;str`, found `u8`", page)
+        self.assertIn("expected `u8`, found `i32`", page)
         self.assertIn("consider making this binding mutable", page)
 
     def test_glossary_links_to_compilation_resource(self):

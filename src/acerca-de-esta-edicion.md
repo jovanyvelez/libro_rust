@@ -89,22 +89,26 @@ misma y se puede leer de arriba abajo.
 
 #### Un error real, línea a línea {#anatomia-ejemplo-error}
 
-Este programa pasa un `u8` a una función que espera `&str`:
+Este programa pasa un `i32` a una función que espera `u8`:
 
 ```console
 error[E0308]: mismatched types
  --> src/main.rs:3:13
   |
 3 |     saludar(edad);
-  |     ------- ^^^^ expected `&str`, found `u8`
+  |     ------- ^^^^ expected `u8`, found `i32`
   |     |
   |     arguments to this function are incorrect
   |
 note: function defined here
  --> src/main.rs:6:4
   |
-6 | fn saludar(nombre: &str) {
-  |    ^^^^^^^ ------------
+6 | fn saludar(veces: u8) {
+  |    ^^^^^^^ ---------
+help: you can convert an `i32` to a `u8` and panic if the converted value doesn't fit
+  |
+3 |     saludar(edad.try_into().unwrap());
+  |                 ++++++++++++++++++++
 
 error: aborting due to 1 previous error
 
@@ -119,7 +123,7 @@ For more information about this error, try `rustc --explain E0308`.
 | `--> src/main.rs:3:13` | Archivo, línea y columna donde se manifiesta. |
 | Fragmento de código | Contexto con el número de línea. |
 | `^^^^` y `-------` | Subrayados que indican las expresiones señaladas. `^^^^` suele ser el fragmento principal; `-------` señala uno secundario relacionado. |
-| `expected ... found ...` | El tipo que el contexto exige y el que se encontró. |
+| `expected ... found ...` | El tipo que el contexto exige y el que se encontró (`u8` e `i32` son tipos de entero; no necesitas sus detalles para leer el mensaje). |
 | `arguments to this function are incorrect` | Etiqueta que explica el subrayado secundario. |
 | `note: function defined here` | Información adicional con otra ubicación: la firma que impone el tipo esperado. |
 | `For more information ...` | Enlace indirecto a la explicación oficial del identificador. |
