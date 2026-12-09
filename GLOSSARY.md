@@ -252,7 +252,18 @@ Reglas transversales:
 | expression | expresión | C | Construcción que produce un valor. | expresión |
 | block | bloque | C | Grupo de sentencias y expresiones delimitado por llaves. | bloque |
 | comment | comentario | C | Texto ignorado por el compilador. | comentario |
-| compiler | compilador | C | Programa que traduce código fuente a código ejecutable. | compilador |
+| compiler | compilador | C | Programa que traduce código fuente a código ejecutable. Para el recorrido completo, véase [De los lenguajes interpretados a Rust](como-funciona-la-compilacion.html). | compilador |
+| interpreter | intérprete | C | Programa que analiza y ejecuta código sin producir necesariamente un ejecutable independiente. | interpretador |
+| bytecode | bytecode | B | Representación intermedia de instrucciones que ejecuta una máquina virtual, como en CPython. | código intermedio |
+| just-in-time compilation | compilación JIT | C | Optimización y compilación de fragmentos mientras el programa se ejecuta, habitual en motores de JavaScript. Primera mención: «compilación JIT (*just-in-time*)». | compilación en caliente |
+| linker | enlazador | C | Herramienta que combina código objeto y bibliotecas para producir un ejecutable o una biblioteca. | linkeador, enlazador de programas |
+| linking | enlazado | C | Etapa que resuelve símbolos y reúne las piezas de un programa. | linkeo, enlace |
+| compile time | tiempo de compilación | C | Momento en que el compilador analiza y traduce el código, antes de ejecutarlo. | tiempo de compilar |
+| run time | tiempo de ejecución | C | Momento en que el programa ya se está ejecutando. Distinto del sustantivo *runtime* (entorno de ejecución). | runtime (para el momento) |
+| static type checking | comprobación estática de tipos | C | Verificación de tipos antes de ejecutar, como en Rust. | chequeo estático |
+| dynamic type checking | comprobación dinámica de tipos | C | Verificación de tipos mientras el programa se ejecuta, como en Python o JavaScript. | chequeo dinámico |
+| runtime error | error en tiempo de ejecución | C | Fallo que ocurre con el programa ya en marcha, por ejemplo un pánico o un archivo ausente. | error de ejecución |
+| logical error | error lógico | C | Programa que compila y termina, pero produce un resultado distinto del pretendido. | error de lógica |
 | warning | advertencia | C | Aviso del compilador que no impide compilar. | aviso, warning |
 | error message | mensaje de error | C | Texto que explica un error del compilador o del programa. | mensaje de error |
 | input | entrada | C | Datos que recibe un programa o función. | entrada |

@@ -188,6 +188,7 @@ def main() -> int:
     all_quizzes: list[str] = []
     correct_positions: list[int] = []
     expected: dict[str, list[LayerParser]] = {}
+    notices: dict[str, list[LayerParser]] = {}
     all_viz: list[str] = []
     chapters_seen: set[str] = set()
     brown_sources: dict[tuple[str, str], str] = {}
@@ -317,6 +318,35 @@ def main() -> int:
                 else:
                     errors.append(f"{relative}: no se pudo comprobar el enlace {href}")
 
+    for source, files in MANIFEST.get("notices", {}).items():
+        page = Path(source).stem + ".html"
+        chapter_to_page[source] = page
+        for relative in files:
+            path = INTERACTIVE / relative
+            if not path.exists():
+                errors.append(f"Falta {path}")
+                continue
+            parser = LayerParser()
+            parser.feed(path.read_text(encoding="utf-8"))
+            notices.setdefault(page, []).append(parser)
+            if parser.headings:
+                errors.append(f"{relative}: un aviso no puede introducir encabezados HTML")
+            if not any("trpl-notice" in attrs.get("class", "").split() for _, attrs in parser.tags):
+                errors.append(f"{relative}: no contiene un elemento .trpl-notice")
+            for tag, attrs in parser.tags:
+                classes = attrs.get("class", "").split()
+                if tag == "code" and "language-rust" in classes and "noplayground" not in classes:
+                    errors.append(f"{relative}: bloque Rust sin noplayground; mdBook añadiría ejecución externa")
+            for href in parser.links:
+                parts = urlsplit(href)
+                target = parts.path or page
+                if target.endswith(".md"):
+                    target = target[:-3] + ".html"
+                if not (book / target).is_file():
+                    errors.append(f"{relative}: enlace inexistente {href}")
+                elif parts.fragment and unquote(parts.fragment) not in built_ids_cache.get(target, set()):
+                    errors.append(f"{relative}: ancla inexistente {href}")
+
     pilot = MANIFEST["pilot"]
     manifest_quizzes = pilot["quizzes"]
     if Counter(all_quizzes) != Counter(manifest_quizzes):
@@ -339,24 +369,36 @@ def main() -> int:
         errors.append("Hay identificadores de visualización duplicados")
     if len(correct_positions) > 1 and len(set(correct_positions)) == 1:
         errors.append("Todas las respuestas correctas ocupan la misma posición")
-    check_output(book, expected, errors)
+    check_output(book, expected, errors, notices)
 
     if errors:
         for error in errors:
             print(f"ERROR: {error}")
         print(f"\n{len(errors)} problema(s) en la capa interactiva.")
         return 1
-    print(f"OK: {len(all_quizzes)} cuestionarios y {len(all_viz)} visualizaciones en {len(chapters_seen)} capítulos del piloto.")
+    print(
+        f"OK: {len(all_quizzes)} cuestionarios y {len(all_viz)} visualizaciones en "
+        f"{len(chapters_seen)} capítulos del piloto; "
+        f"{sum(len(v) for v in notices.values())} avisos en {len(notices)} páginas."
+    )
     return 0
 
 
-def check_output(book: Path, expected: dict[str, list[LayerParser]], errors: list[str]) -> None:
+def check_output(
+    book: Path,
+    expected: dict[str, list[LayerParser]],
+    errors: list[str],
+    notices: dict[str, list[LayerParser]] | None = None,
+) -> None:
     """Comprueba la salida real, no solo los fragmentos fuente."""
+    notices = notices or {}
     pages = {path.name: path for path in book.glob("*.html")}
     if "print.html" not in pages:
         errors.append("Falta print.html")
     for name in expected.keys() - pages.keys():
         errors.append(f"Falta la página del piloto {name}")
+    for name in notices.keys() - pages.keys():
+        errors.append(f"Falta la página del aviso {name}")
     layer_pattern = re.compile(
         r"<!-- trpl-interactive:start -->(.*?)<!-- trpl-interactive:end -->", re.S
     )
@@ -365,6 +407,16 @@ def check_output(book: Path, expected: dict[str, list[LayerParser]], errors: lis
         parser = LayerParser()
         parser.feed(text)
         sources = expected.get(name, [])
+        notice_sources = notices.get(name, [])
+        expected_notices = sum(
+            len([tag for tag, attrs in source.tags if "trpl-notice" in attrs.get("class", "").split()])
+            for source in notice_sources
+        )
+        generated_notices = len(re.findall(r'class="[^"]*\btrpl-notice\b', text))
+        if generated_notices != expected_notices:
+            errors.append(
+                f"{name}: avisos generados {generated_notices}; esperados {expected_notices}"
+            )
         for block in layer_pattern.findall(text):
             if re.search(r"<pre[^>]*\bplayground\b", block):
                 errors.append(f"{name}: un bloque Rust de la capa se renderiza como playground")
@@ -396,7 +448,7 @@ def check_output(book: Path, expected: dict[str, list[LayerParser]], errors: lis
             for asset in interactive_assets:
                 if not (book / asset).is_file():
                     errors.append(f"{name}: recurso inexistente {asset}")
-        elif bool(sources):
+        elif bool(sources) or expected_notices:
             if len(interactive_assets) != 2:
                 errors.append(f"{name}: se esperan CSS y JS interactivos")
             for asset in interactive_assets:
@@ -404,7 +456,7 @@ def check_output(book: Path, expected: dict[str, list[LayerParser]], errors: lis
                     errors.append(f"{name}: recurso inexistente {asset}")
         elif interactive_assets:
             errors.append(f"{name}: carga recursos interactivos fuera del piloto")
-    if not expected and any((book / "theme").glob("interactive*")):
+    if not expected and not notices and any((book / "theme").glob("interactive*")):
         errors.append("La variante clásica conserva archivos de recursos interactivos")
 
 

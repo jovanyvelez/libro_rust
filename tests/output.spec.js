@@ -113,6 +113,24 @@ test('las páginas ajenas al piloto no cargan recursos ni escriben progreso inte
   expect(await page.evaluate(() => localStorage.getItem('trpl-es-progress-v1'))).toBeNull();
 });
 
+test('los avisos del capítulo 1 solo aparecen en la edición interactiva', async ({ page }) => {
+  await page.goto('/ch01-02-hello-world.html');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  const notice = page.locator('.trpl-notice');
+  await expect(notice).toHaveCount(1);
+  await expect(notice).toBeHidden();
+  await page.locator('#trpl-interactive-toggle').click();
+  await expect(notice).toBeVisible();
+  await expect(notice.getByRole('link', { name: /De los lenguajes interpretados a Rust/ })).toHaveAttribute(
+    'href',
+    'como-funciona-la-compilacion.html',
+  );
+
+  await page.goto('/clasico/ch01-02-hello-world.html');
+  await expect(page.locator('.trpl-notice')).toHaveCount(0);
+});
+
 test('la edición clásica se sirve en /clasico/ sin capa interactiva', async ({ page }) => {
   const resources = [];
   page.on('request', request => resources.push(request.url()));
@@ -138,7 +156,7 @@ test('la salida de impresión no contiene suplementos ni recursos interactivos',
     const response = await request.get(`${root}/print.html`);
     expect(response.ok()).toBeTruthy();
     const html = await response.text();
-    expect(html).not.toMatch(/data-chapter-id=|data-quiz-id=|trpl-interactive:start|trpl-cover:start/);
+    expect(html).not.toMatch(/data-chapter-id=|data-quiz-id=|trpl-interactive:start|trpl-cover:start|trpl-notice/);
     expect(html).not.toMatch(/theme\/interactive(?:-[a-f0-9]+)?\.(js|css)/);
   }
 });

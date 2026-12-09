@@ -6,6 +6,7 @@
 
 | Unidad | Capa | Cuestionarios | Visualizaciones | Estado |
 |---|---|---:|---:|---|
+| `como-funciona-la-compilacion.md` | Compilación, enlazado, ejecución y diagnóstico | 9 | 2 | Implementado |
 | `ch03-01-variables-and-mutability.md` | Mutabilidad, constantes y sombreado | 7 | 0 | Implementado |
 | `ch03-02-data-types.md` | Límites, desbordamiento, arrays y tuplas | 5 | 0 | Implementado |
 | `ch03-03-how-functions-work.md` | Parámetros, bloques y expresiones | 4 | 0 | Implementado |
@@ -19,12 +20,12 @@
 ## Funcionalidades implementadas
 
 - [x] Modo interactivo opcional, persistente y desactivable.
-- [x] Capa intercalada en los capítulos 3, 4 y 10; acceso directo desde la portada.
+- [x] Capa intercalada en el capítulo 1, el capítulo 3 completo, el capítulo 4 y los tiempos de vida; acceso directo desde la portada y desde los avisos del capítulo 1.
 - [x] Edición clásica intacta y funcional sin JavaScript.
-- [x] 38 cuestionarios (30 adaptados de Brown y 8 propios) y dos ejercicios con pistas.
+- [x] 47 cuestionarios (30 adaptados de Brown y 17 propios) y dos ejercicios con pistas.
 - [x] Los tres tipos de Brown soportados en la interfaz: opción múltiple (una o varias
       respuestas), respuesta corta y Tracing con salida estándar o línea de error.
-- [x] 3 visualizaciones estáticas con pasos y descripción textual.
+- [x] 5 visualizaciones estáticas con pasos y descripción textual.
 - [x] Progreso local de capítulos y actividades.
 - [x] Exportación y restablecimiento del progreso.
 - [x] Enlace para continuar en la última sección visitada.
@@ -45,6 +46,12 @@
 - [x] Visitas clásicas sin modificación del progreso; anclas recordadas en modo activo.
 - [x] Modelo de memoria presentado como abstracción, y respuestas distribuidas entre las
       cuatro posiciones.
+- [x] Introducción complementaria a la compilación con comparación entre Python,
+      JavaScript y Rust, y anatomía de diagnósticos con método de lectura en ocho pasos.
+- [x] Guía de errores agrupada por prerrequisitos, con las anclas públicas anteriores
+      conservadas.
+- [x] Avisos del recurso de compilación en instalación, «¡Hola, mundo!» y Cargo;
+      visibles solo en la edición interactiva y ausentes de la impresión.
 
 ## Cobertura de Brown
 
@@ -87,10 +94,13 @@
 
 ## Métricas
 
-- Cuestionarios: **38**.
-- Visualizaciones: **3**.
-- Capítulos con capa: **3** (nueve páginas).
+- Cuestionarios: **47**.
+- Visualizaciones: **5**.
+- Páginas con capa: **10**: nueve de los capítulos 3, 4 y 10, más el recurso
+  complementario de compilación.
 - Fichas de diagnóstico: **8**, en el artículo «Acerca de esta edición».
+- Avisos del capítulo 1: **3**, en instalación, «¡Hola, mundo!» y Cargo; solo en la
+  edición interactiva y ausentes de la impresión.
 - Pruebas Playwright y Python: ver `QA_REPORT.md` para la cifra vigente.
 - La portada es HTML estático: solo carga la hoja de estilos de la capa y el pequeño
   script del selector de edición; no carga el JavaScript de los cuestionarios.

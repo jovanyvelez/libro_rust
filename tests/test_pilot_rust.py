@@ -55,7 +55,7 @@ class RustPilotTests(unittest.TestCase):
     def test_quiz_predictions_match_compiler_and_runtime(self):
         quizzes = []
         verify = {}
-        for path in sorted((ROOT / "interactive").glob("ch*.html")):
+        for path in sorted((ROOT / "interactive").glob("*.html")):
             text = path.read_text(encoding="utf-8")
             parser = LayerParser()
             parser.feed(text)
@@ -197,6 +197,67 @@ class RustPilotTests(unittest.TestCase):
                     ]
                     self.assertTrue(matching, compiled.stderr)
                     self.assertIn(messages[code], matching)
+
+    def test_anatomy_diagnostics_match_rustc(self):
+        """Los diagnósticos de la guía son reales, no recreaciones inventadas."""
+        diagnostics = (ROOT / "src" / "acerca-de-esta-edicion.md").read_text(encoding="utf-8")
+        blocks = re.findall(r"^```console\n(.*?)^```", diagnostics, re.M | re.S)
+        by_code = {}
+        warning_block = None
+        for block in blocks:
+            match = re.match(r"error\[(E\d+)\]", block)
+            if match:
+                by_code[match.group(1)] = block
+            elif block.startswith("warning:") and warning_block is None:
+                warning_block = block
+        self.assertEqual(set(by_code), {"E0308", "E0384"})
+        self.assertIsNotNone(warning_block)
+
+        programs = {
+            "E0308": (
+                "fn main() {\n"
+                "    let edad: u8 = 30;\n"
+                "    saludar(edad);\n"
+                "}\n\n"
+                "fn saludar(nombre: &str) {\n"
+                '    println!("Hola, {nombre}");\n'
+                "}\n"
+            ),
+            "E0384": (
+                "fn main() {\n"
+                "    let x = 1;\n"
+                "    x = 2;\n"
+                '    println!("{x}");\n'
+                "}\n"
+            ),
+            "warning": (
+                "fn main() {\n"
+                "    let total = 1;\n"
+                '    println!("Listo");\n'
+                "}\n"
+            ),
+        }
+        displays = {
+            "E0308": by_code["E0308"],
+            "E0384": by_code["E0384"],
+            "warning": warning_block,
+        }
+        with tempfile.TemporaryDirectory(
+            prefix="trpl-anatomy-", dir="/tmp/opencode" if Path("/tmp/opencode").is_dir() else None,
+        ) as directory:
+            for key, program in programs.items():
+                with self.subTest(diagnostic=key):
+                    source = Path(directory) / f"{key}.rs"
+                    source.write_text(program, encoding="utf-8")
+                    compiled = subprocess.run(
+                        ["rustc", "--edition=2024", "--color=never", str(source), "-o", str(Path(directory) / key)],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                    )
+                    actual = compiled.stderr.replace(str(source), "src/main.rs")
+                    displayed = displays[key].strip()
+                    self.assertIn(displayed, actual.strip())
 
 
 if __name__ == "__main__":

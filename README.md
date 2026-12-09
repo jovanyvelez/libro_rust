@@ -12,7 +12,8 @@ a partir de una única traducción:
   ejemplos originales. Funciona sin JavaScript y conserva la experiencia de lectura
   convencional.
 - **Edición interactiva:** el mismo texto clásico, con una capa educativa opcional de
-  cuestionarios, visualizaciones, ejercicios y retroalimentación pedagógica.
+  cuestionarios, visualizaciones, ejercicios y retroalimentación pedagógica, además de
+  recursos complementarios sobre la compilación y la lectura de diagnósticos.
 
 La edición interactiva se publica en la raíz del sitio y la clásica en
 `/clasico/`. La portada permite elegir edición y un selector permanente conserva el
@@ -26,13 +27,16 @@ proyecto Rust ni de Brown University.**
 ## Estado
 
 La traducción clásica está completa: **114 unidades y 188 615 palabras**, con 33 unidades
-revisadas de forma independiente y 81 verificadas de forma automatizada. La candidata 1.0
-incluye:
+revisadas de forma independiente y 81 verificadas de forma automatizada. La página
+complementaria de compilación no forma parte de esas 114 unidades del original. La
+candidata 1.0 incluye:
 
-- **38 cuestionarios** en nueve páginas de los capítulos 3, 4 y 10;
-- **30 preguntas adaptadas** del banco de Brown University y **8 actividades propias**;
+- **47 cuestionarios** en diez páginas de los capítulos 1, 3, 4 y 10;
+- **30 preguntas adaptadas** del banco de Brown University y **17 actividades propias**;
 - cobertura completa del capítulo 3: **20 de 20** preguntas de Brown;
-- tres visualizaciones estáticas, dos ejercicios con pistas y ocho fichas de diagnóstico;
+- cinco visualizaciones estáticas, dos ejercicios con pistas y ocho fichas de diagnóstico;
+- una introducción complementaria a la compilación y una guía de diagnóstico con anatomía,
+  método de lectura y errores agrupados por conocimientos previos;
 - portada con las dos ediciones, selector permanente y metadatos de publicación;
 - progreso local con exportación, restablecimiento y enlace de continuación.
 
@@ -45,7 +49,7 @@ parcial como total. Consulta [`BROWN_QUIZ_INVENTORY.md`](BROWN_QUIZ_INVENTORY.md
 Comprobaciones principales ya superadas:
 
 - `./scripts/build.sh` sin advertencias de HTML.
-- 359 enlaces internos y 111 páginas con las anclas originales conservadas.
+- 372 enlaces internos y 111 páginas con las anclas originales conservadas.
 - Pruebas de navegador, Python y Rust; los detalles y la cifra vigente están en
   [`QA_REPORT.md`](QA_REPORT.md).
 - Estructura, bloques de código y directivas verificados en las 114 unidades.
@@ -79,7 +83,9 @@ en el momento de iniciar el proyecto. `origin` apunta a la edición española; c
 
 Es la traducción del libro oficial. Conserva la estructura, los listados, las anclas y
 las URLs del original, y no depende de JavaScript para leer, navegar o imprimir. La
-portada clásica sigue siendo la página de título del libro.
+portada clásica sigue siendo la página de título del libro. Incluye además la página
+complementaria de compilación, marcada explícitamente como recurso adicional de esta
+edición.
 
 ### Edición interactiva
 
@@ -126,6 +132,7 @@ La cobertura actual es 30/222 y se puede reproducir con
 ├── src/                      # Fuente del libro en español, con los nombres originales
 │   ├── SUMMARY.md            # Índice y jerarquía del libro
 │   ├── index.md              # Marcador de la portada interactiva
+│   ├── como-funciona-la-compilacion.md  # Recurso complementario de compilación
 │   ├── appendix-08-glosario.md  # Glosario del lector (generado)
 │   └── acerca-de-esta-edicion.md
 ├── interactive/              # Capa educativa y portada de la edición interactiva

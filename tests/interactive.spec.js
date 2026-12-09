@@ -242,6 +242,48 @@ test.describe('capa interactiva', () => {
     await expect(page.locator('.interactive-only').first()).toBeVisible();
   });
 
+  test('la página de compilación evalúa respuestas cortas y recorre sus visualizaciones', async ({ page }) => {
+    await page.goto('/como-funciona-la-compilacion.html');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await page.locator('#trpl-interactive-toggle').click();
+    await expect(page.locator('.trpl-quiz')).toHaveCount(9);
+    await expect(page.locator('.trpl-viz')).toHaveCount(2);
+
+    const short = page.locator('[data-quiz-id="ch01-cargo-check-short"]');
+    await short.locator('.trpl-short-input').fill('cargo build');
+    await short.locator('.trpl-quiz-check').click();
+    await expect(short.locator('.trpl-quiz-feedback')).toContainText('Aún no');
+    await expect(short.locator('.trpl-quiz-feedback')).toContainText('La respuesta correcta es');
+    await short.locator('.trpl-quiz-retry').click();
+    await short.locator('.trpl-short-input').fill('cargo check');
+    await short.locator('.trpl-quiz-check').click();
+    await expect(short.locator('.trpl-quiz-feedback')).toContainText('Correcto');
+
+    const pipeline = page.locator('[data-viz-id="ch01-pipeline"]');
+    await expect(pipeline.locator('.trpl-viz-status')).toHaveText('Paso 1 de 5');
+    await pipeline.locator('[data-viz-next]').click();
+    await expect(pipeline.locator('.trpl-viz-status')).toHaveText('Paso 2 de 5');
+    await expect(pipeline.locator('.trpl-viz-step[data-step="2"]')).toBeVisible();
+    await pipeline.locator('[data-viz-prev]').click();
+    await expect(pipeline.locator('.trpl-viz-status')).toHaveText('Paso 1 de 5');
+  });
+
+  test('una respuesta corta exige el comando exacto y ofrece retroalimentación', async ({ page }) => {
+    await page.goto('/como-funciona-la-compilacion.html');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await page.locator('#trpl-interactive-toggle').click();
+    const short = page.locator('[data-quiz-id="ch01-explain-short"]');
+    await short.locator('.trpl-short-input').fill('rustc --explain');
+    await short.locator('.trpl-quiz-check').click();
+    await expect(short.locator('.trpl-quiz-feedback')).toContainText('Aún no');
+    await short.locator('.trpl-quiz-retry').click();
+    await short.locator('.trpl-short-input').fill('rustc --explain E0308');
+    await short.locator('.trpl-quiz-check').click();
+    await expect(short.locator('.trpl-quiz-feedback')).toContainText('Correcto');
+  });
+
   test('en móvil no hay desbordamiento horizontal y el toggle es accesible', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await clearAndOpen(page);

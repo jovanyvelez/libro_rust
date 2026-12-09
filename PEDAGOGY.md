@@ -90,7 +90,7 @@ la dificultad de la tabla es una hipótesis editorial, no un resultado con estud
 
 | Capítulo | Concepto y dificultad que conviene comprobar | Cobertura y decisión |
 |---|---|---|
-| 1. Primeros pasos | Distinguir `rustc` de Cargo y verificar la instalación. | Clásica: instalación y dos saludos verificables. |
+| 1. Primeros pasos | Distinguir código fuente, compilación, enlazado y ejecución; diferenciar `rustc` de Cargo y verificar la instalación. | Clásica: instalación y dos saludos verificables. Recurso complementario de compilación con 9 actividades y 2 visualizaciones, enlazado desde instalación, «¡Hola, mundo!» y Cargo. |
 | 2. Adivinanzas | Separar entrada, conversión y decisiones de control. | Clásica: el proyecto incremental aporta práctica y errores reales. |
 | 3. Conceptos comunes | Diferenciar sombreado y mutabilidad; expresión y sentencia; límites de tipos y control de flujo. | Cobertura completa de Brown (20/20) en variables, tipos, funciones y flujo de control; actividades intercaladas y diagnóstico E0308. |
 | 4. Propiedad | Rastrear qué enlace puede usarse después de mover, prestar o cortar el valor. | Actividades intercaladas, diagramas, comparación movimiento/clonación/copia, ejercicios y preguntas adaptadas de Brown. |

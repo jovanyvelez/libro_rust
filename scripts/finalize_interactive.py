@@ -50,17 +50,20 @@ def finalize(book: Path, edition: str = "interactive") -> None:
         if text.count(COVER_START) != text.count(COVER_END):
             raise ValueError(f"Marcadores de portada incompletos en {path}")
         is_cover = COVER_START in text
-        has_layer = any("data-chapter-id=" in block for block in LAYER.findall(text))
+        blocks = LAYER.findall(text)
+        has_layer = any("data-chapter-id=" in block for block in blocks)
+        has_notice = any("trpl-notice" in block for block in blocks)
         if path.name == "print.html":
             text = LAYER.sub("", text)
             text = COVER.sub("", text)
             is_cover = False
             has_layer = False
-        if is_cover or has_layer:
+            has_notice = False
+        if is_cover or has_layer or has_notice:
             has_css_users = True
         else:
             text = CSS_TAG.sub("", text)
-        if has_layer:
+        if has_layer or has_notice:
             has_js_users = True
         else:
             text = JS_TAG.sub("", text)

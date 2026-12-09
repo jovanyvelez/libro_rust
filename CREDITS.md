@@ -16,6 +16,10 @@
 - Actividades, diagramas y fichas de diagnóstico: aportaciones propias. Las fichas
   reproducen mensajes de `rustc` y enlazan a su índice oficial, con ejemplos y
   explicaciones en español elaborados para esta edición.
+- «De los lenguajes interpretados a Rust» y la anatomía de diagnósticos: aportación
+  propia de la edición en español. Los diagnósticos reproducidos se obtuvieron con
+  `rustc 1.99` y se comprueban automáticamente; los mensajes originales se conservan en
+  inglés.
 - Las decisiones terminológicas se documentan en `GLOSSARY.md`.
 
 ## Edición experimental de Brown University

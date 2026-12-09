@@ -63,7 +63,7 @@ registrarse en el glosario cuando afecten a una decisión terminológica.
 
 Una parte de esta edición incorpora una capa educativa opcional con cuestionarios, visualizaciones y seguimiento local del progreso. La capa se activa desde el botón **Interactivo** y no modifica el texto clásico ni las URLs existentes. Los datos de progreso se guardan únicamente en el navegador; no hay cuentas, telemetría ni servicios externos.
 
-La capa interactiva se centra en el capítulo 3 (variables, tipos, funciones y flujo de control), la propiedad, los préstamos, los slices y los tiempos de vida. Incluye 38 cuestionarios: 30 adaptados del banco de Brown y 8 propios. El capítulo 3 tiene cobertura completa (20 de 20 preguntas); los capítulos 4 y 10 tienen una selección editorial. El banco completo contiene 222 preguntas y la cobertura restante está documentada, pregunta a pregunta, en `BROWN_QUIZ_INVENTORY.md` y `data/brown-quiz-inventory.json`. Su diseño se inspira en ideas pedagógicas de la edición experimental de Rust de la Universidad de Brown, pero la implementación, los textos y las visualizaciones son propios de esta edición; no existe afiliación con Brown University.
+La capa interactiva incluye una introducción complementaria a la compilación, el capítulo 3 completo (variables, tipos, funciones y flujo de control), la propiedad, los préstamos, los slices y los tiempos de vida. Incluye 47 cuestionarios: 30 adaptados del banco de Brown y 17 propios. El capítulo 3 tiene cobertura completa (20 de 20 preguntas); los capítulos 4 y 10 tienen una selección editorial. El banco completo contiene 222 preguntas y la cobertura restante está documentada, pregunta a pregunta, en `BROWN_QUIZ_INVENTORY.md` y `data/brown-quiz-inventory.json`. Su diseño se inspira en ideas pedagógicas de la edición experimental de Rust de la Universidad de Brown, pero la implementación, los textos y las visualizaciones son propios de esta edición; no existe afiliación con Brown University.
 
 ## Créditos y atribuciones {#creditos-y-atribuciones}
 
@@ -76,12 +76,162 @@ Las licencias y atribuciones completas están en los archivos `LICENSE-MIT`, `LI
 
 ## Cómo leer los errores del compilador {#diagnosticos-rust}
 
-Empieza por el primer error, observa qué expresión señala el compilador y lee las
-notas que relacionan esa expresión con otras líneas. Estas fichas conservan el texto
-principal en inglés; Rust puede añadir notas y sugerencias según el contexto.
-Cada fragmento marcado como `compile_fail` ilustra un error deliberado.
+Un diagnóstico de Rust combina varias piezas: la severidad, un identificador, la
+ubicación, fragmentos de código subrayados, etiquetas y notas. Esta guía conserva los
+mensajes originales en inglés y los explica en español. Si todavía no conoces el recorrido
+desde el código fuente hasta la ejecución, consulta primero
+[De los lenguajes interpretados a Rust](como-funciona-la-compilacion.html).
 
-### E0382: valor usado después de moverlo {#diagnostico-e0382}
+### Anatomía de un diagnóstico {#anatomia-diagnostico}
+
+No hace falta memorizar todos los elementos de un mensaje. La estructura suele ser la
+misma y se puede leer de arriba abajo.
+
+#### Un error real, línea a línea {#anatomia-ejemplo-error}
+
+Este programa pasa un `u8` a una función que espera `&str`:
+
+```console
+error[E0308]: mismatched types
+ --> src/main.rs:3:13
+  |
+3 |     saludar(edad);
+  |     ------- ^^^^ expected `&str`, found `u8`
+  |     |
+  |     arguments to this function are incorrect
+  |
+note: function defined here
+ --> src/main.rs:6:4
+  |
+6 | fn saludar(nombre: &str) {
+  |    ^^^^^^^ ------------
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.
+```
+
+| Componente | Significado |
+|---|---|
+| `error` | Severidad. Impide generar el ejecutable. `warning` solo avisa. |
+| `[E0308]` | Identificador estable del error. Se consulta con `rustc --explain E0308`. |
+| `mismatched types` | Resumen del problema: los tipos no coinciden. |
+| `--> src/main.rs:3:13` | Archivo, línea y columna donde se manifiesta. |
+| Fragmento de código | Contexto con el número de línea. |
+| `^^^^` y `-------` | Subrayados que indican las expresiones señaladas. `^^^^` suele ser el fragmento principal; `-------` señala uno secundario relacionado. |
+| `expected ... found ...` | El tipo que el contexto exige y el que se encontró. |
+| `arguments to this function are incorrect` | Etiqueta que explica el subrayado secundario. |
+| `note: function defined here` | Información adicional con otra ubicación: la firma que impone el tipo esperado. |
+| `For more information ...` | Enlace indirecto a la explicación oficial del identificador. |
+
+#### Una advertencia no es un error {#anatomia-ejemplo-warning}
+
+```console
+warning: unused variable: `total`
+ --> src/main.rs:2:9
+  |
+2 |     let total = 1;
+  |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_total`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+```
+
+El programa puede compilar y ejecutarse: la advertencia no lo impide. La nota indica qué
+ajuste del compilador activó el aviso y el `help` propone una convención: `_total` expresa
+que no piensas usar el valor. No es obligatorio renombrar la variable; primero decide si la
+advertencia señala un descuido real.
+
+#### Una sugerencia no es una orden {#anatomia-ejemplo-help}
+
+```console
+error[E0384]: cannot assign twice to immutable variable `x`
+ --> src/main.rs:3:5
+  |
+2 |     let x = 1;
+  |         - first assignment to `x`
+3 |     x = 2;
+  |     ^^^^^ cannot assign twice to immutable variable
+  |
+help: consider making this binding mutable
+  |
+2 |     let mut x = 1;
+  |         +++
+
+warning: value assigned to `x` is never read
+ --> src/main.rs:2:13
+  |
+2 |     let x = 1;
+  |             ^ this value is reassigned later and never used
+3 |     x = 2;
+  |     ----- `x` is overwritten here before the previous value is read
+  |
+  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+error: aborting due to 1 previous error; 1 warning emitted
+
+For more information about this error, try `rustc --explain E0384`.
+```
+
+El bloque `help` propone un cambio concreto y muestra un diff: las líneas con `+++` se
+añadirían. Antes de aceptarlo, pregúntate si la intención del programa era realmente
+modificar `x` o si la segunda asignación es un resto que debería eliminarse. Añadir `mut`
+silencia este error, pero puede ocultar el problema de diseño.
+
+### Método de lectura en ocho pasos {#metodo-diagnosticos}
+
+1. **Lee el diagnóstico principal.** Empieza por el primer `error`, no por las advertencias.
+2. **Identifica el archivo y la línea.** La flecha `-->` indica la ubicación.
+3. **Observa las expresiones señaladas.** Distingue los subrayados principales de los secundarios.
+4. **Lee las notas adicionales.** `note`, `help` y los bloques de contexto explican relaciones.
+5. **Comprende la regla del lenguaje.** Por ejemplo: un enlace inmutable no se puede reasignar.
+6. **Evalúa las sugerencias.** No las apliques mecánicamente: pueden corregir el síntoma y no la causa.
+7. **Realiza una corrección razonada.** Decide si cambias el tipo, el valor, el enlace o el diseño.
+8. **Ejecuta de nuevo `cargo check`.** Confirma que desaparece el error y que no aparecieron otros.
+
+> **Dos precauciones.** La ubicación subrayada no siempre es la causa raíz: un tipo esperado
+> puede venir de una firma en otra línea o de otro archivo. Y una sugerencia del compilador
+> resuelve lo que el compilador puede demostrar, no necesariamente lo que querías hacer.
+
+### Errores introductorios: sintaxis, tipos y mutabilidad {#diagnosticos-introductorios}
+
+Estos casos aparecen en los primeros capítulos y no requieren conocer propiedad, préstamos
+avanzados ni tiempos de vida. Se pueden leer después de [variables y mutabilidad](ch03-01-variables-and-mutability.html)
+y [tipos de datos](ch03-02-data-types.html).
+
+#### E0308: tipos incompatibles {#diagnostico-e0308}
+
+**Mensaje del compilador:** <code>error[E0308]: mismatched types</code>
+
+```rust,compile_fail,E0308,noplayground
+let cantidad: u32 = "42";
+```
+
+La anotación exige `u32`, pero el literal es `&str`. Usa `42` si el dato es un
+número conocido; si recibes texto, emplea `parse::<u32>()` y maneja su `Result`.
+[Tipos de datos](ch03-02-data-types.html) · [E0308 oficial](https://doc.rust-lang.org/error_codes/E0308.html)
+
+#### E0596: modificación de un enlace no mutable {#diagnostico-e0596}
+
+**Mensaje del compilador:** <code>error[E0596]: cannot borrow &#96;s&#96; as mutable, as it is not declared as mutable</code>
+
+```rust,compile_fail,E0596,noplayground
+let s = String::from("hola");
+s.push('!');
+```
+
+`push` requiere `&mut self`; el enlace propietario no admite ese préstamo. Declara
+`let mut s` si quieres modificarlo. Si quieres preservar `s`, modifica una nueva
+cadena. Declarar mutable un enlace a `&String` no vuelve mutable el valor prestado.
+[Variables y mutabilidad](ch03-01-variables-and-mutability.html) · [E0596 oficial](https://doc.rust-lang.org/error_codes/E0596.html)
+
+### Propiedad y movimiento {#diagnosticos-propiedad}
+
+Conviene leer antes [¿qué es la propiedad?](ch04-01-what-is-ownership.html), especialmente
+la noción de propietario y la de movimiento.
+
+#### E0382: valor usado después de moverlo {#diagnostico-e0382}
 
 **Mensaje del compilador:** <code>error[E0382]: borrow of moved value: &#96;s&#96;</code>
 
@@ -96,7 +246,12 @@ movimiento. Usa `destino` si solo necesitas un propietario. Si necesitas dos cad
 independientes, puedes clonar antes de mover; si solo quieres observar, toma prestado.
 [Movimiento](ch04-01-what-is-ownership.html#variables-and-data-interacting-with-move) · [E0382 oficial](https://doc.rust-lang.org/error_codes/E0382.html)
 
-### E0499: dos préstamos mutables a la vez {#diagnostico-e0499}
+### Referencias y préstamos {#diagnosticos-referencias}
+
+Conviene leer antes [referencias y préstamos](ch04-02-references-and-borrowing.html) y
+las reglas de las referencias.
+
+#### E0499: dos préstamos mutables a la vez {#diagnostico-e0499}
 
 **Mensaje del compilador:** <code>error[E0499]: cannot borrow &#96;s&#96; as mutable more than once at a time</code>
 
@@ -113,7 +268,7 @@ Los dos préstamos exclusivos se solapan porque `a` vuelve a usarse después de 
 operaciones.
 [Referencias mutables](ch04-02-references-and-borrowing.html#mutable-references) · [E0499 oficial](https://doc.rust-lang.org/error_codes/E0499.html)
 
-### E0502: préstamo mutable con lecturas activas {#diagnostico-e0502}
+#### E0502: préstamo mutable con lecturas activas {#diagnostico-e0502}
 
 **Mensaje del compilador:** <code>error[E0502]: cannot borrow &#96;s&#96; as mutable because it is also borrowed as immutable</code>
 
@@ -129,7 +284,32 @@ primero si quieres observar el contenido anterior. Si necesitas conservarlo desp
 de vaciar `s`, crea una copia propia del contenido antes de modificarlo.
 [Referencias mutables](ch04-02-references-and-borrowing.html#mutable-references) · [E0502 oficial](https://doc.rust-lang.org/error_codes/E0502.html)
 
-### E0597: una referencia sobrevive al valor {#diagnostico-e0597}
+### Traits y tipos genéricos {#diagnosticos-traits}
+
+Conviene leer antes [definir comportamiento compartido con traits](ch10-02-traits.html).
+
+#### E0277: falta una implementación de trait {#diagnostico-e0277}
+
+**Mensaje del compilador:** <code>error[E0277]: &#96;Vec&lt;{integer}&gt;&#96; doesn't implement &#96;std::fmt::Display&#96;</code>
+
+```rust,compile_fail,E0277,noplayground
+fn imprime<T: std::fmt::Display>(valor: T) {
+    println!("{valor}");
+}
+imprime(vec![1, 2]);
+```
+
+`Vec<i32>` no implementa `Display`, que exige esta función. Si quieres una vista
+para depuración, define una función que acepte `Debug` y use `{:?}`. Si la salida es
+para lectores, decide un formato y transforma los elementos en ese texto.
+[Traits](ch10-02-traits.html) · [E0277 oficial](https://doc.rust-lang.org/error_codes/E0277.html)
+
+### Tiempos de vida {#diagnosticos-tiempos-de-vida}
+
+Estos errores aparecen al trabajar con referencias que deben vivir cierto tiempo. No son
+necesarios para empezar: conviene leerlos después de [validar referencias con tiempos de vida](ch10-03-lifetime-syntax.html).
+
+#### E0597: una referencia sobrevive al valor {#diagnostico-e0597}
 
 **Mensaje del compilador:** <code>error[E0597]: &#96;s&#96; does not live long enough</code>
 
@@ -147,49 +327,7 @@ dentro del bloque, declara el propietario en el bloque exterior o mueve el valor
 enlace exterior si necesitas conservarlo.
 [Tiempos de vida](ch10-03-lifetime-syntax.html) · [E0597 oficial](https://doc.rust-lang.org/error_codes/E0597.html)
 
-### E0308: tipos incompatibles {#diagnostico-e0308}
-
-**Mensaje del compilador:** <code>error[E0308]: mismatched types</code>
-
-```rust,compile_fail,E0308,noplayground
-let cantidad: u32 = "42";
-```
-
-La anotación exige `u32`, pero el literal es `&str`. Usa `42` si el dato es un
-número conocido; si recibes texto, emplea `parse::<u32>()` y maneja su `Result`.
-[Tipos de datos](ch03-02-data-types.html) · [E0308 oficial](https://doc.rust-lang.org/error_codes/E0308.html)
-
-### E0277: falta una implementación de trait {#diagnostico-e0277}
-
-**Mensaje del compilador:** <code>error[E0277]: &#96;Vec&lt;{integer}&gt;&#96; doesn't implement &#96;std::fmt::Display&#96;</code>
-
-```rust,compile_fail,E0277,noplayground
-fn imprime<T: std::fmt::Display>(valor: T) {
-    println!("{valor}");
-}
-imprime(vec![1, 2]);
-```
-
-`Vec<i32>` no implementa `Display`, que exige esta función. Si quieres una vista
-para depuración, define una función que acepte `Debug` y use `{:?}`. Si la salida es
-para lectores, decide un formato y transforma los elementos en ese texto.
-[Traits](ch10-02-traits.html) · [E0277 oficial](https://doc.rust-lang.org/error_codes/E0277.html)
-
-### E0596: modificación de un enlace no mutable {#diagnostico-e0596}
-
-**Mensaje del compilador:** <code>error[E0596]: cannot borrow &#96;s&#96; as mutable, as it is not declared as mutable</code>
-
-```rust,compile_fail,E0596,noplayground
-let s = String::from("hola");
-s.push('!');
-```
-
-`push` requiere `&mut self`; el enlace propietario no admite ese préstamo. Declara
-`let mut s` si quieres modificarlo. Si quieres preservar `s`, modifica una nueva
-cadena. Declarar mutable un enlace a `&String` no vuelve mutable el valor prestado.
-[Variables y mutabilidad](ch03-01-variables-and-mutability.html) · [E0596 oficial](https://doc.rust-lang.org/error_codes/E0596.html)
-
-### E0106: falta especificar un tiempo de vida {#diagnostico-e0106}
+#### E0106: falta especificar un tiempo de vida {#diagnostico-e0106}
 
 **Mensaje del compilador:** <code>error[E0106]: missing lifetime specifier</code>
 

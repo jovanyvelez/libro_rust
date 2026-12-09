@@ -1,0 +1,299 @@
+<section class="interactive-only trpl-layer" data-chapter-id="como-funciona-la-compilacion" data-chapter-title="De los lenguajes interpretados a Rust" aria-labelledby="trpl-compilacion-title" role="region">
+<!-- trpl-before: no-hay-dos-bandos -->
+<div class="trpl-layer-header">
+<p class="trpl-overline">Edición interactiva · material adicional</p>
+<p class="trpl-layer-title" id="trpl-compilacion-title" role="heading" aria-level="2">Compilar, enlazar, ejecutar</p>
+<p class="trpl-layer-intro">Estas actividades acompañan a la explicación de la página. No sustituyen el texto clásico: te ayudan a comprobar si distingues los momentos del proceso y qué tipo de error aparece en cada uno.</p>
+</div>
+
+<div class="trpl-viz" data-viz-id="ch01-pipeline">
+<p class="trpl-activity-kicker">Observa el recorrido</p>
+<p class="trpl-viz-title" id="trpl-viz-ch01-pipeline-title" role="heading" aria-level="3">Del código fuente al programa en ejecución</p>
+<div class="trpl-viz-stage" aria-labelledby="trpl-viz-ch01-pipeline-title">
+<div class="trpl-viz-step" data-step="1" hidden>
+<p><strong>1. Código fuente.</strong> Escribes uno o varios archivos <code>.rs</code>. Todavía no hay ningún programa ejecutable: solo texto con instrucciones para el compilador.</p>
+<div class="trpl-memory" role="group" aria-label="Etapa de código fuente">
+<div class="trpl-memory-column">
+<div class="trpl-memory-row"><span>main.rs</span><span>texto</span></div>
+<div class="trpl-memory-row"><span>estado</span><span>sin ejecutable</span></div>
+</div>
+</div>
+</div>
+<div class="trpl-viz-step" data-step="2" hidden>
+<p><strong>2. Compilador.</strong> <code>rustc</code> analiza el código, comprueba la sintaxis, resuelve nombres y verifica tipos y reglas del lenguaje. Si encuentra un error, el proceso se detiene aquí.</p>
+<div class="trpl-memory" role="group" aria-label="Etapa del compilador">
+<div class="trpl-memory-column">
+<div class="trpl-memory-row"><span>rustc</span><span>analiza y comprueba</span></div>
+<div class="trpl-memory-row"><span>resultado</span><span>código objeto</span></div>
+</div>
+</div>
+</div>
+<div class="trpl-viz-step" data-step="3" hidden>
+<p><strong>3. Enlazador.</strong> El enlazador une tu código objeto con la biblioteca estándar, los crates y el arranque que espera el sistema operativo. Esta etapa resuelve símbolos que el compilador dejó pendientes.</p>
+<div class="trpl-memory" role="group" aria-label="Etapa del enlazador">
+<div class="trpl-memory-column">
+<div class="trpl-memory-row"><span>objetos</span><span>tu código</span></div>
+<div class="trpl-memory-row"><span>bibliotecas</span><span>estándar y crates</span></div>
+<div class="trpl-memory-row"><span>resultado</span><span>ejecutable</span></div>
+</div>
+</div>
+</div>
+<div class="trpl-viz-step" data-step="4" hidden>
+<p><strong>4. Ejecutable.</strong> En Linux o macOS suele llamarse <code>main</code> y en Windows <code>main.exe</code>. Con Cargo queda en <code>target/debug/</code> o <code>target/release/</code>. Es un archivo que puedes copiar y ejecutar.</p>
+<div class="trpl-memory" role="group" aria-label="Ejecutable generado">
+<div class="trpl-memory-column">
+<div class="trpl-memory-row"><span>Linux/macOS</span><span>./main</span></div>
+<div class="trpl-memory-row"><span>Windows</span><span>.\main.exe</span></div>
+</div>
+</div>
+</div>
+<div class="trpl-viz-step" data-step="5" hidden>
+<p><strong>5. Ejecución.</strong> El sistema operativo carga el programa, y su tiempo de ejecución hace el resto: leer archivos, imprimir, crear hilos o fallar con un pánico. Aquí aparecen los errores que el compilador no podía conocer.</p>
+<div class="trpl-memory" role="group" aria-label="Etapa de ejecución">
+<div class="trpl-memory-column">
+<div class="trpl-memory-row"><span>sistema operativo</span><span>carga</span></div>
+<div class="trpl-memory-row"><span>programa</span><span>se ejecuta</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="trpl-viz-controls">
+<button type="button" data-viz-prev disabled>Anterior</button>
+<span class="trpl-viz-status" aria-live="polite">Paso 1 de 5</span>
+<button type="button" data-viz-next>Siguiente</button>
+</div>
+<p class="trpl-viz-fallback"><strong>Descripción textual:</strong> el código fuente pasa por el compilador, que lo comprueba y genera código objeto; el enlazador lo combina con las bibliotecas y produce un ejecutable; por último, el sistema operativo lo carga y el programa se ejecuta. Las tres primeras etapas son el tiempo de compilación; las dos últimas, el tiempo de ejecución.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="ch01-compile-vs-run" data-explanation="Compilar traduce y comprueba el programa; ejecutar lo pone en marcha. Un error de compilación impide llegar a la ejecución, mientras que un error de ejecución solo puede aparecer una vez que el programa está funcionando.">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-compile-vs-run">¿Cuál es la diferencia principal entre compilar y ejecutar?</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-compile-vs-run">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="ch01-compile-vs-run" value="b" data-correct="false" data-feedback="Compilar no ejecuta tu programa; produce código objeto y, tras el enlazado, un ejecutable."><span class="trpl-option-text">Compilar ejecuta el programa y ejecutar revisa el código.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-compile-vs-run" value="c" data-correct="false" data-feedback="Ambos pasos pueden fallar, pero por motivos distintos: compilar detecta errores del lenguaje; ejecutar encuentra fallos del programa en marcha."><span class="trpl-option-text">Compilar solo puede fallar y ejecutar solo puede funcionar.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-compile-vs-run" value="a" data-correct="true" data-feedback="Compilar traduce y verifica; ejecutar pone en marcha el resultado. Los errores de ejecución requieren que el programa ya esté corriendo."><span class="trpl-option-text">Compilar traduce y verifica el código; ejecutar pone en marcha el programa resultante.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-compile-vs-run" value="d" data-correct="false" data-feedback="Son momentos distintos: el compilador termina antes de que el sistema operativo cargue el ejecutable."><span class="trpl-option-text">Son el mismo paso, pero con dos nombres.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#el-recorrido-completo">el recorrido completo</a>.</p>
+</div>
+<!-- /trpl-before -->
+
+<!-- trpl-before: comparacion-python-javascript-rust -->
+<div class="trpl-quiz" data-quiz-id="ch01-source-vs-executable" data-explanation="El ejecutable es un archivo binario generado a partir del código fuente. El fuente se puede leer y editar; el ejecutable se puede ejecutar, pero no es el texto que escribiste.">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-source-vs-executable">¿Qué afirmación distingue correctamente el código fuente del ejecutable?</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-source-vs-executable">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="ch01-source-vs-executable" value="a" data-correct="false" data-feedback="El ejecutable es el resultado de compilar y enlazar; el fuente es la entrada legible que edita la persona."><span class="trpl-option-text">El código fuente es el binario y el ejecutable es el texto.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-source-vs-executable" value="b" data-correct="true" data-feedback="El fuente es texto legible y editable; el ejecutable es el artefacto binario que el sistema operativo puede cargar."><span class="trpl-option-text">El código fuente es texto legible; el ejecutable es un artefacto binario generado a partir de él.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-source-vs-executable" value="c" data-correct="false" data-feedback="Son artefactos distintos: uno es la entrada del compilador y el otro su salida tras el enlazado."><span class="trpl-option-text">Son el mismo archivo con distinta extensión.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-source-vs-executable" value="d" data-correct="false" data-feedback="El ejecutable no necesita el compilador para funcionar en otra máquina compatible; el fuente sí lo necesita para volver a compilarse."><span class="trpl-option-text">El ejecutable necesita el código fuente para poder ejecutarse.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#codigo-fuente-compilador-e-interprete">código fuente, compilador e intérprete</a>.</p>
+</div>
+<!-- /trpl-before -->
+
+<!-- trpl-before: errores-advertencias-y-fallos -->
+<div class="trpl-viz" data-viz-id="ch01-errors">
+<p class="trpl-activity-kicker">Observa qué sucede</p>
+<p class="trpl-viz-title" id="trpl-viz-ch01-errors-title" role="heading" aria-level="3">Tres formas de fallar</p>
+<div class="trpl-viz-stage" aria-labelledby="trpl-viz-ch01-errors-title">
+<div class="trpl-viz-step" data-step="1" hidden>
+<p><strong>Error de compilación.</strong> Por ejemplo, usar un tipo incompatible. El proceso se detiene antes de generar un ejecutable nuevo; el programa anterior no se actualiza.</p>
+<div class="trpl-memory" role="group" aria-label="Fallo en tiempo de compilación">
+<div class="trpl-memory-column">
+<div class="trpl-memory-row is-invalid"><span>momento</span><span>tiempo de compilación</span></div>
+<div class="trpl-memory-row"><span>resultado</span><span>sin ejecutable nuevo</span></div>
+</div>
+</div>
+</div>
+<div class="trpl-viz-step" data-step="2" hidden>
+<p><strong>Error durante la ejecución.</strong> El programa ya se está ejecutando y falla: un archivo que no existe, un índice fuera de rango o un <code>panic</code>. El proceso termina, normalmente con un código de salida distinto de cero.</p>
+<div class="trpl-memory" role="group" aria-label="Fallo en tiempo de ejecución">
+<div class="trpl-memory-column">
+<div class="trpl-memory-row is-invalid"><span>momento</span><span>tiempo de ejecución</span></div>
+<div class="trpl-memory-row"><span>resultado</span><span>el programa se interrumpe</span></div>
+</div>
+</div>
+</div>
+<div class="trpl-viz-step" data-step="3" hidden>
+<p><strong>Error lógico.</strong> El programa compila y no falla, pero hace algo distinto de lo que pretendías: suma cuando querías restar, usa el índice equivocado o redondea cuando querías truncar. No hay mensaje de error que lo detecte por ti.</p>
+<div class="trpl-memory" role="group" aria-label="Error lógico">
+<div class="trpl-memory-column">
+<div class="trpl-memory-row is-invalid"><span>momento</span><span>cualquiera</span></div>
+<div class="trpl-memory-row"><span>resultado</span><span>salida incorrecta, sin fallo técnico</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="trpl-viz-controls">
+<button type="button" data-viz-prev disabled>Anterior</button>
+<span class="trpl-viz-status" aria-live="polite">Paso 1 de 3</span>
+<button type="button" data-viz-next>Siguiente</button>
+</div>
+<p class="trpl-viz-fallback"><strong>Descripción textual:</strong> un error de compilación detiene la construcción antes de ejecutar; un error de ejecución interrumpe un programa que ya estaba funcionando; un error lógico produce un resultado incorrecto aunque el programa termine sin fallar. Los dos primeros son fallos técnicos; el tercero requiere comparar el resultado con lo que esperabas.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="ch01-compile-failure" data-explanation="Si la compilación falla, no se genera un ejecutable nuevo. Cargo puede conservar el binario de una compilación anterior, pero no lo actualiza con el código que no compila.">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-compile-failure">¿Qué sucede normalmente cuando `cargo build` encuentra un error de compilación?</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-compile-failure">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="ch01-compile-failure" value="a" data-correct="false" data-feedback="El error de compilación no produce un ejecutable actualizado; la ejecución ni siquiera comienza."><span class="trpl-option-text">Se genera el ejecutable y se ejecuta para mostrar el error.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-compile-failure" value="b" data-correct="true" data-feedback="El compilador informa del error y no produce el ejecutable nuevo. Puede quedar el binario de una compilación anterior, pero no corresponde al código actual."><span class="trpl-option-text">Se informa del error y no se genera el ejecutable nuevo.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-compile-failure" value="c" data-correct="false" data-feedback="Un error de compilación no es una advertencia: impide completar la construcción."><span class="trpl-option-text">Solo se muestra una advertencia y la construcción continúa.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-compile-failure" value="d" data-correct="false" data-feedback="El error puede deberse a un tipo, una sintaxis, un préstamo o muchos otros motivos; no es necesariamente un error del sistema operativo."><span class="trpl-option-text">El sistema operativo rechaza el código fuente.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#errores-advertencias-y-fallos">errores, advertencias y fallos</a>.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="ch01-runtime-failure" data-explanation="Un fallo en tiempo de ejecución ocurre con el programa ya en marcha: por ejemplo, un índice fuera de rango o un archivo que no se puede abrir. El compilador no puede saber en todos los casos si el archivo existirá cuando se ejecute.">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-runtime-failure">¿Cuál de estos problemas es un error en tiempo de ejecución y no de compilación?</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-runtime-failure">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="ch01-runtime-failure" value="a" data-correct="false" data-feedback="Usar una variable antes de declararla es un error que el compilador detecta."><span class="trpl-option-text">Usar una variable que no existe en ese ámbito.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-runtime-failure" value="b" data-correct="false" data-feedback="Una operación entre tipos incompatibles se detecta al compilar en Rust."><span class="trpl-option-text">Sumar un número y una cadena de texto en Rust.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-runtime-failure" value="c" data-correct="true" data-feedback="El programa compila, pero al ejecutarse intenta acceder a un índice que no existe y entra en pánico."><span class="trpl-option-text">Acceder a un índice fuera de rango de un array durante la ejecución.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-runtime-failure" value="d" data-correct="false" data-feedback="Olvidar un punto y coma suele ser un error de sintaxis que se detecta al compilar."><span class="trpl-option-text">Olvidar un punto y coma al final de una sentencia.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#errores-advertencias-y-fallos">errores, advertencias y fallos</a>.</p>
+</div>
+<!-- /trpl-before -->
+
+<!-- trpl-before: comandos-practicos -->
+<div class="trpl-quiz" data-quiz-id="ch01-cargo-check-build-run" data-explanation="cargo check comprueba el código sin producir el ejecutable final; cargo build genera el ejecutable; cargo run compila si hace falta y ejecuta el programa.">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-cargo-check-build-run">Empareja correctamente `cargo check`, `cargo build` y `cargo run`.</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-cargo-check-build-run">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="ch01-cargo-check-build-run" value="a" data-correct="true" data-feedback="check comprueba sin enlazar el ejecutable final; build lo genera; run compila si hace falta y lo ejecuta."><span class="trpl-option-text"><code>cargo check</code> comprueba, <code>cargo build</code> genera el ejecutable y <code>cargo run</code> compila si hace falta y ejecuta.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-cargo-check-build-run" value="b" data-correct="false" data-feedback="check no ejecuta el programa y build no está pensado para ejecutarlo."><span class="trpl-option-text"><code>cargo check</code> ejecuta, <code>cargo build</code> comprueba y <code>cargo run</code> solo genera el ejecutable.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-cargo-check-build-run" value="c" data-correct="false" data-feedback="Las tres tareas están repartidas de otra forma: check es la comprobación rápida, build la construcción y run la ejecución."><span class="trpl-option-text">Los tres comandos hacen exactamente lo mismo.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#comandos-practicos">comandos prácticos</a> y <a href="ch01-03-hello-cargo.html#building-and-running-a-cargo-project">compilar y ejecutar con Cargo</a>.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="ch01-cargo-check-short" data-quiz-type="short" data-answer="cargo check" data-explanation="Es el comando que comprueba el código sin generar el ejecutable final; por eso se usa mientras se escribe.">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-cargo-check-short">¿Qué comando de Cargo comprueba que el proyecto compila sin generar el ejecutable final?</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-cargo-check-short">
+<legend>Escribe tu respuesta</legend>
+<label class="trpl-short-label">Comando
+<input class="trpl-short-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" data-feedback="Usa el subcomando de comprobación rápida, no el de construcción ni el de ejecución.">
+</label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#comandos-practicos">comandos prácticos</a>.</p>
+</div>
+<!-- /trpl-before -->
+
+<!-- trpl-before: consultar-explicacion-de-error -->
+<div class="trpl-quiz" data-quiz-id="ch01-explain-short" data-quiz-type="short" data-answer="rustc --explain E0308" data-explanation="El comando muestra la explicación oficial del código de error; no compila tu programa. E0308 es el identificador que aparece entre corchetes en el diagnóstico.">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-explain-short">Escribe el comando que muestra la explicación oficial del error `E0308`.</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-explain-short">
+<legend>Escribe tu respuesta</legend>
+<label class="trpl-short-label">Comando
+<input class="trpl-short-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" data-feedback="Empieza por el nombre del compilador y usa la opción larga seguida del identificador del error.">
+</label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#consultar-explicacion-de-error">consultar la explicación de un error</a>.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="ch01-locate-span" data-explanation="La línea 3 indica dónde está el uso incorrecto, pero el tipo esperado se declara en la firma de la función, en la línea 6. El span señala la consecuencia; la causa puede estar en otro lugar.">
+<p class="trpl-activity-kicker">Interpreta el diagnóstico</p>
+<p class="trpl-quiz-prompt" id="trpl-q-locate-span">Observa este diagnóstico real:</p>
+<pre><code class="language-console">error[E0308]: mismatched types
+ --&gt; src/main.rs:3:13
+  |
+3 |     saludar(edad);
+  |     ------- ^^^^ expected `&amp;str`, found `u8`
+  |     |
+  |     arguments to this function are incorrect
+  |
+note: function defined here
+ --&gt; src/main.rs:6:4
+  |
+6 | fn saludar(nombre: &amp;str) {
+  |    ^^^^^^^ ------------</code></pre>
+<p>¿Dónde está la causa más profunda del problema?</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-locate-span">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="ch01-locate-span" value="a" data-correct="false" data-feedback="La línea 3 es donde se manifiesta el error, pero el tipo esperado lo impone la firma de saludar."><span class="trpl-option-text">En la línea 3, porque es la que aparece subrayada primero.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-locate-span" value="b" data-correct="true" data-feedback="El parámetro nombre espera &amp;str y se le pasa un u8. La nota «function defined here» señala la firma que establece el tipo esperado."><span class="trpl-option-text">En la firma de <code>saludar</code>, que espera <code>&amp;str</code>, mientras que la llamada pasa un <code>u8</code>.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-locate-span" value="c" data-correct="false" data-feedback="El error no está en println!: la función nunca llega a ejecutarse porque la llamada no es válida."><span class="trpl-option-text">En la línea 7, dentro de <code>println!</code>.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-locate-span" value="d" data-correct="false" data-feedback="El identificador E0308 remite a la explicación del error, pero no es una ubicación en el código."><span class="trpl-option-text">En el identificador <code>E0308</code>.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="acerca-de-esta-edicion.html#anatomia-diagnostico">anatomía de un diagnóstico</a>.</p>
+</div>
+
+<div class="trpl-quiz" data-quiz-id="ch01-logical-error" data-explanation="Un error lógico no impide compilar ni provoca un pánico: el programa termina, pero el resultado no es el esperado. Detectarlo requiere comparar la salida con lo que se pretendía.">
+<p class="trpl-activity-kicker">Comprueba tu comprensión</p>
+<p class="trpl-quiz-prompt" id="trpl-q-logical-error">Una función que debía calcular el promedio devuelve la suma porque olvidó dividir. ¿Qué tipo de problema es?</p>
+<fieldset class="trpl-quiz-options" aria-describedby="trpl-q-logical-error">
+<legend>Elige una respuesta</legend>
+<label class="trpl-option"><input type="radio" name="ch01-logical-error" value="a" data-correct="false" data-feedback="El programa compila: la operación de suma es válida para los tipos."><span class="trpl-option-text">Un error de compilación.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-logical-error" value="b" data-correct="false" data-feedback="No hay pánico ni interrupción: el programa termina correctamente desde el punto de vista técnico."><span class="trpl-option-text">Un error en tiempo de ejecución que interrumpe el programa.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-logical-error" value="c" data-correct="true" data-feedback="Compila y se ejecuta, pero el resultado no corresponde a la intención. Es un error lógico."><span class="trpl-option-text">Un error lógico.</span></label>
+<label class="trpl-option"><input type="radio" name="ch01-logical-error" value="d" data-correct="false" data-feedback="No es una advertencia del compilador: el compilador no conoce la intención de calcular un promedio."><span class="trpl-option-text">Solo una advertencia, porque la suma también es válida.</span></label>
+</fieldset>
+<div class="trpl-quiz-actions">
+<button type="button" class="trpl-quiz-check">Comprobar</button>
+<button type="button" class="trpl-quiz-retry" hidden>Intentar de nuevo</button>
+</div>
+<div class="trpl-quiz-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p class="trpl-quiz-history" hidden>Ya respondiste correctamente a esta actividad. Puedes repetirla cuando quieras.</p>
+<p class="trpl-quiz-reference">Para repasar: <a href="#errores-advertencias-y-fallos">errores, advertencias y fallos</a>.</p>
+</div>
+<!-- /trpl-before -->
+<button type="button" class="trpl-complete" data-complete-chapter="como-funciona-la-compilacion" aria-pressed="false">Marcar sección como completada</button>
+</section>

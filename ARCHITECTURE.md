@@ -29,8 +29,9 @@ raíz con la capa opcional y `/clasico/` como edición estrictamente clásica.
 |---|---|
 | `src/` | Texto clásico y ejemplos oficiales. No se contamina con contenido interactivo. |
 | `interactive/manifest.json` | Mapa capítulo → archivos de la capa; metadatos del recorrido. |
-| `interactive/*.html` | Actividades, explicaciones y visualizaciones adicionales. |
+| `interactive/*.html` | Actividades, explicaciones, visualizaciones y avisos adicionales. |
 | `interactive/portada.html` | Portada de la edición interactiva con las dos tarjetas y los créditos. |
+| `interactive/ch01-*-notice.html` | Avisos discretos que enlazan al recurso de compilación desde el capítulo 1. |
 | `scripts/mdbook_interactive.py` | Preprocesador que añade la capa y sustituye la portada; retira la portada de la variante clásica. |
 | `scripts/finalize_interactive.py` | Retira suplementos de `print.html`, referencias fuera de las páginas con actividades y recursos de la variante estrictamente clásica; marca la edición en `<html>`. |
 | `scripts/finalize_site.py` | Añade metadatos, canónico, Open Graph, selector de edición, `sitemap.xml`, `robots.txt` y la imagen social. |
@@ -85,6 +86,8 @@ Alternativas evaluadas:
 - No se añaden encabezados `<h1>`…`<h6>`; se usan elementos con `role="heading"` para no
   alterar los IDs de ancla del libro clásico.
 - Cada capítulo de la capa declara `data-chapter-id` y `aria-labelledby`.
+- Los avisos del capítulo 1 no declaran `data-chapter-id`: son fragmentos `.trpl-notice`
+  que se ocultan y se retiran de la impresión como el resto de la capa.
 - Cada quiz declara `data-quiz-id`, `data-explanation` y un `<legend>`. Las preguntas de
   una sola respuesta tienen exactamente una opción `data-correct="true"`; las de selección
   múltiple declaran dos o más y al menos un distractor.
@@ -115,8 +118,9 @@ Alternativas evaluadas:
 - CSS adicional de la capa: ~15 KB; JS adicional: ~23 KB, sin dependencias.
 - El selector de edición añade ~1,4 KB de CSS y ~1,1 KB de JS, compartidos por ambas
   ediciones.
-- Los capítulos 3, 4 y 10 reciben suplementos en nueve páginas. La portada es HTML
-  estático y solo carga el CSS de la capa y `edition.js` (selector), no `interactive.js`.
+- Los capítulos 3, 4 y 10 reciben suplementos en nueve páginas; el recurso de compilación
+  añade una décima. La portada es HTML estático y solo carga el CSS de la capa y
+  `edition.js` (selector), no `interactive.js`.
 - Los componentes no cargan fuentes, frameworks ni servicios remotos.
 - Los recursos interactivos se cargan únicamente en páginas con controles interactivos y
   en la portada (solo CSS).

@@ -8,10 +8,12 @@
 - [x] Análisis de la edición de Brown University.
 - [x] Arquitectura de una sola fuente con capa interactiva opcional.
 - [x] Capa del capítulo 3 completo, propiedad, préstamos y slices, con extensión a
-  tiempos de vida:
-  - [x] 38 cuestionarios, con los tres tipos del banco de Brown y el capítulo 3 completo
+  tiempos de vida y un recurso de compilación:
+  - [x] 47 cuestionarios, con los tres tipos del banco de Brown y el capítulo 3 completo
     (20/20).
-  - [x] 3 visualizaciones estáticas.
+  - [x] 5 visualizaciones estáticas.
+  - [x] Introducción a la compilación y anatomía de diagnósticos, con avisos en el
+    capítulo 1.
   - [x] Panel de progreso local.
   - [x] Modo interactivo persistente y desactivable.
   - [x] Portada con las dos ediciones y selector permanente con conservación de capítulo

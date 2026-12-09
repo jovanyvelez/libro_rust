@@ -67,6 +67,7 @@ test('la portada y el selector de edición pasan axe en tema claro y oscuro', as
 test('las páginas con actividades pasan axe con el modo activo', async ({ page }) => {
   test.setTimeout(90_000);
   const pages = [
+    '/como-funciona-la-compilacion.html',
     '/ch03-01-variables-and-mutability.html',
     '/ch03-02-data-types.html',
     '/ch03-03-how-functions-work.html',

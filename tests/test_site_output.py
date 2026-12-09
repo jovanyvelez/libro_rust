@@ -65,6 +65,54 @@ class SiteOutputTests(unittest.TestCase):
         self.assertIn('data-trpl-edition="interactive"', interactive)
         self.assertIn('data-trpl-edition="classic"', classic)
 
+    def test_compilation_resource_and_chapter_one_notices(self):
+        interactive = read("ch01-02-hello-world.html")
+        classic = read("clasico/ch01-02-hello-world.html")
+        self.assertIn("trpl-notice", interactive)
+        self.assertIn('href="como-funciona-la-compilacion.html"', interactive)
+        self.assertNotIn("trpl-notice", classic)
+        self.assertTrue((BOOK / "como-funciona-la-compilacion.html").is_file())
+        self.assertTrue((BOOK / "clasico" / "como-funciona-la-compilacion.html").is_file())
+        resource = read("como-funciona-la-compilacion.html")
+        for command in (
+            "cargo check", "cargo build", "cargo run", "cargo build --release",
+            "cargo test", "rustc --explain E0308", "rustc main.rs",
+        ):
+            self.assertIn(command, resource)
+        self.assertIn("JIT", resource)
+        self.assertIn("bytecode", resource)
+
+    def test_error_guide_keeps_old_ids_and_groups_by_prerequisite(self):
+        page = read("acerca-de-esta-edicion.html")
+        for anchor in (
+            "diagnosticos-rust",
+            "diagnostico-e0382",
+            "diagnostico-e0499",
+            "diagnostico-e0502",
+            "diagnostico-e0597",
+            "diagnostico-e0308",
+            "diagnostico-e0277",
+            "diagnostico-e0596",
+            "diagnostico-e0106",
+            "anatomia-diagnostico",
+            "metodo-diagnosticos",
+            "diagnosticos-propiedad",
+            "diagnosticos-referencias",
+            "diagnosticos-traits",
+            "diagnosticos-tiempos-de-vida",
+        ):
+            self.assertIn(f'id="{anchor}"', page)
+        self.assertLess(page.index('id="anatomia-diagnostico"'), page.index('id="diagnostico-e0308"'))
+        self.assertIn("mismatched types", page)
+        self.assertIn("expected `&amp;str`, found `u8`", page)
+        self.assertIn("consider making this binding mutable", page)
+
+    def test_glossary_links_to_compilation_resource(self):
+        page = read("appendix-08-glosario.html")
+        self.assertIn('href="como-funciona-la-compilacion.html"', page)
+        self.assertIn("bytecode", page)
+        self.assertIn("enlazador", page)
+
     def test_metadata_and_discovery_files(self):
         cover = read("index.html")
         self.assertIn("Edición comunitaria en español", cover)

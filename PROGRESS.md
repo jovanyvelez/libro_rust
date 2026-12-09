@@ -147,21 +147,23 @@ Este archivo se genera con `python3 scripts/progress.py` a partir de `data/statu
 - Traducción integral completada: 114 unidades y 188 615 palabras originales.
 - 33 unidades con revisión independiente; 81 verificadas automáticamente y por muestreo.
 - Sitio construido con mdBook 0.5.1 y Rust 1.99.1 sin advertencias de HTML.
-- check_links.py: 359 enlaces internos comprobados, 0 anclas rotas.
+- check_links.py: 372 enlaces internos comprobados, 0 anclas rotas.
 - check_anchors.py: anclas originales conservadas en 111 páginas.
 - audit_book.py: 114 unidades con estructura, código, directivas y enlaces conformes.
 - audit_terminology.py: sin incidencias terminológicas.
 - mdbook test: todos los ejemplos de código compilan y pasan.
 - Búsqueda verificada con palabras acentuadas, ñ, términos en inglés y equivalentes en español.
-- Capa opcional: 38 cuestionarios (8 propios y 30 de Brown), 3 visualizaciones y 2 ejercicios en los capítulos 3, 4 y 10; 8 fichas de diagnóstico. Capítulo 3 de Brown completo (20/20).
+- Capa opcional: 47 cuestionarios (17 propios y 30 de Brown), 5 visualizaciones y 2 ejercicios; capítulo 3 de Brown completo (20/20). Incluye el recurso de compilación con 9 cuestionarios y 2 visualizaciones, y 8 fichas de diagnóstico.
 - check_interactive.py: manifiesto, preguntas, respuestas, feedback y enlaces válidos.
-- Playwright: 48 pruebas superadas; axe-core sin infracciones en las nueve páginas con capa y en la portada. Consulta QA_REPORT.md.
+- Playwright: 52 pruebas superadas; axe-core sin infracciones en las diez páginas con capa y en la portada. Consulta QA_REPORT.md.
 - La variante clásica y print.html no contienen suplementos ni recursos interactivos; se conservan las URLs.
-- Python: 14 pruebas de regresión del sitio, la capa y los fragmentos Rust (33 casos contrastados con rustc).
+- Python: 18 pruebas de regresión del sitio, la capa y los fragmentos Rust (36 casos contrastados con rustc).
 - La capa no incluye bloques playground ni ejecución externa de Rust; los bloques se comprueban en el HTML generado.
 - Portada y selector de edición: botones sin navegación circular, capítulo y ancla conservados; metadatos, sitemap y Open Graph generados.
 - Auditoría del código de los cuestionarios: sin comillas tipográficas, espacios invisibles ni guiones Unicode; código mostrado y copiado equivalente.
 - Inventario de Brown: 30/222 integradas, 142 pendientes, 49 exclusiones justificadas y 1 duplicada; cada data-source apunta a una pregunta real.
+- Recurso de compilación y guía de diagnóstico: 9 cuestionarios, 2 visualizaciones, avisos en el capítulo 1 y anatomía verificada de E0308, E0384 y una advertencia real.
+- La guía de errores conserva diagnosticos-rust y las anclas E#### y agrupa las fichas por prerrequisitos.
 
 ## Notas de la edición en español
 

@@ -4,6 +4,9 @@
   "source_edition": "Rust 2024",
   "description": "Capa educativa opcional de la edición interactiva. Los archivos se inyectan después de los preprocesadores del libro clásico y permanecen ocultos hasta que el lector active el modo interactivo.",
   "chapters": {
+    "como-funciona-la-compilacion.md": [
+      "como-funciona-la-compilacion.html"
+    ],
     "ch03-01-variables-and-mutability.md": [
       "ch03-01.html"
     ],
@@ -35,6 +38,11 @@
   "pilot": {
     "title": "Propiedad, préstamos y slices",
     "chapters": [
+      {
+        "id": "como-funciona-la-compilacion",
+        "path": "como-funciona-la-compilacion.html",
+        "title": "De los lenguajes interpretados a Rust"
+      },
       {
         "id": "ch03-01",
         "path": "ch03-01-variables-and-mutability.html",
@@ -82,6 +90,15 @@
       }
     ],
     "quizzes": [
+      "ch01-compile-vs-run",
+      "ch01-source-vs-executable",
+      "ch01-compile-failure",
+      "ch01-runtime-failure",
+      "ch01-cargo-check-build-run",
+      "ch01-cargo-check-short",
+      "ch01-explain-short",
+      "ch01-locate-span",
+      "ch01-logical-error",
       "brown-ch03-01-mut",
       "brown-ch03-01-immutable",
       "brown-ch03-01-mut-tracing",
@@ -120,6 +137,17 @@
       "brown-ch10-03-shortest",
       "brown-ch10-03-baz-elision",
       "brown-ch10-03-static"
+    ]
+  },
+  "notices": {
+    "ch01-01-installation.md": [
+      "ch01-01-notice.html"
+    ],
+    "ch01-02-hello-world.md": [
+      "ch01-02-notice.html"
+    ],
+    "ch01-03-hello-cargo.md": [
+      "ch01-03-notice.html"
     ]
   }
 }

@@ -5,6 +5,7 @@
 [Prólogo](foreword.md)
 [Introducción](ch00-00-introduction.md)
 [Acerca de esta edición en español](acerca-de-esta-edicion.md)
+[De los lenguajes interpretados a Rust: cómo funciona la compilación](como-funciona-la-compilacion.md)
 
 - [Primeros pasos](ch01-00-getting-started.md)
   - [Instalación](ch01-01-installation.md)

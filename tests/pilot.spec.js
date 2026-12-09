@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const PILOT = [
+  { path: '/como-funciona-la-compilacion.html', quizzes: 9, visualizations: 2 },
   { path: '/ch03-01-variables-and-mutability.html', quizzes: 7, visualizations: 0 },
   { path: '/ch03-02-data-types.html', quizzes: 5, visualizations: 0 },
   { path: '/ch03-03-how-functions-work.html', quizzes: 4, visualizations: 0 },

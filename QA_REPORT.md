@@ -165,14 +165,14 @@ remotos ni se publicó desde este entorno durante esta intervención**.
 
 | Criterio | Evidencia local y límite |
 |---|---|
-| Fidelidad y navegación | 114 unidades en el seguimiento; 359 enlaces internos y 111 páginas con anclas verificadas. No se editaron los capítulos clásicos ni los listados. Los añadidos editoriales están en la página «Acerca de esta edición», el glosario generado y la capa interactiva. |
-| Cobertura | 38 cuestionarios en nueve páginas de los capítulos 3, 4 y 10; 3 diagramas, una tabla comparativa y 2 ejercicios con pistas. El capítulo 3 tiene cobertura completa de Brown (20/20). |
-| Diagnósticos y práctica | 33 casos Rust dentro de la batería Python: 15 Tracing, 8 fragmentos de opción múltiple, 2 ejercicios y 8 diagnósticos. `rustc --edition=2024` comprueba compilación, salida y línea del error primario. `mdbook test` también pasó. |
-| Pruebas de navegador | **48 pruebas Playwright superadas** en Chromium. Cubren portada, selector de edición, metadatos, copia de código, teclado, móvil, temas claro/oscuro, cuestionarios de los tres tipos, selección múltiple, persistencia, ausencia de peticiones externas y variante clásica. |
-| Glosario y portada | Búsqueda en Chromium con `ownership` y `propiedad`; la portada presenta dos tarjetas y sus botones no generan navegación circular. La portada es estática: no carga `interactive.js`; solo el CSS de la capa y el pequeño `edition.js` del selector. `GLOSSARY.md` sigue siendo la fuente única. |
+| Fidelidad y navegación | 114 unidades en el seguimiento; 372 enlaces internos y 111 páginas con anclas verificadas. No se editaron los capítulos clásicos ni los listados. Los añadidos editoriales están en la página «Acerca de esta edición», el glosario generado y la capa interactiva. |
+| Cobertura | 47 cuestionarios en diez páginas (recurso de compilación, capítulos 3, 4 y 10); 5 diagramas, una tabla comparativa y 2 ejercicios con pistas. El capítulo 3 tiene cobertura completa de Brown (20/20). |
+| Diagnósticos y práctica | 36 casos Rust dentro de la batería Python: 15 Tracing, 8 fragmentos de opción múltiple, 2 ejercicios, 8 diagnósticos del catálogo y 3 diagnósticos de anatomía (error de tipos, ayuda de mutabilidad y advertencia). `rustc --edition=2024` comprueba compilación, salida y línea del error primario; los diagnósticos de anatomía se comparan con la salida real. `mdbook test` también pasó. |
+| Pruebas de navegador | **52 pruebas Playwright superadas** en Chromium. Cubren portada, selector de edición, metadatos, copia de código, teclado, móvil, temas claro/oscuro, cuestionarios de los tres tipos, selección múltiple, página de compilación, avisos del capítulo 1, persistencia, ausencia de peticiones externas y variante clásica. |
+| Glosario, compilación y portada | Búsqueda en Chromium con `ownership` y `propiedad`; la portada presenta dos tarjetas y sus botones no generan navegación circular. La portada es estática: no carga `interactive.js`; solo el CSS de la capa y el pequeño `edition.js` del selector. El recurso de compilación enlaza desde el capítulo 1 y el glosario; `GLOSSARY.md` sigue siendo la fuente única. |
 | Banco de Brown | 30 preguntas adaptadas de la revisión `88250e0`: 20 del capítulo 3, 6 del capítulo 4 y 4 del capítulo 10. Quedan 142 pendientes y 49 exclusiones documentadas; 1 está duplicada por una actividad propia. Inventario por pregunta en `BROWN_QUIZ_INVENTORY.md` y `data/brown-quiz-inventory.json`. |
-| Recursos y privacidad | 423 archivos generados y 278 páginas HTML en el artefacto final, incluidas las dos ediciones. Las actividades no ejecutan código en el navegador. La edición base conserva su integración previa con el Playground. |
-| Publicación y mantenimiento | `./scripts/build.sh` construye `book/` con `/clasico/`, metadatos, selector, `sitemap.xml`, `robots.txt` y `og-cover.png`. El workflow publica automáticamente desde `interactive`; `main` se conserva como línea histórica. |
+| Recursos y privacidad | 425 archivos generados y 280 páginas HTML en el artefacto final, incluidas las dos ediciones. Las actividades no ejecutan código en el navegador. La edición base conserva su integración previa con el Playground. |
+| Publicación y mantenimiento | `./scripts/build.sh` construye `book/` con `/clasico/`, metadatos, selector, `sitemap.xml` (274 URL), `robots.txt` y `og-cover.png`. El workflow publica automáticamente desde `interactive`; `main` se conserva como línea histórica. |
 | Atribución | Licencias MIT y Apache del libro y del banco consultado de Brown comprobadas localmente; mdBook y herramientas de pruebas registrados en `CREDITS.md`. Aquascope y `mdbook-quiz` siguen sin incorporarse. |
 | Cierre editorial | 33 unidades con revisión independiente registrada; 81 verificadas automáticamente y por muestreo. No se certifica una edición independiente nueva de esas 81 unidades. La revisión pedagógica realizada aquí es heurística. |
 
@@ -188,6 +188,9 @@ remotos ni se publicó desde este entorno durante esta intervención**.
   TOML de origen, ni en `interactive/*.html`, ni en el HTML publicado. No hay una opción
   de tipografía inteligente en mdBook que las introduzca. Se añadieron guardas para
   detectar cualquier regresión futura.
+- La anatomía de diagnósticos se comprueba contra la salida real de `rustc 1.99`:
+  `E0308` con `expected`/`found`, `E0384` con un bloque `help` y una advertencia de
+  variable sin usar. Los fragmentos del catálogo conservan sus 8 anclas públicas.
 
 ### Tamaño de la salida
 
@@ -196,11 +199,12 @@ gzip mide tamaño, no latencia ni experiencia en una red real.
 
 | Página | Bytes HTML | Bytes gzip |
 |---|---:|---:|
-| Portada interactiva | 28 351 | 7 962 |
-| Propiedad | 87 335 | 23 471 |
-| Tiempos de vida | 89 169 | 21 805 |
-| Mutabilidad (cap. 3) | 55 083 | 13 952 |
-| Impresión | 2 080 876 | 493 195 |
+| Portada interactiva | 28 351 | 7 963 |
+| Compilación (recurso) | 69 287 | 16 927 |
+| Propiedad | 87 335 | 23 473 |
+| Tiempos de vida | 89 169 | 21 806 |
+| Mutabilidad (cap. 3) | 55 083 | 13 953 |
+| Impresión | 2 105 885 | 500 199 |
 
 El artefacto final ocupa 32 MB e incluye las dos ediciones; la copia clásica ocupa 16 MB.
 La portada carga el CSS de la capa y `edition.js` (selector), pero no `interactive.js`. Las pruebas de navegador cubren
@@ -219,13 +223,15 @@ con una revisión oficial posterior.
 
 ### Registro de la auditoría final
 
-- **Alcance:** auditoría de lanzamiento de la candidata 1.0, sin nuevas funcionalidades,
-  dependencias ni cambios arquitectónicos. Punto de comparación:
-  `baseline-consolidacion-1.0` (`35209b2`).
+- **Alcance:** mejora pedagógica acotada a la introducción a la compilación y a la guía
+  de diagnósticos, sin dependencias nuevas, sin cambios en los listados y sin rehacer la
+  arquitectura. Punto de comparación: `baseline-consolidacion-1.0` (`35209b2`).
 - **Contenido clásico:** `git diff` no muestra cambios en `src/ch*` ni en `listings/`.
   Las fuentes editoriales modificadas son `src/index.md` (marcador de portada),
-  `src/SUMMARY.md` (entrada de portada), `src/title-page.md` (enlace de traducciones),
-  `src/acerca-de-esta-edicion.md` y el glosario generado desde `GLOSSARY.md`.
+  `src/SUMMARY.md` (entrada de portada y del recurso), `src/title-page.md` (enlace de
+  traducciones), `src/acerca-de-esta-edicion.md` (guía de diagnósticos),
+  `src/como-funciona-la-compilacion.md` (recurso nuevo), `GLOSSARY.md` y el glosario
+  generado; además de `interactive/` para las actividades y los avisos.
 - **Comentarios pedagógicos:** los listados oficiales conservan sus comentarios en inglés,
   como exige la política de fidelidad; las aclaraciones se ofrecen en prosa fuera del
   código. No había comentarios pedagógicos propios que requirieran traducción.
@@ -234,13 +240,15 @@ con una revisión oficial posterior.
   el CSS de la capa y `edition.js`, y la prueba de sesión nueva verifica que no hay
   progreso heredado.
 - **Comprobaciones ejecutadas:** `./scripts/verify.sh`, `./scripts/test_examples.sh`,
-  `npm run test:interactive` (48 pruebas) y 14 pruebas Python. Los resultados concretos
+  `npm run test:interactive` (52 pruebas) y 18 pruebas Python. Los resultados concretos
   son los de la tabla anterior.
-- **Defectos corregidos:** enlace `[traducciones]` sin resolver; títulos de diagnóstico
-  con marcas Markdown; carrera de metadatos del playground; contraste del enlace activo
-  del índice en temas oscuros; solapamiento del selector de edición con la tabla de
-  contenidos; omisión de las preguntas de tipos de datos del capítulo 3; falta de pruebas
-  para selección múltiple y errores de línea; documentación y conteos desactualizados.
+- **Defectos corregidos:** falta de una explicación del modelo de compilación antes de los
+  diagnósticos; guía de errores sin anatomía ni orden por prerrequisitos; enlace
+  `[traducciones]` sin resolver; títulos de diagnóstico con marcas Markdown; carrera de
+  metadatos del playground; contraste del enlace activo del índice en temas oscuros;
+  solapamiento del selector de edición con la tabla de contenidos; omisión de las
+  preguntas de tipos de datos del capítulo 3; falta de pruebas para selección múltiple y
+  errores de línea; documentación y conteos desactualizados.
 - **Problema no reproducido:** las comillas tipográficas en código no aparecen en el TOML
   de origen, en la capa ni en el HTML publicado; se añadieron guardas automatizadas.
 - **Mejoras opcionales, no bloqueantes:** estudio con estudiantes, pruebas con lector de

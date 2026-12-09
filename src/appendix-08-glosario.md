@@ -206,7 +206,18 @@ También puedes usar la búsqueda del sitio (tecla `S` o `/`) para localizar un 
 | expression | expresión | C | Construcción que produce un valor. |
 | block | bloque | C | Grupo de sentencias y expresiones delimitado por llaves. |
 | comment | comentario | C | Texto ignorado por el compilador. |
-| compiler | compilador | C | Programa que traduce código fuente a código ejecutable. |
+| compiler | compilador | C | Programa que traduce código fuente a código ejecutable. Para el recorrido completo, véase [De los lenguajes interpretados a Rust](como-funciona-la-compilacion.html). |
+| interpreter | intérprete | C | Programa que analiza y ejecuta código sin producir necesariamente un ejecutable independiente. |
+| bytecode | bytecode | B | Representación intermedia de instrucciones que ejecuta una máquina virtual, como en CPython. |
+| just-in-time compilation | compilación JIT | C | Optimización y compilación de fragmentos mientras el programa se ejecuta, habitual en motores de JavaScript. Primera mención: «compilación JIT (*just-in-time*)». |
+| linker | enlazador | C | Herramienta que combina código objeto y bibliotecas para producir un ejecutable o una biblioteca. |
+| linking | enlazado | C | Etapa que resuelve símbolos y reúne las piezas de un programa. |
+| compile time | tiempo de compilación | C | Momento en que el compilador analiza y traduce el código, antes de ejecutarlo. |
+| run time | tiempo de ejecución | C | Momento en que el programa ya se está ejecutando. Distinto del sustantivo *runtime* (entorno de ejecución). |
+| static type checking | comprobación estática de tipos | C | Verificación de tipos antes de ejecutar, como en Rust. |
+| dynamic type checking | comprobación dinámica de tipos | C | Verificación de tipos mientras el programa se ejecuta, como en Python o JavaScript. |
+| runtime error | error en tiempo de ejecución | C | Fallo que ocurre con el programa ya en marcha, por ejemplo un pánico o un archivo ausente. |
+| logical error | error lógico | C | Programa que compila y termina, pero produce un resultado distinto del pretendido. |
 | warning | advertencia | C | Aviso del compilador que no impide compilar. |
 | error message | mensaje de error | C | Texto que explica un error del compilador o del programa. |
 | input | entrada | C | Datos que recibe un programa o función. |

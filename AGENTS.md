@@ -28,9 +28,9 @@ No se debe sustituir la traducción propia por otra traducción comunitaria.
 - Rama de trabajo: `interactive`.
 - Etiqueta de referencia clásica: `baseline-edicion-clasica-2026-12-08`.
 - La traducción clásica está completa y verificada estructuralmente.
-- La capa interactiva cubre el capítulo 3 completo, la propiedad (capítulo 4), los
-  slices y los tiempos de vida (capítulo 10). Se amplía solo con evidencia de uso y sin
-  duplicar el texto clásico.
+- La capa interactiva cubre una introducción complementaria a la compilación, el capítulo 3
+  completo, la propiedad (capítulo 4), los slices y los tiempos de vida (capítulo 10). Se
+  amplía solo con evidencia de uso y sin duplicar el texto clásico.
 
 Antes de cambiar algo, ejecuta:
 
@@ -47,7 +47,8 @@ git status --short
 - La capa interactiva vive en `interactive/`.
 - `scripts/mdbook_interactive.py` es un preprocesador local de mdBook que añade
   los archivos de `interactive/` en capítulos indicados en `interactive/manifest.json`,
-  junto a encabezados clásicos mediante marcadores en los propios suplementos.
+  junto a encabezados clásicos mediante marcadores en los propios suplementos. La sección
+  `notices` del manifiesto inserta avisos `.trpl-notice` sin capa ni `data-chapter-id`.
 - El HTML añadido empieza con la clase `.interactive-only`, oculta por defecto.
   `theme/interactive.js` y `theme/interactive.css` implementan el modo opcional,
   los cuestionarios, las visualizaciones y el progreso local. `theme/a11y.js` contiene
@@ -55,8 +56,9 @@ git status --short
 - `TRPL_INTERACTIVE=0` construye una variante estrictamente clásica.
 - Los scripts de construcción ejecutan `scripts/finalize_interactive.py` después de
   mdBook: retiran los suplementos de impresión y las referencias a recursos interactivos
-  fuera de las páginas con actividades; la portada conserva el CSS interactivo, no su JS.
-  `mdbook build` aislado genera una salida intermedia, no publicable.
+  fuera de las páginas con actividades; la portada y los avisos conservan el CSS
+  interactivo, no `interactive.js`. `mdbook build` aislado genera una salida intermedia,
+  no publicable.
 - `scripts/finalize_site.py` se ejecuta después de copiar la variante clásica: añade
   metadatos por página, canónico, Open Graph, el selector de edición, `sitemap.xml`,
   `robots.txt` y la imagen social. `theme/edition.js` conserva el ancla al cambiar de
@@ -65,7 +67,8 @@ git status --short
   interactiva oculta; el lector decide activarla. La portada nueva presenta las dos
   ediciones. `build-classic.sh` publica además una copia estrictamente clásica en
   `book/clasico/` y en `/clasico/`; esa copia conserva la página de título clásica.
-- Las URLs públicas no cambian: no se crean páginas nuevas para las actividades.
+- Las URLs públicas existentes no cambian. La nueva página complementaria tiene su propia
+  URL; no se crean páginas nuevas para las actividades.
 
 Documentación detallada: `ARCHITECTURE.md`, `BROWN_ANALYSIS.md`,
 `PEDAGOGY.md`, `INTERACTIVE_STATUS.md`, `COMPATIBILITY.md`.
@@ -112,6 +115,9 @@ python3 -m http.server 8766 --bind 127.0.0.1 -d book
 - Los archivos de la capa son HTML dentro de `interactive/`.
 - Cada capítulo interactivo debe declarar `data-chapter-id`, un
   `aria-labelledby` y un botón `data-complete-chapter`.
+- Los avisos del capítulo 1 no declaran `data-chapter-id`; usan `.trpl-notice` y se
+  retiran de la impresión. La sección `notices` del manifiesto es la única vía para
+  insertarlos.
 - Cada cuestionario debe declarar `data-quiz-id`, un `data-explanation` y un
   `<legend>`. Las preguntas de una sola respuesta tienen exactamente una opción
   `data-correct="true"`; las de selección múltiple declaran dos o más y al menos un

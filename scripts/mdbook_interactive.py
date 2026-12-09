@@ -126,6 +126,7 @@ def main() -> int:
 
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     chapters: dict[str, list[str]] = manifest.get("chapters", {})
+    notices: dict[str, list[str]] = manifest.get("notices", {})
     data = json.load(sys.stdin)
     if isinstance(data, list):
         _context, book = data
@@ -154,6 +155,22 @@ def main() -> int:
                     path = INTERACTIVE / relative
                     if not path.exists():
                         print(f"Falta el contenido interactivo: {path}", file=sys.stderr)
+                        return 1
+                    chunks.append(path.read_text(encoding="utf-8").rstrip())
+                try:
+                    chapter["content"] = insert_activities(
+                        chapter["content"], separate_pre("\n\n".join(chunks))
+                    )
+                except ValueError as error:
+                    print(f"{name}: {error}", file=sys.stderr)
+                    return 1
+            notice_files = notices.get(name)
+            if notice_files:
+                chunks = []
+                for relative in notice_files:
+                    path = INTERACTIVE / relative
+                    if not path.exists():
+                        print(f"Falta el aviso interactivo: {path}", file=sys.stderr)
                         return 1
                     chunks.append(path.read_text(encoding="utf-8").rstrip())
                 try:

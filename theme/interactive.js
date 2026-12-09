@@ -15,6 +15,7 @@
   const MODE_KEY = 'trpl-es-interactive-v1';
   const PILOT = {
     chapters: [
+      { id: 'como-funciona-la-compilacion', path: 'como-funciona-la-compilacion.html', title: 'De los lenguajes interpretados a Rust' },
       { id: 'ch03-01', path: 'ch03-01-variables-and-mutability.html', title: 'Variables y mutabilidad' },
       { id: 'ch03-02', path: 'ch03-02-data-types.html', title: 'Tipos de datos' },
       { id: 'ch03-03', path: 'ch03-03-how-functions-work.html', title: 'Funciones' },
@@ -26,6 +27,9 @@
       { id: 'ch10-03', path: 'ch10-03-lifetime-syntax.html', title: 'Validar referencias con tiempos de vida' },
     ],
     quizzes: [
+      'ch01-compile-vs-run', 'ch01-source-vs-executable', 'ch01-compile-failure',
+      'ch01-runtime-failure', 'ch01-cargo-check-build-run', 'ch01-cargo-check-short',
+      'ch01-explain-short', 'ch01-locate-span', 'ch01-logical-error',
       'brown-ch03-01-mut', 'brown-ch03-01-immutable', 'brown-ch03-01-mut-tracing',
       'brown-ch03-01-const-global', 'brown-ch03-01-const-tracing',
       'brown-ch03-01-shadow-tracing', 'brown-ch03-01-shadow-type',
